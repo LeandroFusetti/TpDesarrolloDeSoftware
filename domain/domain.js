@@ -1,4 +1,4 @@
-class Alojamiento{
+export class Alojamiento{
     anfitrion;
     nombre;
     descripcion;
@@ -31,7 +31,7 @@ class Alojamiento{
 
 }
 
-class Reserva{
+export class Reserva{
     fechaDeAlta;
     huespedReservador;
     cantHuespedes;
@@ -43,4 +43,69 @@ class Reserva{
     actualizarEstado(estadoReserva){
         this.estado = estadoReserva
     }
+}
+
+export class CambioEstadoReserva{
+    fecha
+    estado
+    reserva
+    motivo
+    usuario
+}
+
+export class Direccion{
+    calle
+    altura
+    ciudad
+    lat
+    long
+}
+
+export class Foto{
+    description
+    path
+}
+
+export class Ciudad{
+    nombre
+    pais
+}
+
+export class Pais{
+    nombre
+}
+
+export class RangoFechas{
+    fechaInicio
+    fechaFin
+}
+
+export class Usuario{
+    nombre
+    email
+    tipo
+}
+
+export const TipoUsuario={
+    HUSPED,
+    ANFITRION
+}
+
+export const Moneda={
+    DOLAR_USA,
+    PESO_ARG,
+    REALES,
+}
+
+export const Caracteristica={
+    WIFI,
+    PISCINA,
+    MASCOTA_PERMITIDAS,
+    ESTACIONAMIENTO
+}
+
+export const EstadoReserva={
+    PENDIENTE,
+    CONFIRMADA,
+    CANCELADA
 }
