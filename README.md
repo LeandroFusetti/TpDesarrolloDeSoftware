@@ -1,4 +1,4 @@
-# Proyecto
+# Project
 
 ![Node.js](https://img.shields.io/badge/Node.js-18.x-green)
 ![NPM](https://img.shields.io/badge/NPM-%3E%3D6.0.0-red)
