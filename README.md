@@ -4,9 +4,10 @@
 ![NPM](https://img.shields.io/badge/NPM-%3E%3D6.0.0-red)
 ![Estado](https://img.shields.io/badge/status-en%20desarrollo-yellow)
 
-## 📋 Requisitos
+## 📋 Requirements
 
-- [Node.js](https://nodejs.org/) (versión recomendada: LTS)
+- [Node.js](https://nodejs.org/) (recommended version: LTS)
+- [NPM](https://www.npmjs.com/) (version 6 or higher)
 
 To run in dev mode:
 
@@ -16,4 +17,5 @@ To run in dev mode:
 Must define the following environment variables:
 
 - `SERVER_PORT`: the port in which the server will run.
+
 
