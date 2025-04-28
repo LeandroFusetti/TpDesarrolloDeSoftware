@@ -1,0 +1,23 @@
+export class Alojamiento {
+    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax) {
+        this.anfitrion = anfitrion;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.precioPorNoche = precioPorNoche;
+        this.moneda = moneda;
+        this.horarioCheckIn = horarioCheckIn;
+        this.horarioCheckOut = horarioCheckOut;
+        this.direccion = direccion;
+        this.cantHuespedesMax = cantHuespedesMax;
+
+        this.reservas = [];
+        this.fotos = [];
+        this.caracteristicas = [];
+    }
+
+    estasDisponibleEn(rangoDeFechas) {
+        return !this.reservas.some(res =>
+             res.estaConfirmada() && res.tieneFechaEntre(rangoDeFechas)
+        )
+    }
+}
