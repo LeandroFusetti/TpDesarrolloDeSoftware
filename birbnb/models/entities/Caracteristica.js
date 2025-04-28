@@ -1,0 +1,6 @@
+export const Caracteristica = {
+    WIFI: "WIFI",
+    PISCINA: "PISCINA",
+    MASCOTA_PERMITIDAS: "MASCOTAS_PERMITIDAS",
+    ESTACIONAMIENTO: "ESTACIONAMIENTO"
+};

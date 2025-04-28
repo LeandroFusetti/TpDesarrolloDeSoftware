@@ -1,14 +1,21 @@
-import express from 'express'
-import dotenv from 'dotenv/config'
+import dotenv from "dotenv";
+dotenv.config();
 
-const app = express()
-const port = process.env.PORT||3000
+import express from "express";
+import bodyParser from "express";
 
-app.get('/HealthCheck', (req, res) => {res.send('El sistema está funcionando bien!')})
+import { Server } from "./server.js";
 
+const app = express();
+const port = process.env.SERVER_PORT;
+const server = new Server(app, port);
 
-app.listen(port, () => {
-  
-  
-  console.log(`Example app listening on port ${port}`)
-})
+// Setting dependencies (Dependency injection)
+// const productController = new NameClassController();
+
+// Register controller in server
+// server.setController(NameClassController, productController);
+
+// server.configureRoutes();
+server.configureHealthCheck();
+server.launch();
