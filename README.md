@@ -7,3 +7,12 @@
 ## 📋 Requisitos
 
 - [Node.js](https://nodejs.org/) (versión recomendada: LTS)
+
+To run in dev mode:
+
+- ⚪ npm install
+- ⚪ npm run dev
+
+Must define the following environment variables:
+
+SERVER_PORT: the port in which the server will run.
