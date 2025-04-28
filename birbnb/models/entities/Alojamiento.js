@@ -20,4 +20,16 @@ export class Alojamiento {
              res.estaConfirmada() && res.tieneFechaEntre(rangoDeFechas)
         )
     }
+
+    tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
+        return this.precioPorNoche <= valorMaximo && this.precioPorNoche >= valorMinimo;
+    }
+
+    tenesCaracteristica(caracteristica) {
+        return this.caracteristicas.includes(caracteristica);
+    }
+
+    puedenAlojarse(cantHuespedes) {
+        return cantHuespedes <= this.cantHuespedesMax;
+    }
 }

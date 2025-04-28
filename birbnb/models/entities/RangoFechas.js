@@ -8,4 +8,8 @@ export class RangoFechas {
         return this.fechaInicio < rangoDeFechas.fechaFin &&
                 this.fechaFin > rangoDeFechas.fechaInicio;
     }
+
+    printRangoFechas() {
+        return ` desde ${this.fechaInicio} hasta ${this.fechaFin}`;
+    }
 }

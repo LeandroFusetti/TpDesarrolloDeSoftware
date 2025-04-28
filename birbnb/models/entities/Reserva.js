@@ -18,4 +18,8 @@ export class Reserva {
     tieneFechaEntre(rangoDeFechas) {
        return this.rangoFechas.seSuperponeCon(rangoDeFechas);
     }
+
+    actualizarEstado() {
+        // TODO -> Implementar logica de este method, aca creo que lo de la notifiacion.
+    }
 }
