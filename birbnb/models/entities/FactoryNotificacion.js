@@ -2,9 +2,9 @@ import {EstadoReserva} from "./EstadoReserva.js";
 import {Notificacion} from "./Notificacion.js";
 
 const mensajesPorEstado = {
-    [EstadoReserva.CONFIRMADA]: "Tu reserva fue confirmada.",
-    [EstadoReserva.CANCELADA]: "Tu reserva fue cancelada.",
-    [EstadoReserva.PENDIENTE]: "Tu reserva está pendiente."
+    [EstadoReserva.CONFIRMADA]: "La reserva fue confirmada",
+    [EstadoReserva.CANCELADA]: "La reserva ha sido cancelada",
+    [EstadoReserva.PENDIENTE]: "Reserva pendiente ha confirmar"
 };
 
 export class FactoryNotificacion {
@@ -17,7 +17,6 @@ export class FactoryNotificacion {
     }
 
     mensajeReserva(reserva) {
-        return `${mensajesPorEstado[reserva.estado]} en ${reserva.alojamiento.nombre} 
-            ${reserva.rangoFechas.printRangoFechas()}`
+        return `${mensajesPorEstado[reserva.estado]} en ${reserva.alojamiento.nombre} ${reserva.rangoFechas.printRangoFechas()}`
     }
 }

@@ -10,6 +10,6 @@ export class RangoFechas {
     }
 
     printRangoFechas() {
-        return ` desde ${this.fechaInicio} hasta ${this.fechaFin}`;
+        return `desde el ${this.fechaInicio.toLocaleDateString("es-ES")} hasta el ${this.fechaFin.toLocaleDateString("es-ES")}`;
     }
 }
