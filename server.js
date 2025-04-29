@@ -17,13 +17,13 @@ export class Server {
     }
 
     launch() {
-        this.app.listen(this.port, () => {
+        this.#app.listen(this.port, () => {
             console.log("Server running on port " + this.port);
         });
     }
 
     get app() {
-        return this.#app
+        return this.#app;
     }
 
     setController(controllerClass, controller) {
