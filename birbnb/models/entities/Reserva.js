@@ -7,7 +7,7 @@ export class Reserva {
         this.cantHuespedes = cantHuespedes;
         this.alojamiento = alojamiento;
         this.rangoFechas = rangoFechas;
-        this.estado = EstadoReserva.PENDIENTE; // Tengo mis dudas sobre como arranca el estado de la reserva
+        this.estado = EstadoReserva.PENDIENTE;
         this.precioPorNoche = precioPorNoche
     }
 
@@ -19,7 +19,7 @@ export class Reserva {
        return this.rangoFechas.seSuperponeCon(rangoDeFechas);
     }
 
-    actualizarEstado() {
-        // TODO -> Implementar logica de este method, aca creo que lo de la notifiacion.
+    actualizarEstado(estadoDeReserva) {
+        this.estado = estadoDeReserva;
     }
 }

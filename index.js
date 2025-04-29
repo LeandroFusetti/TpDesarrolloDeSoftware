@@ -1,13 +1,9 @@
-import dotenv from "dotenv";
-dotenv.config();
-
+import { config } from "./config.js";
 import express from "express";
-import bodyParser from "express";
-
 import { Server } from "./server.js";
 
 const app = express();
-const port = process.env.SERVER_PORT;
+const port = config.SERVER_PORT;
 const server = new Server(app, port);
 
 // Setting dependencies (Dependency injection)
