@@ -4,7 +4,7 @@ export class Notificacion {
         this.usuario = usuario;
         this.fechaAlta = new Date();
         this.leida = false;
-        this.fechaLeida = null
+        this.fechaLeida = false
     }
 
     marcarComoLeida() {
@@ -13,6 +13,6 @@ export class Notificacion {
     }
 
     fueLeida() {
-        return this.fechaLeida.isNull(); // === null?
+        return this.fechaLeida;
     }
 }
