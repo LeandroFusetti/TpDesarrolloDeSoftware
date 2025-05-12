@@ -1,6 +1,7 @@
 import { config } from "./config.js";
 import express from "express";
 import { Server } from "./server.js";
+import routes from "./birbnb/routes/routes.js";
 
 const app = express();
 const port = config.SERVER_PORT;
@@ -12,6 +13,9 @@ const server = new Server(app, port);
 // Register controller in server
 // server.setController(NameClassController, productController);
 
-// server.configureRoutes();
+routes.forEach(r => {
+    server.addRoute(r)
+});
+
 server.configureHealthCheck();
 server.launch();
