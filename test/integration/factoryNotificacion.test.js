@@ -1,9 +1,9 @@
-import { FactoryNotificacion } from "../../models/entities/FactoryNotificacion.js";
-import { Reserva } from "../../models/entities/Reserva.js";
-import { RangoFechas } from "../../models/entities/RangoFechas.js";
-import { EstadoReserva } from "../../models/entities/EstadoReserva.js";
-import { Notificacion } from "../../models/entities/Notificacion.js";
-import {Alojamiento} from "../../models/entities/Alojamiento.js";
+import { FactoryNotificacion } from "../../birbnb/models/entities/FactoryNotificacion.js";
+import { Reserva } from "../../birbnb/models/entities/Reserva.js";
+import { RangoFechas } from "../../birbnb/models/entities/RangoFechas.js";
+import { EstadoReserva } from "../../birbnb/models/entities/EstadoReserva.js";
+import { Notificacion } from "../../birbnb/models/entities/Notificacion.js";
+import {Alojamiento} from "../../birbnb/models/entities/Alojamiento.js";
 
 describe('Pruebas de la clase FactoryNotificacion y Notificacion', () => {
     let notificacion;
