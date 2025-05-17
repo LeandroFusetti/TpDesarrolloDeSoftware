@@ -1,4 +1,22 @@
 import { reservationSchema } from '../schemas/reservationSchema.js'
+import { crearRangoFechasDesdeStrings } from '../utils/rangoFechasUtils.js';
+
+
+const aReservaRest = (reserva) => {
+    return {
+        id: reserva.id,
+        huespedReservador: reserva.huespedReservador,
+        cantHuespedes: reserva.cantHuespedes,
+        alojamiento: reserva.alojamiento,
+        rangoFechas: {
+            fechaInicio: reserva.rangoFechas.fechaInicio,
+            fechaFin: reserva.rangoFechas.fechaFin
+        },
+        precioPorNoche: reserva.precioPorNoche,
+        estado: reserva.estado,
+        fechaAlta: reserva.fechaAlta
+    }
+}
 
 export class ReservationController {
 
@@ -31,11 +49,14 @@ export class ReservationController {
             rangoFechas: { fechaInicio, fechaFin } 
         } = resultBody.data
 
-        // Transformas fechas a localDate
-        const fechaInicioLocalDate = new Date(fechaInicio)
-        const fechaFinLocalDate = new Date(fechaFin)
+        const rangoFechas = crearRangoFechasDesdeStrings(fechaInicio, fechaFin)
 
-        this.ReservationService.createReservation(idAlojamiento, idHuespedReservador, cantHuespedes, fechaFinLocalDate, fechaInicioLocalDate)
+        const reservac = this.ReservationService.createReservation(idAlojamiento, idHuespedReservador, cantHuespedes, rangoFechas)
+
+        res.status(201).json({
+            message: "Reserva creada",
+            reserva: aReservaRest(reservac)
+        })
     }
 
 }

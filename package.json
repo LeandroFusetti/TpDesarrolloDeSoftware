@@ -22,7 +22,8 @@
   "description": "![Node.js](https://img.shields.io/badge/Node.js-18.x-green)\r ![NPM](https://img.shields.io/badge/NPM-%3E%3D6.0.0-red)\r ![Estado](https://img.shields.io/badge/status-en%20desarrollo-yellow)",
   "dependencies": {
     "dotenv": "^16.5.0",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "zod": "^3.24.4"
   },
   "devDependencies": {
     "jest": "^29.7.0",
