@@ -1,4 +1,6 @@
 export class Usuario {
+    id; 
+    
     constructor(nombre, email, tipoUsuario) {
         this.nombre = nombre;
         this.email = email;

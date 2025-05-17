@@ -1,4 +1,6 @@
 export class Alojamiento {
+    id; 
+    
     constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax) {
         this.anfitrion = anfitrion;
         this.nombre = nombre;

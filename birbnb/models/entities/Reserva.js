@@ -1,6 +1,8 @@
 import {EstadoReserva} from "./EstadoReserva.js";
 
 export class Reserva {
+    id;
+    
     constructor(fechaAlta, huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche) {
         this.fechaAlta = fechaAlta;
         this.huespedReservador = huespedReservador;

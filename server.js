@@ -3,6 +3,7 @@ import express from "express";
 export class Server {
     #app;
     #controllers = {};
+    #routes = [];
 
     constructor(app, port) {
         this.#app = app;
@@ -38,7 +39,14 @@ export class Server {
         return controller;
     }
 
+    // Check method
     configureRoutes() {
-        // ControllerRoutes(this.app, this.getController.bind(this));
+        this.#routes.foreach(r => {
+            this.app.use(r(this.getController.bind(this)))
+        })
+    }   
+    
+    addRoute(route) {
+        this.#routes.push(route)
     }
 }

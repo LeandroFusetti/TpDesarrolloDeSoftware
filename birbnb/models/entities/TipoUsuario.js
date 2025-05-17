@@ -1,5 +1,4 @@
-import { Reserva } from "./Reserva";
-import { FactoryNotificacion } from "./FactoryNotificacion";
+
 export const TipoUsuario = {
     HUESPED : "HUESPED",
     ANFITRION: "ANFITRION"
