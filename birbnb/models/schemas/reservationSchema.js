@@ -29,9 +29,9 @@ export const reservationSchema = new mongoose.Schema({
         default: Date.now
     },
     huespedReservador: {
-        //type: mongoose.Schema.Types.ObjectId,
-        type:String,
-        //ref: 'Usuario',
+        type: mongoose.Schema.Types.ObjectId,
+        //type:String,
+        ref: 'Usuario',
         required: true
     },
     cantHuespedes: {

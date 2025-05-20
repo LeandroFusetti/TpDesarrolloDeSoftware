@@ -12,6 +12,8 @@ import { UserRepository } from "./birbnb/models/repositories/userRepository.js";
 import { AlojamientoRepository } from "./birbnb/models/repositories/alojamientoRepository.js";
 import { ReservationService } from "./birbnb/services/reservationService.js";
 import { ReservationController } from "./birbnb/controllers/reservationController.js";
+import { UserController } from "./birbnb/controllers/userController.js";
+import { UsuarioService } from "./birbnb/services/usuarioService.js";
 
 const app = express();
 const port = config.SERVER_PORT;
@@ -24,9 +26,13 @@ const userRepo = new UserRepository();
 const alojamientoRepo = new AlojamientoRepository();
 
 const reservationService = new ReservationService(alojamientoRepo, userRepo, reservationRepo);
-const reservationController = new ReservationController(reservationService);    
+const reservationController = new ReservationController(reservationService);   
+
+const userService = new UsuarioService( userRepo, reservationRepo);
+const userController = new UserController(userService);    
 
 server.setController(ReservationController, reservationController);
+server.setController(UserController, userController);
 
 /*
 routes.forEach(r => {

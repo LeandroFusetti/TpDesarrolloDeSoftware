@@ -24,9 +24,6 @@ export class ReservationController {
         this.ReservationService = ReservationService
     }
 
-
-
-
     async createReservation(req, res,next) {
 
         try {

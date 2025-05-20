@@ -1,5 +1,6 @@
 import { Reserva } from '../models/entities/Reserva.js'
 import { EstadoReserva } from '../models/entities/EstadoReserva.js'
+import{Usuario}from '../models/entities/Usuario.js'
 //import { NotFoundError, ValidateError, ConflictError } from '../models/errors/AppError.js'
 
 export class ReservationService {
@@ -19,7 +20,7 @@ export class ReservationService {
         */
 
         const alojamiento = "alojamiento1"
-        const huesped = "husped1"
+        
         
 
 /*
@@ -41,8 +42,13 @@ export class ReservationService {
             throw new Error("La cantidad de huéspedes excede la capacidad del alojamiento")
         }
 */
-        const reservaGuardada =  new Reserva(new Date(), huesped, cantHuespedes, alojamiento, rangoFechas,215, EstadoReserva.PENDIENTE )
-
+        const reservaGuardada =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamiento, rangoFechas,215, EstadoReserva.PENDIENTE )
+        this.userRepository.save(reservaGuardada)
+        const usuario=this.userRepository.buscarUsuarioPorId(idHuespedReservador)
+        console.log(usuario);
+        
+        usuario.agregarReserva(reservaGuardada)
+        this.userRepository.save(usuario)
         const reservawid = this.reservaRepository.save(reservaGuardada)
         return reservawid
     }
