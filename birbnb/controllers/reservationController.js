@@ -1,4 +1,4 @@
-import { reservationSchema } from '../schemas/reservationSchema.js'
+import { reservationSchema } from '../models/schemas/reservationSchema.js'
 import { crearRangoFechasDesdeStrings } from '../utils/rangoFechasUtils.js';
 
 

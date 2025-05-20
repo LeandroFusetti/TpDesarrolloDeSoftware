@@ -1,4 +1,6 @@
 import express from "express";
+import { configureRoutes } from "../routes/index.js";
+import { errorHandler } from "../middlewares/errorHandler.js";
 
 export class Server {
     #app;
@@ -41,10 +43,19 @@ export class Server {
 
     // Check method
     configureRoutes() {
-        this.#routes.foreach(r => {
-            this.app.use(r(this.getController.bind(this)))
-        })
-    }   
+        configureRoutes(this.app, this.getController.bind(this));
+        
+        // Middleware para manejar rutas no encontradas
+        this.#app.use((req, res, next) => {
+        res.status(404).json({
+            status: 'fail',
+            message: "La ruta solicitada no existe"
+        });
+        });
+
+        // Middleware global de manejo de errores -> Antes estaba en cada controller
+        this.#app.use(errorHandler);
+    }  
     
     addRoute(route) {
         this.#routes.push(route)
