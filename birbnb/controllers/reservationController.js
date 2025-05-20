@@ -24,8 +24,22 @@ export class ReservationController {
         this.ReservationService = ReservationService
     }
 
-    createReservation(req, res) {
 
+
+
+    async createReservation(req, res,next) {
+
+        try {
+
+            const reserva = await this.ReservationService.create(req.body)
+            res.status(201).json({
+                message: "Reserva creada",
+                reserva: reserva
+            })
+        } catch (error) {
+            next(error)
+        }
+/*
         // {
         //     "huespedReservador": 1,
         //     "cantHuespedes": 2,
@@ -36,8 +50,10 @@ export class ReservationController {
         //     "alojamiento": 1
         // }
 
+        
         const resultBody = reservationSchema.safeParse(req.body)
-
+        console.log(resultBody);
+        
         if (!result.success) {
             return res.status(400).json({ error: result.error.issues });
         }
@@ -47,7 +63,7 @@ export class ReservationController {
             huespedReservador: idHuespedReservador, 
             cantHuespedes, 
             rangoFechas: { fechaInicio, fechaFin } 
-        } = resultBody.data
+        } = resultBody
 
         const rangoFechas = crearRangoFechasDesdeStrings(fechaInicio, fechaFin)
 
@@ -57,6 +73,8 @@ export class ReservationController {
             message: "Reserva creada",
             reserva: aReservaRest(reservac)
         })
+            */
     }
+
 
 }

@@ -14,6 +14,7 @@ export class Server {
     }
 
     configureHealthCheck() {
+        
         this.#app.get("/healthcheck", (req, res) => {
             res.status(200).json({ status: "OK" });
         });

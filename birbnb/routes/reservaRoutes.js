@@ -1,7 +1,15 @@
-//import { reservationController } from "../controllers/ReservationController.js";
+import { ReservationController } from "../controllers/reservationController.js";
 
 
 export function registrarReservaRutas(app, getController) {
+
+    
+       
+
+        app.post("/reservas",(req,res,next)=>{
+        getController(ReservationController).createReservation(req,res,next)
+    
+    })
     /* 
     
     app.get("/categories", (req, res, next) =>

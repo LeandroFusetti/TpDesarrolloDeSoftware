@@ -11,7 +11,7 @@ import { ReservationRepository } from "./birbnb/models/repositories/reservationR
 import { UserRepository } from "./birbnb/models/repositories/userRepository.js";
 import { AlojamientoRepository } from "./birbnb/models/repositories/alojamientoRepository.js";
 import { ReservationService } from "./birbnb/services/reservationService.js";
-import { ReservationController } from "./birbnb/controllers/ReservationController.js";
+import { ReservationController } from "./birbnb/controllers/reservationController.js";
 
 const app = express();
 const port = config.SERVER_PORT;
@@ -34,6 +34,6 @@ routes.forEach(r => {
 });
 */
 
-
+server.configureRoutes()
 server.configureHealthCheck();
 server.launch();

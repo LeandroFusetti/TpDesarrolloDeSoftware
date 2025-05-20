@@ -1,5 +1,5 @@
 // reservationSchema.js
-import { z } from 'zod'
+/*import { z } from 'zod'
 
 export const reservationSchema = z.object({
     alojamiento: z.number().int().positive(), // ID entero positivo
@@ -19,3 +19,52 @@ export const reservationSchema = z.object({
         path: ['fechaInicio']
     })
 })
+*/
+import mongoose from 'mongoose';
+import { Reserva } from '../entities/Reserva.js';
+import{EstadoReserva} from '../entities/EstadoReserva.js'
+export const reservationSchema = new mongoose.Schema({ 
+    fechaAlta: {
+        type: Date,
+        default: Date.now
+    },
+    huespedReservador: {
+        //type: mongoose.Schema.Types.ObjectId,
+        type:String,
+        //ref: 'Usuario',
+        required: true
+    },
+    cantHuespedes: {
+        type: Number,
+        required: true
+    },
+    alojamiento: {
+        //type: mongoose.Schema.Types.ObjectId,
+        //ref: 'Alojamiento',
+        type:String,
+        required: true
+    },
+    rangoFechas: {
+        fechaInicio: {
+            type: Date,
+            required: true
+        },
+        fechaFin: {
+            type: Date,
+            required: true
+        }
+    },
+    precioPorNoche: {
+        type: Number,
+        required: true
+    },
+    estado: {
+        type: String,
+        enum: Object.values(EstadoReserva),
+        default: EstadoReserva.PENDIENTE
+    }
+});
+
+reservationSchema.loadClass(Reserva);
+
+export const ReservationModel = mongoose.model('Reserva', reservationSchema);
