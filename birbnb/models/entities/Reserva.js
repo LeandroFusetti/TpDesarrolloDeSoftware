@@ -24,4 +24,7 @@ export class Reserva {
     actualizarEstado(estadoDeReserva) {
         this.estado = estadoDeReserva;
     }
+    cancelarReserva(){
+        this.estado=EstadoReserva.CANCELADA
+    }
 }

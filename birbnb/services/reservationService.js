@@ -1,7 +1,7 @@
 import { Reserva } from '../models/entities/Reserva.js'
 import { EstadoReserva } from '../models/entities/EstadoReserva.js'
 import{Usuario}from '../models/entities/Usuario.js'
-//import { NotFoundError, ValidateError, ConflictError } from '../models/errors/AppError.js'
+import { NotFoundError } from '../errors/AppError.js'
 
 export class ReservationService {
     constructor(alojamientoRepository, userRepository, reservaRepository) {
@@ -11,13 +11,9 @@ export class ReservationService {
 
     }
 
+
     async create(reserva) {
         const { alojamiento: idAlojamiento, huespedReservador: idHuespedReservador, cantHuespedes, rangoFechas } = reserva
-
-        /* 
-        const alojamiento = await this.alojamientoRepository.findById(idAlojamiento)
-        const huesped = await this.userRepository.findById(idHuespedReservador)
-        */
 
         const alojamiento = "alojamiento1"
         
@@ -42,20 +38,49 @@ export class ReservationService {
             throw new Error("La cantidad de huéspedes excede la capacidad del alojamiento")
         }
 */
-        const reservaGuardada =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamiento, rangoFechas,215, EstadoReserva.PENDIENTE )
-        this.userRepository.save(reservaGuardada)
-        const usuario=this.userRepository.buscarUsuarioPorId(idHuespedReservador)
-        console.log(usuario);
+        const reservaSinId =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamiento, rangoFechas,215)
+        console.log(reservaSinId);
         
-        usuario.agregarReserva(reservaGuardada)
-        this.userRepository.save(usuario)
-        const reservawid = this.reservaRepository.save(reservaGuardada)
-        return reservawid
-    }
-}
+        //const reservaGuardada =this.userRepository.save(reservaSinId)
+        //const usuario=this.userRepository.buscarUsuarioPorId(idHuespedReservador)
+      
+        
+        //usuario.agregarReserva(reservaGuardada)
+       // this.userRepository.save(usuario)
 
-/*
-const toDto = (reserva) => {
+       //con el .save hago el insert
+        const reservaGuardada = this.reservaRepository.save(reservaSinId)
+       
+        
+        //no anda hacerlo sin eldto
+        return reservaGuardada//this.toDto(reservaGuardada)
+    }
+
+    async findAll(filtro){
+        const reservas= await this.reservaRepository.findAll(filtro)
+        console.log(reservas);
+        
+        const result=reservas.map(reserva => this.toDto(reserva))
+        console.log(result);
+        
+        return result;
+    }
+
+    async cancelarReserva(reservaId){
+
+        const reserva = await this.reservaRepository.findById(reservaId)
+        
+        if (!reserva) {
+         throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
+        }
+        reserva.cancelarReserva()
+        const reservaCancelada= await this.reservaRepository.save(reserva)
+        console.log(reservaCancelada);
+        return this.toDto(reservaCancelada);
+        }
+    
+    
+    toDto(reserva) {
     return {
         id: reserva.id,
         huespedReservador: reserva.huespedReservador,
@@ -69,4 +94,7 @@ const toDto = (reserva) => {
         estado: reserva.estado,
         fechaAlta: reserva.fechaAlta
     }
-}*/
+}
+
+
+}

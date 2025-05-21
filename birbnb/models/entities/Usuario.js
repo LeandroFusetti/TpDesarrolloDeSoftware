@@ -4,10 +4,7 @@ export class Usuario {
     constructor(nombre, email, tipoUsuario) {
         this.nombre = nombre;
         this.email = email;
-        this.tipoUsuario = tipoUsuario;
-        this.reservas=[];
+        this.tipoUsuario = tipoUsuario; 
     }
-    agregarReserva(reserva){
-        this.reservas.push(reserva)
-    }
+    
 }

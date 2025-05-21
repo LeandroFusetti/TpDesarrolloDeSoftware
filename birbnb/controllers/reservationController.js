@@ -24,54 +24,48 @@ export class ReservationController {
         this.ReservationService = ReservationService
     }
 
-    async createReservation(req, res,next) {
+    async create(req, res,next) {
 
         try {
 
             const reserva = await this.ReservationService.create(req.body)
+            
+            
             res.status(201).json({
                 message: "Reserva creada",
                 reserva: reserva
             })
+            //implementar la clase de manejo d errores genericos
         } catch (error) {
             next(error)
         }
-/*
-        // {
-        //     "huespedReservador": 1,
-        //     "cantHuespedes": 2,
-        //     "rangoFechas": { -> Entiendo que el front me lo puede enviar de esta forma
-        //         "fechaInicio": "2023-10-01",
-        //         "fechaFin": "2023-10-05"
-        //     },
-        //     "alojamiento": 1
-        // }
 
-        
-        const resultBody = reservationSchema.safeParse(req.body)
-        console.log(resultBody);
-        
-        if (!result.success) {
-            return res.status(400).json({ error: result.error.issues });
-        }
-
-        const { 
-            alojamiento: idAlojamiento, 
-            huespedReservador: idHuespedReservador, 
-            cantHuespedes, 
-            rangoFechas: { fechaInicio, fechaFin } 
-        } = resultBody
-
-        const rangoFechas = crearRangoFechasDesdeStrings(fechaInicio, fechaFin)
-
-        const reservac = this.ReservationService.createReservation(idAlojamiento, idHuespedReservador, cantHuespedes, rangoFechas)
-
-        res.status(201).json({
-            message: "Reserva creada",
-            reserva: aReservaRest(reservac)
-        })
-            */
     }
 
-
+    async findAll(req,res,next){
+        try {
+            const filtro= req.query.huespedReservador
+            
+            
+            const reservas= await this.ReservationService.findAll(filtro)
+            console.log(reservas);
+            
+            res.status(200).json({
+                reservas
+            })
+        } catch (error) {
+            next(error)
+        }
+    }
+    async cancelarReserva(req,res,next){
+        try {
+            const { id } = req.params;
+            const reserva= await this.ReservationService.cancelarReserva(id)
+            res.status(201).json({
+                reserva
+            })
+        } catch (error) {
+            next(error)
+        }
+    }
 }
