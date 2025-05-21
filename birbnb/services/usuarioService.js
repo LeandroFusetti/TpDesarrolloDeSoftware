@@ -36,6 +36,9 @@ export class UsuarioService {
         if(tipo =="HUSPED"){
            var tipoUsuario = TipoUsuario.HUESPED
         }
+        if(tipo =="ANFITRION"){
+           var tipoUsuario = TipoUsuario.ANFITRION
+        }
         
         /* 
         const alojamiento = await this.alojamientoRepository.findById(idAlojamiento)

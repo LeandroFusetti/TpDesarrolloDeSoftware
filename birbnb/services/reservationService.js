@@ -11,35 +11,37 @@ export class ReservationService {
 
     }
 
-
     async create(reserva) {
         const { alojamiento: idAlojamiento, huespedReservador: idHuespedReservador, cantHuespedes, rangoFechas } = reserva
 
-        const alojamiento = "alojamiento1"
-        
-        
+        const alojamientoDoc = await this.alojamientoRepository.findById(idAlojamiento)
+        // const huespedDoc = awati 
 
-/*
-        if (!alojamiento) {
+        console.log(alojamientoDoc)
+        console.log(alojamientoDoc.reservas)
+
+        //const{__v,reservas,createdAt,updatedAt,anfitrion,...alojamientoReducido}=alojamientoDoc
+
+        if (!alojamientoDoc) {
             throw new NotFoundError(`Alojamiento con id ${idAlojamiento} no encontrado`) 
         } 
-
+/* 
         if (!huesped) {
             throw new NotFoundError(`Huesped con id ${idHuespedReservador} no encontrado`) 
-        }
+        } */
         
         // Validate rangoFechas
-        if (alojamiento.estaReservado(rangoFechas)) {
-            throw new Error("El alojamiento ya está reservado en esas fechas")
+        if (!alojamientoDoc.estasDisponibleEn(rangoFechas)) {
+            throw new NotFoundError("El alojamiento ya está reservado en esas fechas")
         }
 
         // Validate capacidad 
-        if (cantHuespedes > alojamiento.capacidad) {
+        if (cantHuespedes > alojamientoDoc.capacidad) {
             throw new Error("La cantidad de huéspedes excede la capacidad del alojamiento")
         }
-*/        
-        const reservaSinId =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamiento, rangoFechas,215)
-        console.log(reservaSinId);
+       
+        const reservaSinId =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamientoDoc, rangoFechas,alojamientoDoc.precioPorNoche)
+        
         
         //const reservaGuardada =this.userRepository.save(reservaSinId)
         //const usuario=this.userRepository.buscarUsuarioPorId(idHuespedReservador)
@@ -49,16 +51,15 @@ export class ReservationService {
        // this.userRepository.save(usuario)
 
        //con el .save hago el insert
-        const reservaGuardada = this.reservaRepository.save(reservaSinId)
-       
+        const reservaGuardada = await this.reservaRepository.save(reservaSinId)
         
-        //no anda hacerlo sin eldto
-        return reservaGuardada//this.toDto(reservaGuardada)
+       
+        return this.toDto(reservaGuardada)
     }
 
-    async findAll(filtro){
-        const reservas= await this.reservaRepository.findAll(filtro)
-        console.log(reservas);
+    async findAll(filtros={}){
+        const reservas= await this.reservaRepository.findAll(filtros)
+        
         
         const result=reservas.map(reserva => this.toDto(reserva))
         console.log(result);
@@ -86,7 +87,7 @@ export class ReservationService {
         huespedReservador: reserva.huespedReservador,
         cantHuespedes: reserva.cantHuespedes,
         alojamiento: reserva.alojamiento,
-        rangoFechas: {
+       rangoFechas: {
             fechaInicio: reserva.rangoFechas.fechaInicio,
             fechaFin: reserva.rangoFechas.fechaFin
         },

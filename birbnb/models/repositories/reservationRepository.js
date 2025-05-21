@@ -39,10 +39,19 @@ export class ReservationRepository {
         )*/
 }
 
-async findAll(filtro){
-        return await this.model.find({huespedReservador: new ObjectId(filtro)} );
+async findAll(filtros){
+    const query={}
+    if (filtros.huespedReservador) {
+            query.huespedReservador = {huespedReservador: new ObjectId(filtros.huespedReservador)};
+        }
+        if (filtros.alojamiento) {
+            query.alojamiento = { alojamiento: new ObjectId(filtros.alojamiento)};
+        }
+       
+        return await this.model.find(query );
 
 }
+
  async findById(id) {
         return await this.model.findById(id);
     }

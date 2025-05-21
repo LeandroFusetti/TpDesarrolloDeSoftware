@@ -13,6 +13,10 @@ export class Reserva {
         this.precioPorNoche = precioPorNoche
     }
 
+    estaPendiente() {
+        return this.estado === EstadoReserva.PENDIENTE
+    }
+    
     estaConfirmada() {
         return this.estado === EstadoReserva.CONFIRMADA;
     }

@@ -39,11 +39,6 @@ export const alojamientoSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    reservas: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Reserva',
-        type: String
-    }],
     fotos: [{
          type: String
     }],

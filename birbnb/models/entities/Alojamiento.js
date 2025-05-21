@@ -17,10 +17,10 @@ export class Alojamiento {
         this.caracteristicas = [];
     }
 
-    estasDisponibleEn(rangoDeFechas) {
-        return  !this.reservas.some(res =>
-             res.estaConfirmada() && res.tieneFechaEntre(rangoDeFechas)
-        )
+   estasDisponibleEn(rangoDeFechas) {
+        return !this.reservas.some(res =>
+            res.estaConfirmada() && res.tieneFechaEntre(rangoDeFechas)
+         )
     }
 
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
@@ -34,4 +34,13 @@ export class Alojamiento {
     puedenAlojarse(cantHuespedes) {
         return cantHuespedes <= this.cantHuespedesMax;
     }
+
+    
+    agregarReservas(reservas) {
+        reservas.forEach(reserva => {
+            this.reservas.push(reserva)
+        });
+        
+    }
+    
 }

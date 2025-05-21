@@ -44,10 +44,13 @@ export class ReservationController {
 
     async findAll(req,res,next){
         try {
-            const filtro= req.query.huespedReservador
+            const filtros={
+               huespedReservador: req.query.huespedReservador,
+               alojamiento: req.query.alojamiento
+            } 
             
             
-            const reservas= await this.ReservationService.findAll(filtro)
+            const reservas= await this.ReservationService.findAll(filtros)
             console.log(reservas);
             
             res.status(200).json({

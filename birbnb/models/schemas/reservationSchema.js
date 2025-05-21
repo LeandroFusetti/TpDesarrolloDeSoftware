@@ -39,9 +39,8 @@ export const reservationSchema = new mongoose.Schema({
         required: true
     },
     alojamiento: {
-        //type: mongoose.Schema.Types.ObjectId,
-        //ref: 'Alojamiento',
-        type:String,
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Alojamiento',
         required: true
     },
     rangoFechas: {

@@ -12,26 +12,20 @@
     }
 }*/
 import { AlojamientoModel } from '../schemas/alojamientoSchema.js';
+import { ReservationModel } from '../schemas/reservationSchema.js';
 import { Types } from 'mongoose';
-const { ObjectId } = Types;
+// const { ObjectId } = Types;
 
 export class AlojamientoRepository {
-    //reservations = [];
-/*
-    save(reservation) {
-        reservation.id = this.reservations.length + 1; 
-        this.reservations.push(reservation);
-        return reservation;
-    }
-    */
-    constructor(){
-        this.model=AlojamientoModel
+
+    constructor() {
+        this.model = AlojamientoModel
     }
 
-    async save(alojamiento){
+    async save(alojamiento) {
         //hacerlo d la otra forma
-        if(alojamiento.id){
-            const alojamientoActualizada =await this.model.findByIdAndUpdate(alojamiento.id,alojamiento)
+        if(alojamiento.id) {
+            const alojamientoActualizada = await this.model.findByIdAndUpdate(alojamiento.id,alojamiento)
             return alojamientoActualizada
         }else{
             const nuevoAlojamiento= new this.model(alojamiento)
@@ -56,8 +50,22 @@ async findAll(filtro){
 
 }
 */
- async findById(id) {
-        return await this.model.findById(id).populate("anfitrion")
+    async findById(id) {
+        const alojamiento = await this.model.findById(id).populate("anfitrion")
+        
+        if ( alojamiento ) {
+            const reservasTraidas = await ReservationModel.find({ alojamiento: alojamiento._id })
+
+            const reservasConRango = reservasTraidas.map(r => {
+                r.rangoFechas = new RangoFechas(
+                    new Date(r.RangoFechasInicio)
+                )
+            })
+
+            alojamiento.reservas = reservasConRango 
+            
+        }
+        return alojamiento
     }
 /*
 async save(reservation) {
