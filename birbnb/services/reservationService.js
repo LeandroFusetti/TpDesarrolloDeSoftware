@@ -37,7 +37,7 @@ export class ReservationService {
         if (cantHuespedes > alojamiento.capacidad) {
             throw new Error("La cantidad de huéspedes excede la capacidad del alojamiento")
         }
-*/
+*/        
         const reservaSinId =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamiento, rangoFechas,215)
         console.log(reservaSinId);
         

@@ -16,12 +16,7 @@ export const usuarioSchema = new mongoose.Schema({
         type: String,
         enum: Object.values(TipoUsuario),
         default: TipoUsuario.HUESPED
-    },
-    reservas: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Reserva', 
-        autopopulate: true 
-    }]
+    }
 }, {
     timestamps: true
 });

@@ -35,7 +35,7 @@ export class ReservationController {
                 message: "Reserva creada",
                 reserva: reserva
             })
-            //implementar la clase de manejo d errores genericos
+            
         } catch (error) {
             next(error)
         }

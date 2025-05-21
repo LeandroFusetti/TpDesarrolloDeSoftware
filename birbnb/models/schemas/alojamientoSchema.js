@@ -45,15 +45,8 @@ export const alojamientoSchema = new mongoose.Schema({
         type: String
     }],
     fotos: [{
-    descripcion: {
-        type: String,
-        required: true
-    },
-    path: {
-        type: String,
-        required: true
-    }
-}],
+         type: String
+    }],
     caracteristicas: [{
         type: String
     }]

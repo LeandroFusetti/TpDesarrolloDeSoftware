@@ -14,6 +14,8 @@ import { ReservationService } from "./birbnb/services/reservationService.js";
 import { ReservationController } from "./birbnb/controllers/reservationController.js";
 import { UserController } from "./birbnb/controllers/userController.js";
 import { UsuarioService } from "./birbnb/services/usuarioService.js";
+import { AlojamientoController } from "./birbnb/controllers/alojamientoController.js";
+import { AlojamientoService } from "./birbnb/services/alojamientoService.js";
 
 const app = express();
 const port = config.SERVER_PORT;
@@ -25,11 +27,19 @@ const reservationRepo = new ReservationRepository();
 const userRepo = new UserRepository();
 const alojamientoRepo = new AlojamientoRepository();
 
+
 const reservationService = new ReservationService(alojamientoRepo, userRepo, reservationRepo);
 const reservationController = new ReservationController(reservationService);   
+ 
+const alojamientoService= new AlojamientoService(alojamientoRepo,userRepo,reservationRepo)
+const alojamientoController= new AlojamientoController(alojamientoService)
+
 
 const userService = new UsuarioService( userRepo, reservationRepo);
 const userController = new UserController(userService);    
+
+
+server.setController(AlojamientoController, alojamientoController);
 
 server.setController(ReservationController, reservationController);
 server.setController(UserController, userController);

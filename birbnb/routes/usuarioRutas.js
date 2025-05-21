@@ -8,6 +8,7 @@ export function registrarUsuarioRutas(app, getController) {
         
     })
     app.get("/usuarios/:id",(req,res,next)=>{
+        
         getController(UserController).findById(req,res,next)
     })
 
