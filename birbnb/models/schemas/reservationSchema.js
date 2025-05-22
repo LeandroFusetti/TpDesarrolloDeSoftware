@@ -57,9 +57,7 @@ export const reservationSchema = new mongoose.Schema({
         fechaFin: {
             type: Date,
             required: true
-        }
-            
-           
+        }    
     },
     */
     precioPorNoche: {

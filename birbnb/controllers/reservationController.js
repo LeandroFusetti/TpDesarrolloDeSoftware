@@ -1,23 +1,6 @@
 import { reservationSchema } from '../models/schemas/reservationSchema.js'
 import { crearRangoFechasDesdeStrings } from '../utils/rangoFechasUtils.js';
 
-
-const aReservaRest = (reserva) => {
-    return {
-        id: reserva.id,
-        huespedReservador: reserva.huespedReservador,
-        cantHuespedes: reserva.cantHuespedes,
-        alojamiento: reserva.alojamiento,
-        rangoFechas: {
-            fechaInicio: reserva.rangoFechas.fechaInicio,
-            fechaFin: reserva.rangoFechas.fechaFin
-        },
-        precioPorNoche: reserva.precioPorNoche,
-        estado: reserva.estado,
-        fechaAlta: reserva.fechaAlta
-    }
-}
-
 export class ReservationController {
 
     constructor(ReservationService) {
@@ -27,31 +10,26 @@ export class ReservationController {
     async create(req, res,next) {
 
         try {
-
             const reserva = await this.ReservationService.create(req.body)
-            
             
             res.status(201).json({
                 message: "Reserva creada",
                 reserva: reserva
             })
-            
         } catch (error) {
             next(error)
         }
 
     }
 
-    async findAll(req,res,next){
+    async findAll(req,res,next) {
         try {
-            const filtros={
+            const filtros = {
                huespedReservador: req.query.huespedReservador,
                alojamiento: req.query.alojamiento
             } 
             
-            
-            const reservas= await this.ReservationService.findAll(filtros)
-            console.log(reservas);
+            const reservas = await this.ReservationService.findAll(filtros)
             
             res.status(200).json({
                 reservas
@@ -60,11 +38,15 @@ export class ReservationController {
             next(error)
         }
     }
-    async cancelarReserva(req,res,next){
+    
+    async update(req,res,next){
         try {
             const { id } = req.params;
-            const reserva= await this.ReservationService.cancelarReserva(id)
+            const updateDate = req.body;
+            const reserva = await this.ReservationService.update(id, updateDate)
+
             res.status(201).json({
+                message: "Reserva Actualizada!",
                 reserva
             })
         } catch (error) {

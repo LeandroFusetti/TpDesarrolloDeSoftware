@@ -28,24 +28,28 @@ export class ReservationRepository {
         }
     }   
 
-async findAll(filtros){
-    const query={}
-    if (filtros.huespedReservador) {
-            query.huespedReservador = {huespedReservador: new ObjectId(filtros.huespedReservador)};
-            return await this.model.find(query.huespedReservador);
-        }
-        if (filtros.alojamiento) {
-            query.alojamiento = { alojamiento: new ObjectId(filtros.alojamiento)};
-            return await this.model.find(query.alojamiento);
-        }
-       
+    async findAll(filtros = {}) {
+        const query = {}
+
+        if (filtros.huespedReservador) {
+                query.huespedReservador = {huespedReservador: new ObjectId(filtros.huespedReservador)};
+                return await this.model.find(query.huespedReservador);
+            }
+            if (filtros.alojamiento) {
+                query.alojamiento = { alojamiento: new ObjectId(filtros.alojamiento)};
+                return await this.model.find(query.alojamiento);
+            }else return await this.model.find(query);
         
+            
 
-}
-
- async findById(id) {
-        return await this.model.findById(id);
     }
+
+    async findById(id) {
+        return await this.model.findById(id)
+        .populate("huespedReservador")
+        .populate("alojamiento");
+    }
+
 /*
 async save(reservation) {
         const newReservation = new this.model(reservation);
