@@ -31,17 +31,23 @@ export class ReservationRepository {
     async findAll(filtros = {}) {
         const query = {}
 
-        if (filtros.huespedReservador) {
-                query.huespedReservador = {huespedReservador: new ObjectId(filtros.huespedReservador)};
-                return await this.model.find(query.huespedReservador);
-            }
-            if (filtros.alojamiento) {
+        if (filtros.idHuespedReservador) {
+                query.huespedReservador = filtros.idHuespedReservador
+
+                // = {huespedReservador: new ObjectId(filtros.huespedReservador)};
+        
+        }
+
+        return await this.model.find(query /* query.huespedReservador*/ )
+            .populate("huespedReservador")
+            .populate("alojamiento")
+            
+        /* 
+        if (filtros.alojamiento) {
                 query.alojamiento = { alojamiento: new ObjectId(filtros.alojamiento)};
                 return await this.model.find(query.alojamiento);
             }else return await this.model.find(query);
-        
-            
-
+        */ 
     }
 
     async findById(id) {

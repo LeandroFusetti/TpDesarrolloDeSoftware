@@ -25,8 +25,8 @@ export class ReservationController {
     async findAll(req,res,next) {
         try {
             const filtros = {
-               huespedReservador: req.query.huespedReservador,
-               alojamiento: req.query.alojamiento
+               idhuespedReservador: req.query.idhuespedReservador,
+              // alojamiento: req.query.alojamiento
             } 
             
             const reservas = await this.ReservationService.findAll(filtros)
