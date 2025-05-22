@@ -23,6 +23,9 @@ export const reservationSchema = z.object({
 import mongoose from 'mongoose';
 import { Reserva } from '../entities/Reserva.js';
 import{EstadoReserva} from '../entities/EstadoReserva.js'
+import { RangoFechas } from '../entities/RangoFechas.js';
+import rangoFechasSchema  from './rangoDeFechasSchema.js';
+
 export const reservationSchema = new mongoose.Schema({ 
     fechaAlta: {
         type: Date,
@@ -43,7 +46,10 @@ export const reservationSchema = new mongoose.Schema({
         ref: 'Alojamiento',
         required: true
     },
-    rangoFechas: {
+    rangoFechas: rangoFechasSchema,
+    /* 
+     {
+        
         fechaInicio: {
             type: Date,
             required: true
@@ -52,7 +58,10 @@ export const reservationSchema = new mongoose.Schema({
             type: Date,
             required: true
         }
+            
+           
     },
+    */
     precioPorNoche: {
         type: Number,
         required: true

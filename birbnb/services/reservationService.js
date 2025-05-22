@@ -2,6 +2,7 @@ import { Reserva } from '../models/entities/Reserva.js'
 import { EstadoReserva } from '../models/entities/EstadoReserva.js'
 import{Usuario}from '../models/entities/Usuario.js'
 import { NotFoundError } from '../errors/AppError.js'
+import { RangoFechas } from '../models/entities/RangoFechas.js'
 
 export class ReservationService {
     constructor(alojamientoRepository, userRepository, reservaRepository) {
@@ -14,8 +15,12 @@ export class ReservationService {
     async create(reserva) {
         const { alojamiento: idAlojamiento, huespedReservador: idHuespedReservador, cantHuespedes, rangoFechas } = reserva
 
+        // Instanciar rangoFechas
+        const rangoFechasInstanciado = new RangoFechas(rangoFechas.fechaInicio, rangoFechas.fechaFin)
+        console.log(rangoFechasInstanciado)
+
         const alojamientoDoc = await this.alojamientoRepository.findById(idAlojamiento)
-        // const huespedDoc = awati 
+        // const huespedDoc = await
 
         console.log(alojamientoDoc)
         console.log(alojamientoDoc.reservas)
@@ -31,7 +36,7 @@ export class ReservationService {
         } */
         
         // Validate rangoFechas
-        if (!alojamientoDoc.estasDisponibleEn(rangoFechas)) {
+        if (!alojamientoDoc.estasDisponibleEn(rangoFechasInstanciado)) {
             throw new NotFoundError("El alojamiento ya está reservado en esas fechas")
         }
 
@@ -40,7 +45,7 @@ export class ReservationService {
             throw new Error("La cantidad de huéspedes excede la capacidad del alojamiento")
         }
        
-        const reservaSinId =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamientoDoc, rangoFechas,alojamientoDoc.precioPorNoche)
+        const reservaSinId =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamientoDoc, rangoFechasInstanciado, alojamientoDoc.precioPorNoche)
         
         
         //const reservaGuardada =this.userRepository.save(reservaSinId)

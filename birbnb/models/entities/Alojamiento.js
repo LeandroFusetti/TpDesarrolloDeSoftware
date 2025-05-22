@@ -19,7 +19,7 @@ export class Alojamiento {
 
    estasDisponibleEn(rangoDeFechas) {
         return !this.reservas.some(res =>
-            res.estaConfirmada() && res.tieneFechaEntre(rangoDeFechas)
+            res.estaPendiente() && res.tieneFechaEntre(rangoDeFechas)
          )
     }
 

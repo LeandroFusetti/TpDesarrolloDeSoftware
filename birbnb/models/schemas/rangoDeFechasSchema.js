@@ -1,24 +1,11 @@
 import mongoose from 'mongoose';
 import { RangoFechas } from '../entities/RangoFechas.js';
 
-export const rangoFechas = new mongoose.Schema({
-    nombre: {
-        type: String,
-        required: true
-    },
-    email: {
-        type: String,
-        required: true,
-        unique: true
-    },
-    tipoUsuario: {
-        type: String,
-        enum: Object.values(TipoUsuario),
-        default: TipoUsuario.HUESPED
-    }
-}, {
-    timestamps: true
-});
+const rangoFechasSchema = new mongoose.Schema({
+  fechaInicio: Date,
+  fechaFin: Date
+}, { _id: false }); // Omitimos _id porque es embebido
 
-usuarioSchema.loadClass(Usuario);
-export const UserModel = mongoose.model('Usuario', usuarioSchema);
+rangoFechasSchema.loadClass(RangoFechas);
+
+export default rangoFechasSchema;

@@ -14,6 +14,9 @@
 import { AlojamientoModel } from '../schemas/alojamientoSchema.js';
 import { ReservationModel } from '../schemas/reservationSchema.js';
 import { Types } from 'mongoose';
+import { RangoFechas } from '../entities/RangoFechas.js';
+import { Reserva } from '../entities/Reserva.js';
+
 // const { ObjectId } = Types;
 
 export class AlojamientoRepository {
@@ -56,15 +59,32 @@ async findAll(filtro){
         if ( alojamiento ) {
             const reservasTraidas = await ReservationModel.find({ alojamiento: alojamiento._id })
 
+            /*
             const reservasConRango = reservasTraidas.map(r => {
-                r.rangoFechas = new RangoFechas(
-                    new Date(r.RangoFechasInicio)
-                )
-            })
+                const rangoFechasI = new RangoFechas(
+                    new Date(r.rangoFechas.fechaInicio),
+                    new Date(r.rangoFechas.fechaFin)
+                );
 
-            alojamiento.reservas = reservasConRango 
+                const reservaInstanciada = new Reserva(
+                    r.fechaAlta,
+                    r.huespedReservador,
+                    r.cantHuespedes,
+                    r.alojamiento,
+                    rangoFechasI,
+                    r.precioPorNoche
+                );
+
+                reservaInstanciada.id = r._id;
+                reservaInstanciada.estado = r.estado;
+                return reservaInstanciada;
+                
+            })
+            */
+            alojamiento.reservas = reservasTraidas
             
         }
+
         return alojamiento
     }
 /*
