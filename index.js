@@ -11,6 +11,11 @@ import { AlojamientoRepository } from "./birbnb/models/repositories/alojamientoR
 import { AlojamientoController} from "./birbnb/controllers/alojamientoController.js";
 import { AlojamientoService } from "./birbnb/services/alojamientoService.js";
 
+import swaggerUi from 'swagger-ui-express';
+import fs from 'fs';
+
+
+
 
 
 const app = express();
@@ -19,6 +24,11 @@ const server = new Server(app, port);
 
 MongoDBClient.connect();
 
+// Leé el archivo JSON
+const swaggerDocument = JSON.parse(fs.readFileSync('./swagger.json', 'utf8'));
+
+// Montá Swagger en /api-docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 const reservationRepo = new ReservationRepository();
 const userRepo = new UserRepository();
 const alojamientoRepo = new AlojamientoRepository();

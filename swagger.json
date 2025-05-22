@@ -1,0 +1,46 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Birbnb API",
+    "version": "1.0.0",
+    "description": "Documentación de la API de Birbnb"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/reservations": {
+      "get": {
+        "summary": "Obtener todas las reservas",
+        "tags": ["Reservas"],
+        "responses": {
+          "200": {
+            "description": "Lista de reservas"
+          }
+        }
+      }
+    },
+    "/alojamientos": {
+      "get": {
+        "summary": "Obtener todos los alojamientos",
+        "tags": ["Alojamientos"],
+        "responses": {
+          "200": {
+            "description": "Lista de alojamientos"
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear un alojamiento",
+        "tags": ["Alojamientos"],
+        "responses": {
+          "201": {
+            "description": "Creación de un alojamiento"
+          }
+        }
+      }
+    }
+  }
+}
