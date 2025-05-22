@@ -1,0 +1,52 @@
+
+export class AlojamientoController {
+
+    constructor(AlojamientoService) {
+        this.AlojamientoService = AlojamientoService
+    }
+
+  
+    async createAlojamiento(req, res,next) {
+
+        try {
+            
+            const alojamiento = await this.AlojamientoService.create(req.body)
+            
+            res.status(201).json({
+                message: "Alojamiento creado",
+                reserva: alojamiento
+            })
+        } catch (error) {
+            next(error)
+        }
+
+    }
+    async findById(req, res, next) {
+      try {
+        const alojamiento = await this.AlojamientoService.findById(req.params.id);
+        res.json(alojamiento);
+      } catch (error) {
+        next(error);
+      }
+    }
+
+    async findByFiltro(req, res, next) {
+        try {
+            const filtros = {
+                pais: req.query.pais,
+                ciudad: req.query.ciudad,
+                precioMin: req.query.precioMin,
+                precioMax: req.query.precioMax,
+                huespedesMin: req.query.huespedesMin,
+                caractEspecial:req.query.caractEspecial,
+            };
+    
+            const alojamientos = await this.AlojamientoService.findByFiltro(filtros);
+
+            res.status(200).json(alojamientos);
+        } catch (error) {
+            next(error);
+        }
+    }
+    
+}
