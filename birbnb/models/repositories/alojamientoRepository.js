@@ -31,11 +31,12 @@ export class AlojamientoRepository {
         const query ={}
 
         if (filtros.pais) {
-            query.direccion.pais = filtros.pais;
+        query["direccion.pais"] = filtros.pais;
         }
         if (filtros.ciudad) {
-            query.direccion.ciudad = filtros.ciudad;
+        query["direccion.ciudad"] = filtros.ciudad;
         }
+
         if (filtros.precioMin) {
             query.precioPorNoche = { $gt: Number(filtros.precioMin) };
         }
@@ -45,8 +46,8 @@ export class AlojamientoRepository {
         if (filtros.huespedesMin) {
             query.cantHuespedesMax = { $gt: Number(filtros.huespedesMin) };
         }
-        if (filtros.caractEspecial) {
-            query.caractEspecial = filtros.caractEspecial ;
+        if (filtros.caractEspecial && filtros.caractEspecial.length > 0) {
+        query.caracteristicas = { $all: filtros.caractEspecial };
         }
         return await this.model.find(query)/*.populate('Reserva')*/;
     

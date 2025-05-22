@@ -38,8 +38,12 @@ export class AlojamientoController {
                 precioMin: req.query.precioMin,
                 precioMax: req.query.precioMax,
                 huespedesMin: req.query.huespedesMin,
-                caractEspecial:req.query.caractEspecial,
-            };
+                caractEspecial: []
+                };
+
+                if(req.query.caractEspecial){
+                    filtros.caractEspecial = req.query.caractEspecial.split(",")
+                }
     
             const alojamientos = await this.AlojamientoService.findByFiltro(filtros);
 

@@ -24,14 +24,70 @@
     },
     "/alojamientos": {
       "get": {
-        "summary": "Obtener todos los alojamientos",
-        "tags": ["Alojamientos"],
-        "responses": {
-          "200": {
-            "description": "Lista de alojamientos"
-          }
-        }
-      },
+  "summary": "Obtener todos los alojamientos",
+  "tags": ["Alojamientos"],
+  "parameters": [
+    {
+      "name": "pais",
+      "in": "query",
+      "description": "Filtrar por país",
+      "required": false,
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "ciudad",
+      "in": "query",
+      "description": "Filtrar por ciudad",
+      "required": false,
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "precioMin",
+      "in": "query",
+      "description": "Precio mínimo por noche",
+      "required": false,
+      "schema": {
+        "type": "number"
+      }
+    },
+    {
+      "name": "precioMax",
+      "in": "query",
+      "description": "Precio máximo por noche",
+      "required": false,
+      "schema": {
+        "type": "number"
+      }
+    },
+    {
+      "name": "huespedesMin",
+      "in": "query",
+      "description": "Cantidad mínima de huéspedes",
+      "required": false,
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "caractEspecial",
+      "in": "query",
+      "description": "Características especiales, separadas por coma (ej: WIFI,PISCINA)",
+      "required": false,
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Lista de alojamientos"
+    }
+  }
+},
       "post": {
         "summary": "Crear un alojamiento",
         "tags": ["Alojamientos"],
