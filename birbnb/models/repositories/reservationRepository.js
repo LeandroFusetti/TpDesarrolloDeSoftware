@@ -16,39 +16,30 @@ export class ReservationRepository {
         this.model=ReservationModel
     }
 
-    async save(reserva){
-        //hacerlo d la otra forma
-        if(reserva.id){
-            const reservaActualizada =await this.model.findByIdAndUpdate(reserva.id,reserva)
+    async save(reserva) {
+
+        if (reserva.id) {
+            const reservaActualizada = await this.model.findByIdAndUpdate(reserva.id,reserva)
             return reservaActualizada
-        }else{
-            const nuevaReserva= new this.model(reserva)
-            const reservaGuardada= nuevaReserva.save()
+        } else {
+            const nuevaReserva = new this.model(reserva)
+            const reservaGuardada = await nuevaReserva.save()
             return reservaGuardada
         }
-/*
-       const query = reservation.id ? { _id: reservation.id } : { _id: new this.model()._id };
-        return await this.model.findOneAndUpdate(
-            query,
-            reservation,
-            { 
-                new: true, 
-                runValidators: true,
-                upsert: true
-            }
-        )*/
-}
+    }   
 
 async findAll(filtros){
     const query={}
     if (filtros.huespedReservador) {
             query.huespedReservador = {huespedReservador: new ObjectId(filtros.huespedReservador)};
+            return await this.model.find(query.huespedReservador);
         }
         if (filtros.alojamiento) {
             query.alojamiento = { alojamiento: new ObjectId(filtros.alojamiento)};
+            return await this.model.find(query.alojamiento);
         }
        
-        return await this.model.find(query );
+        
 
 }
 

@@ -1,7 +1,5 @@
 import { Reserva } from '../models/entities/Reserva.js'
-import { EstadoReserva } from '../models/entities/EstadoReserva.js'
-import{Usuario}from '../models/entities/Usuario.js'
-import { NotFoundError } from '../errors/AppError.js'
+import { NotFoundError, NotAvailable, NotHuespedCapacity } from '../errors/AppError.js'
 import { RangoFechas } from '../models/entities/RangoFechas.js'
 
 export class ReservationService {
@@ -9,7 +7,6 @@ export class ReservationService {
         this.reservaRepository = reservaRepository
         this.alojamientoRepository = alojamientoRepository
         this.userRepository = userRepository
-
     }
 
     async create(reserva) {
@@ -17,48 +14,33 @@ export class ReservationService {
 
         // Instanciar rangoFechas
         const rangoFechasInstanciado = new RangoFechas(rangoFechas.fechaInicio, rangoFechas.fechaFin)
-        console.log(rangoFechasInstanciado)
 
         const alojamientoDoc = await this.alojamientoRepository.findById(idAlojamiento)
-        // const huespedDoc = await
+        const huespedDoc = await this.userRepository.findById(idHuespedReservador)
 
-        console.log(alojamientoDoc)
-        console.log(alojamientoDoc.reservas)
-
-        //const{__v,reservas,createdAt,updatedAt,anfitrion,...alojamientoReducido}=alojamientoDoc
 
         if (!alojamientoDoc) {
             throw new NotFoundError(`Alojamiento con id ${idAlojamiento} no encontrado`) 
         } 
-/* 
-        if (!huesped) {
+ 
+        if (!huespedDoc) {
             throw new NotFoundError(`Huesped con id ${idHuespedReservador} no encontrado`) 
-        } */
+        } 
         
         // Validate rangoFechas
         if (!alojamientoDoc.estasDisponibleEn(rangoFechasInstanciado)) {
-            throw new NotFoundError("El alojamiento ya está reservado en esas fechas")
+            throw new NotAvailable("El alojamiento ya está reservado en esas fechas")
         }
 
         // Validate capacidad 
         if (cantHuespedes > alojamientoDoc.capacidad) {
-            throw new Error("La cantidad de huéspedes excede la capacidad del alojamiento")
+            throw new NotHuespedCapacity("La cantidad de huéspedes excede la capacidad del alojamiento")
         }
        
-        const reservaSinId =  new Reserva(new Date(), idHuespedReservador, cantHuespedes, alojamientoDoc, rangoFechasInstanciado, alojamientoDoc.precioPorNoche)
-        
-        
-        //const reservaGuardada =this.userRepository.save(reservaSinId)
-        //const usuario=this.userRepository.buscarUsuarioPorId(idHuespedReservador)
-      
-        
-        //usuario.agregarReserva(reservaGuardada)
-       // this.userRepository.save(usuario)
+        const reservaSinId = new Reserva(new Date(), huespedDoc, cantHuespedes, alojamientoDoc, rangoFechasInstanciado, alojamientoDoc.precioPorNoche)
 
-       //con el .save hago el insert
         const reservaGuardada = await this.reservaRepository.save(reservaSinId)
         
-       
         return this.toDto(reservaGuardada)
     }
 
@@ -72,7 +54,7 @@ export class ReservationService {
         return result;
     }
 
-    async cancelarReserva(reservaId){
+    async cancelarReserva(reservaId) {
 
         const reserva = await this.reservaRepository.findById(reservaId)
         
@@ -83,24 +65,23 @@ export class ReservationService {
         const reservaCancelada= await this.reservaRepository.save(reserva)
         console.log(reservaCancelada);
         return this.toDto(reservaCancelada);
-        }
-    
-    
-    toDto(reserva) {
-    return {
-        id: reserva.id,
-        huespedReservador: reserva.huespedReservador,
-        cantHuespedes: reserva.cantHuespedes,
-        alojamiento: reserva.alojamiento,
-       rangoFechas: {
-            fechaInicio: reserva.rangoFechas.fechaInicio,
-            fechaFin: reserva.rangoFechas.fechaFin
-        },
-        precioPorNoche: reserva.precioPorNoche,
-        estado: reserva.estado,
-        fechaAlta: reserva.fechaAlta
     }
-}
-
+    
+    // Cambiar dto, se puede añadir dto de alojamiento directo aca... 
+    toDto(reserva) {
+        return {
+            id: reserva.id,
+            huespedReservador: reserva.huespedReservador,
+            cantHuespedes: reserva.cantHuespedes,
+            alojamiento: reserva.alojamiento,
+            rangoFechas: {
+                fechaInicio: reserva.rangoFechas.fechaInicio,
+                fechaFin: reserva.rangoFechas.fechaFin
+            },
+            precioPorNoche: reserva.precioPorNoche,
+            estado: reserva.estado,
+            fechaAlta: reserva.fechaAlta
+        }
+    }
 
 }

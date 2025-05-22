@@ -27,7 +27,7 @@ export class AlojamientoRepository {
 
     async save(alojamiento) {
         //hacerlo d la otra forma
-        if(alojamiento.id) {
+        if (alojamiento.id) {
             const alojamientoActualizada = await this.model.findByIdAndUpdate(alojamiento.id,alojamiento)
             return alojamientoActualizada
         }else{
@@ -81,6 +81,7 @@ async findAll(filtro){
                 
             })
             */
+
             alojamiento.reservas = reservasTraidas
             
         }

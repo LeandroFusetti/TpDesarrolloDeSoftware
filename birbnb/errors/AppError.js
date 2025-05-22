@@ -9,6 +9,18 @@ export class AppError extends Error {
   }
 }
 
+export class NotHuespedCapacity extends AppError {
+  constructor(message = 'Capacidad de huéspedes excedida') {
+    super(message, 409);
+  }
+}
+
+export class NotAvailable extends AppError { 
+  constructor(message = 'Alojamiento no disponible') {
+    super(message, 409);
+  }
+}
+
 export class NotFoundError extends AppError {
   constructor(message = 'Recurso no encontrado') {
     super(message, 404);
