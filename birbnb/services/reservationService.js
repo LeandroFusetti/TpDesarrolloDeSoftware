@@ -66,6 +66,7 @@ export class ReservationService {
             throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
         }
         
+        
         const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
 
         // Para enviar/recibir mensajes
@@ -75,17 +76,26 @@ export class ReservationService {
         const nuevoEstado = updatedData.estado?.toUpperCase();
 
         if (nuevoEstado) { 
+            
+            
            // Aclaracion ->  Esto solo lo podria hacer el anfitrion, pero por ahora no tenemos auth. 
-            if (nuevoEstado === "CONFIRMADA" /* Y esta validado */) {
-                const cambioEstadoReserva = new CambioEstadoReserva(reserva, nuevoEstado, huesped)
+            if (nuevoEstado === "CONFIRMADA" || nuevoEstado==="CANCELADA") {
+                
+                
+                const cambioEstadoReserva = new CambioEstadoReserva( nuevoEstado,reserva, huesped)
+                
+
                 const notificacionCreada = cambioEstadoReserva.cambiarEstadoReserva()
+                
+                
                 await this.notificacionRepository.save(notificacionCreada)
             }
 
             // Seguir por aca... MANDAR A CAMBIOESTADO
+            /*
             if (nuevoEstado !== "CANCELADA") {
                 throw new ConflictError ("No se puede modificar el estado de la reserva a algo distinto de cancelada")
-            } 
+            } */
 
             if (reserva.estaCancelada()) {
                 throw new ConflictError ("No se puede cancelar una reserva ya que esta cancelada")
