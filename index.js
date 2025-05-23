@@ -3,7 +3,9 @@ import express from "express";
 import { Server } from "./birbnb/server/server.js";
 import { MongoDBClient } from "./birbnb/config/database.js";
 
+// para hardcodear a la BD
 import { NotificacionModel } from "./birbnb/models/schemas/notificacionSchema.js";
+import { UserModel } from "./birbnb/models/schemas/usuarioSchema.js";
 
 import { TipoUsuario } from "./birbnb/models/entities/TipoUsuario.js";
 import { Moneda } from "./birbnb/models/entities/Moneda.js";
@@ -48,14 +50,23 @@ routes.forEach(r => {
 });
 */
 
+/*
 await NotificacionModel.create({
   mensaje: "¡Tienes una nueva reserva!",
-  usuario: "664b1f2e2c8b9a001e2e4a7c", // ID válido de usuario
+  usuario: "682fb2c4fabd47296d3d5fb2", // ID válido de usuario
   fechaAlta: new Date(),
   leida: false,
   fechaLeida: null
 });
-console.log('Notificación insertada');
+console.log('Notificación insertada'); */
+
+/*
+await UserModel.create({
+  nombre: "pepe",
+  email: "pepe@gmail.com",
+  tipoUsuario: "HUESPED"
+});
+console.log('Usario insertado');*/
 
 server.configureRoutes()
 server.configureHealthCheck();

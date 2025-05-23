@@ -6,4 +6,8 @@ export class Usuario {
         this.email = email;
         this.tipoUsuario = tipoUsuario;
     }
+
+    esFeliz() {
+        return true;
+    }
 }

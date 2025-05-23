@@ -2,6 +2,44 @@ import { Notificacion } from '../entities/Notificacion.js';
 import { NotificacionModel } from '../schemas/notificacionSchema.js';
 import {ObjectId} from "mongodb";
 
+export class notificacionRepository {
+    constructor() {
+        this.model = NotificacionModel;
+    }
+
+    async findAll(filters = {}) {
+        const query = {};
+        if (filters.leida !== undefined) {
+            query.leida = filters.leida === 'true';
+        }
+        if (filters.usuario) {
+            query.usuario = new ObjectId(filters.usuario);
+        }
+        const notificacionesDB = await this.model.find(query);
+        return notificacionesDB
+        // return notificacionesDB.map(fromNotiDb);
+
+    }
+
+    async save(notificacion) {
+
+        if (notificacion.id) {
+            const notificacionActualizada = await this.model.findByIdAndUpdate(notificacion.id, notificacion)
+            return notificacionActualizada
+        } else {
+            const nuevaNotificacion = new this.model(notificacion)
+            const notificacionGuardada = await nuevaNotificacion.save()
+            return notificacionGuardada
+        }
+    }
+
+    async findById(notificacionID) {
+        return await this.model.findById(notificacionID)
+        .populate("usuario");
+    }
+}
+
+/*
 // 🔄 Dominio → Documento DB
 function toNotiDb(noti) {
     return {
@@ -24,48 +62,4 @@ function fromNotiDb(notiDB) {
         notiDB.fechaLeida
     );
     return noti;
-};
-
-export class notificacionRepository {
-    constructor() {
-        this.model = NotificacionModel;
-    }
-
-    async findAll(filters = {}) {
-        const query = {};
-        if (filters.leidas !== undefined) {
-            query.leida = filters.leidas === 'true';
-        }
-        if (filters.usuarioId) {
-            query.usuario = new ObjectId(filters.usuarioId);
-        }
-        const notificacionesDB = await this.model.find(query);
-        return notificacionesDB
-        // return notificacionesDB.map(fromNotiDb);
-
-    }
-
-    //async save()
-
-
-
-    /*
-    async obtenerNotificaciones(usuarioId) {
-        return this.notificaciones.filter(notificacion => notificacion.usuarioId === usuarioId);
-    }
-
-    async crearNotificacion(notificacion) {
-        this.notificaciones.push(notificacion);
-        return notificacion;
-    }
-
-    async marcarComoLeida(id) {
-        const notificacion = this.notificaciones.find(n => n.id === id);
-        if (notificacion) {
-            notificacion.leida = true;
-            return notificacion;
-        }
-        throw new Error("Notificación no encontrada");
-    }
-    */
-}
+};*/
