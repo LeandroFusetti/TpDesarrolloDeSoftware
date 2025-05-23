@@ -14,6 +14,9 @@ export function registrarReservaRutas(app, getController) {
         app.patch("/reservas/:id", (req,res,next) => {
             getController(ReservationController).update(req,res,next)
         })
+        app.put("/reservas/:id", (req,res,next) => {
+            getController(ReservationController).update(req,res,next)
+        })
 
     /* 
     

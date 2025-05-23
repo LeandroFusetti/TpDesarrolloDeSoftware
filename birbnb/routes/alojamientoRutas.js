@@ -11,7 +11,4 @@ export function registrarAlojamientoRutas(app, getController) {
                 });
     
 
-
-   
-
 }

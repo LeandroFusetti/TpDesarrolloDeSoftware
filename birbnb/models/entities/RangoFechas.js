@@ -5,7 +5,7 @@ export class RangoFechas {
     }
 
     seSuperponeCon(rangoDeFechas) {
-        console.log("seSuperponeCon", this.fechaInicio, this.fechaFin, rangoDeFechas.fechaInicio, rangoDeFechas.fechaFin);
+        //console.log("seSuperponeCon", this.fechaInicio, this.fechaFin, rangoDeFechas.fechaInicio, rangoDeFechas.fechaFin);
         return this.fechaInicio < rangoDeFechas.fechaFin &&
                 this.fechaFin > rangoDeFechas.fechaInicio;
     }

@@ -56,9 +56,10 @@ export class ReservationService {
         const reserva = await this.reservaRepository.findById(reservaId)
         
         if (!reserva) {
-         throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
+            throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
         }
-
+        
+        const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
         const nuevoEstado = updatedData.estado?.toUpperCase();
 
         if (nuevoEstado) { 
@@ -76,6 +77,23 @@ export class ReservationService {
 
             reserva.cancelarReserva()
         }
+
+        if(updatedData.cantHuespedes){
+            if(!alojamientoDoc.puedenAlojarse(updatedData.cantHuespedes)){
+                throw new ConflictError ("La cantidad de huspedes supera la cantidad maxima del alojamiento maxima")
+            }
+            reserva.actualizarCantidadHuespedes(updatedData.cantHuespedes)
+        }
+
+        if(updatedData.rangoFechas){
+            const rangoFechasInstanciado = new RangoFechas(updatedData.rangoFechas.fechaInicio, updatedData.rangoFechas.fechaFin) 
+
+            if (!alojamientoDoc.estasDisponibleEn(rangoFechasInstanciado)) {
+            throw new NotAvailable("El alojamiento ya está reservado en esas fechas")
+            }
+            reserva.rangoFechas=updatedData.rangoFechas
+        }
+        
 
         await this.reservaRepository.save(reserva)
         const reservaActualizada = await this.reservaRepository.findById(reservaId)

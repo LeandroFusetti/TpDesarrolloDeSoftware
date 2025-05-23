@@ -32,7 +32,9 @@ export class Reserva {
     actualizarEstado(estadoDeReserva) {
         this.estado = estadoDeReserva;
     }
-
+    actualizarCantidadHuespedes(cantHuespedes){
+        this.cantHuespedes=cantHuespedes;
+    }
     cancelarReserva() {
         this.estado = EstadoReserva.CANCELADA
     }
@@ -42,4 +44,5 @@ export class Reserva {
         const fechaInicial = new Date(this.rangoFechas.fechaInicio);
         return fechaActual > fechaInicial;
     }
+
 }
