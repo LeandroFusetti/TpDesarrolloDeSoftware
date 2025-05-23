@@ -17,7 +17,7 @@ export class AlojamientoRepository {
 
     async save(alojamiento) {
         if (alojamiento.id) {
-            const alojamientoActualizada = await this.model.findByIdAndUpdate(alojamiento.id,alojamiento)
+            const alojamientoActualizada = await this.model.findByIdAndUpdate(alojamiento.id,alojamiento, { new: true })
             return alojamientoActualizada
         }else{
             const nuevoAlojamiento= new this.model(alojamiento)

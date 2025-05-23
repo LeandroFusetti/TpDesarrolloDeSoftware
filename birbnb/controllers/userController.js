@@ -1,6 +1,4 @@
 
-
-
 export class UserController {
 
     constructor(UsuarioService) {
@@ -15,14 +13,13 @@ export class UserController {
         next(error);
       }
     }
-    async createUsuario(req, res,next) {
-
+    
+    async createUsuario(req, res, next) {
         try {
-
             const usuario = await this.UsuarioService.create(req.body)
             res.status(201).json({
                 message: "Usuario creado",
-                reserva: usuario
+                usuario: usuario
             })
         } catch (error) {
             next(error)

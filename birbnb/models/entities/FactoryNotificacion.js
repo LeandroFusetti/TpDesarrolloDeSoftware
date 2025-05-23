@@ -7,16 +7,18 @@ const mensajesPorEstado = {
     [EstadoReserva.PENDIENTE]: "Reserva pendiente ha confirmar"
 };
 
+// Esto deberia ser estatico (java), para poder llamarlo desde cualquier lado sin instanciarlo. 
 export class FactoryNotificacion {
     constructor() {}
 
-    crearSegunReserva(reserva) {
-        const reservador = reserva.huespedReservador;
-        const mensaje = this.mensajeReserva(reserva);
-        return new Notificacion(mensaje, reservador);
+    static crearNotificacionPara(destinatario, mensaje) {
+        // const reservador = reserva.huespedReservador;
+        // const mensaje = this.mensajeReserva(reserva);
+        return new Notificacion(mensaje, destinatario);
     }
 
-    mensajeReserva(reserva) {
+    // Por ahora en desuso, ya que el msg se genera en la clase de cambioEstadoReserva
+    static mensajeReserva(reserva) {
         return `${mensajesPorEstado[reserva.estado]} en ${reserva.alojamiento.nombre} ${reserva.rangoFechas.printRangoFechas()}`
     }
 }

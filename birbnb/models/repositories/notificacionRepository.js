@@ -12,10 +12,12 @@ export class notificacionRepository {
         if (filters.leida !== undefined) {
             query.leida = filters.leida === 'true';
         }
+
         if (filters.usuario) {
             query.usuario = new ObjectId(filters.usuario);
         }
-        const notificacionesDB = await this.model.find(query);
+
+        const notificacionesDB = await this.model.find(query); // populate("usuario"); ??
         return notificacionesDB
         // return notificacionesDB.map(fromNotiDb);
 
@@ -24,7 +26,7 @@ export class notificacionRepository {
     async save(notificacion) {
 
         if (notificacion.id) {
-            const notificacionActualizada = await this.model.findByIdAndUpdate(notificacion.id, notificacion)
+            const notificacionActualizada = await this.model.findByIdAndUpdate(notificacion.id, notificacion, { new: true })
             return notificacionActualizada
         } else {
             const nuevaNotificacion = new this.model(notificacion)

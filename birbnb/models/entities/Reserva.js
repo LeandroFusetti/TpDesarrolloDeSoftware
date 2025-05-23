@@ -13,6 +13,23 @@ export class Reserva {
         this.precioPorNoche = precioPorNoche
     }
 
+    // cambios de estado
+
+    confirmarReserva() { 
+        this.estado = EstadoReserva.CONFIRMADA;
+    }
+
+    cancelarReserva() {
+        this.estado = EstadoReserva.CANCELADA
+    }
+
+    /*
+    actualizarEstado(estadoDeReserva) {
+        this.estado = estadoDeReserva;
+    } */
+
+    // chequeos de estado
+    
     estaCancelada() {
         return this.estado === EstadoReserva.CANCELADA;
     }
@@ -25,20 +42,18 @@ export class Reserva {
         return this.estado === EstadoReserva.CONFIRMADA;
     }
 
+    // validaciones
+
     tieneFechaEntre(rangoDeFechas) {
        return this.rangoFechas.seSuperponeCon(rangoDeFechas);
     }
 
-    actualizarEstado(estadoDeReserva) {
-        this.estado = estadoDeReserva;
-    }
+    // otros
+
     actualizarCantidadHuespedes(cantHuespedes){
         this.cantHuespedes=cantHuespedes;
     }
-    cancelarReserva() {
-        this.estado = EstadoReserva.CANCELADA
-    }
-
+    
     pasoFechaInicial() {
         const fechaActual = new Date();
         const fechaInicial = new Date(this.rangoFechas.fechaInicio);

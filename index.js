@@ -48,7 +48,7 @@ const alojamientoController = new AlojamientoController(alojamientoService);
 
 const userService = new UsuarioService(userRepo, reservationRepo);
 const notificacionService = new NotificacionService(notificacionRepo);
-const reservationService = new ReservationService(alojamientoRepo, userRepo, reservationRepo);
+const reservationService = new ReservationService(alojamientoRepo, userRepo, reservationRepo, notificacionRepo);
 
 const userController = new UserController(userService);   
 const notificacionController = new NotificacionController(notificacionService, notificacionRepo);

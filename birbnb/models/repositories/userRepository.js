@@ -1,4 +1,3 @@
-
 import { UserModel } from '../schemas/usuarioSchema.js';
 export class UserRepository {
  
@@ -14,11 +13,11 @@ export class UserRepository {
     }
 
     */
-    constructor(){
-           this.model=UserModel
-       }
+    constructor() {
+        this.model = UserModel
+    }
    
-       async save(usuario){
+    async save(usuario){
           const query = usuario.id ? { _id: usuario.id } : { _id: new this.model()._id };
            return await this.model.findOneAndUpdate(
                query,

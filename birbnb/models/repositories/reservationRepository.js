@@ -19,11 +19,11 @@ export class ReservationRepository {
             const reservaGuardada = await nuevaReserva.save()
             return fromReservaDb(reservaGuardada)
         }
-    }   
+    }    
 
     async findAll(filtros = {}) {
         const query = {}
-        
+
         if (filtros.huespedReservador) {
                 query.huespedReservador = filtros.huespedReservador
                 // = {huespedReservador: new ObjectId(filtros.huespedReservador)};
