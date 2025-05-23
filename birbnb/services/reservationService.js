@@ -1,8 +1,6 @@
 import { Reserva } from '../models/entities/Reserva.js'
 import { NotFoundError, NotAvailable, NotHuespedCapacity, ConflictError } from '../errors/AppError.js'
 import { RangoFechas } from '../models/entities/RangoFechas.js'
-import { FactoryNotificacion } from '../models/entities/FactoryNotificacion.js'
-import { Estado } from '../models/entities/EstadoReserva.js'
 import { CambioEstadoReserva } from '../models/entities/CambioEstadoReserva.js'
 
 export class ReservationService {

@@ -1,4 +1,4 @@
-import { FactoryNotificacion } from "./FactoryNotificacion";
+import { FactoryNotificacion } from "./FactoryNotificacion.js";
 
 export class CambioEstadoReserva {
     fecha;
