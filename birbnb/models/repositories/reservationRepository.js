@@ -30,15 +30,17 @@ export class ReservationRepository {
 
     async findAll(filtros = {}) {
         const query = {}
-
-        if (filtros.idHuespedReservador) {
-                query.huespedReservador = filtros.idHuespedReservador
+        console.log(filtros);
+        
+        if (filtros.huespedReservador) {
+                query.huespedReservador = filtros.huespedReservador
 
                 // = {huespedReservador: new ObjectId(filtros.huespedReservador)};
         
         }
-
-        return await this.model.find(query /* query.huespedReservador*/ )
+        
+        
+        return await this.model.find(query )
             .populate("huespedReservador")
             .populate("alojamiento")
             
