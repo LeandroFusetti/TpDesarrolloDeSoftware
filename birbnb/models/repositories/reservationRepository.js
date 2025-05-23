@@ -31,8 +31,8 @@ export class ReservationRepository {
     async findAll(filtros = {}) {
         const query = {}
 
-        if (filtros.idHuespedReservador) {
-                query.huespedReservador = filtros.idHuespedReservador
+        if (filtros.huespedReservador) {
+                query.huespedReservador = filtros.huespedReservador
 
                 // = {huespedReservador: new ObjectId(filtros.huespedReservador)};
         
