@@ -19,7 +19,7 @@ export class ReservationRepository {
     async save(reserva) {
 
         if (reserva.id) {
-            const reservaActualizada = await this.model.findByIdAndUpdate(reserva.id,reserva)
+            const reservaActualizada = await this.model.findByIdAndUpdate(reserva.id, reserva, { new: true })
             return reservaActualizada
         } else {
             const nuevaReserva = new this.model(reserva)
