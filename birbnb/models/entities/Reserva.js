@@ -1,4 +1,4 @@
-import {EstadoReserva} from "./EstadoReserva.js";
+import {EstadoReserva, Pendiente} from "./EstadoReserva.js";
 
 export class Reserva {
     id;
@@ -9,7 +9,7 @@ export class Reserva {
         this.cantHuespedes = cantHuespedes;
         this.alojamiento = alojamiento;
         this.rangoFechas = rangoFechas;
-        this.estado = EstadoReserva.PENDIENTE;
+        this.estado = new Pendiente();
         this.precioPorNoche = precioPorNoche
     }
 

@@ -52,6 +52,7 @@ export class ReservationService {
     }
 
     async findAll(filtros={}) {
+        
         const reservas = await this.reservaRepository.findAll(filtros)
         
         const result = reservas.map(reserva => this.toDto(reserva))

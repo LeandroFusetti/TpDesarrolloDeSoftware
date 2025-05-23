@@ -80,6 +80,24 @@
       "schema": {
         "type": "string"
       }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "description": "Cantidad de documentos por página",
+      "required": false,
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "page",
+      "in": "query",
+      "description": "Número de página",
+      "required": false,
+      "schema": {
+        "type": "integer"
+      }
     }
   ],
   "responses": {

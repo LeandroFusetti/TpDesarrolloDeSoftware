@@ -47,12 +47,26 @@ export class AlojamientoService {
         return alojamientoGuardado
     }
 
-    async findByFiltro(filtros){
+    async findByFiltro(filtros, page, limit) {
 
-          const alojamientos = await this.alojamientoRepository.findAll(filtros);
-          return alojamientos.map(alojamiento => this.toDTO(alojamiento));
+      const limpios = {};
 
+      for (const clave in filtros) {
+        const valor = filtros[clave];
+        if (valor !== undefined && valor !== null && valor !== '') {
+          limpios[clave] = valor;
+        }
+      }
 
-    }
+      const skip = (page - 1) * limit;
 
+        const alojamientos = await 
+          this.alojamientoRepository.findAll(limpios, skip, limit)
+
+        return {
+          page,
+          limit,
+          data: alojamientos.map(alojamiento => this.toDTO(alojamiento))
+        };
+      }
 }
