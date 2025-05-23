@@ -1,11 +1,11 @@
-/*
+
 export const EstadoReserva = {
     PENDIENTE: "PENDIENTE",
     CONFIRMADA: "CONFIRMADA",
     CANCELADA: "CANCELADA"
-};*/
+};
 
-
+/*
 export class EstadoReserva {
 
     constructor() { }
@@ -48,3 +48,5 @@ export class Cancelada extends EstadoReserva {
         throw new ConflictError ("No se puede confirmar una reserva que esta cancelada")
     }
 } 
+
+*/

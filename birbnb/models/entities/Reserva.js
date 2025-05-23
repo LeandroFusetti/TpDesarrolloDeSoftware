@@ -1,4 +1,4 @@
-import {EstadoReserva, Pendiente} from "./EstadoReserva.js";
+import {EstadoReserva} from "./EstadoReserva.js";
 
 export class Reserva {
     id;
@@ -9,27 +9,23 @@ export class Reserva {
         this.cantHuespedes = cantHuespedes;
         this.alojamiento = alojamiento;
         this.rangoFechas = rangoFechas;
-        this.estado = new Pendiente();
+        this.estado = EstadoReserva.PENDIENTE /*new Pendiente()*/;
         this.precioPorNoche = precioPorNoche
     }
 
     // cambios de estado
 
     confirmarReserva() { 
-        this.estado = EstadoReserva.CONFIRMADA;
+        
+        this.estado=EstadoReserva.CONFIRMADA 
     }
 
     cancelarReserva() {
-        this.estado = EstadoReserva.CANCELADA
+        this.estado=EstadoReserva.CANCELADA 
     }
 
-    /*
-    actualizarEstado(estadoDeReserva) {
-        this.estado = estadoDeReserva;
-    } */
+    // consultas de estado
 
-    // chequeos de estado
-    
     estaCancelada() {
         return this.estado === EstadoReserva.CANCELADA;
     }

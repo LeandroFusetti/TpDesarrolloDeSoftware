@@ -41,16 +41,34 @@ export class ReservationRepository {
                                             .populate("alojamiento");
         return fromReservaDb(reservaEncontrada);
     }
+    
 }
 
 const fromReservaDb = (reservaDB) => {
+
+    /*
+    // Convierte el documento de Mongoose a un objeto plano
+    const plain = reservaDB.toObject ? reservaDB.toObject() : reservaDB;
+    // Convierte el estado a objeto
+    plain.estado = EstadoReserva.fromString(plain.estado);
+    */
+    /*
     // Solo convierte el campo estado, el resto queda igual
-    reservaDB.estado = EstadoReserva.fromString(reservaDB.estado);
+    console.log(reservaDB.estado);
+    const claseEstado = EstadoReserva.fromString(reservaDB.estado);
+    console.log(claseEstado);
+    reservaDB.estado = claseEstado;
+    console.log(reservaDB.estado);
+    return reservaDB;
+    */
     return reservaDB;
 }
 
 const toReservaDB = (reserva) => {
+    /*
     // Solo convierte el campo estado, el resto queda igual 
     reserva.estado = reserva.estado.toString();
+    */
+   
     return reserva;
 }

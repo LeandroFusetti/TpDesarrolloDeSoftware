@@ -2,6 +2,7 @@ import { Reserva } from '../models/entities/Reserva.js'
 import { NotFoundError, NotAvailable, NotHuespedCapacity, ConflictError } from '../errors/AppError.js'
 import { RangoFechas } from '../models/entities/RangoFechas.js'
 import { CambioEstadoReserva } from '../models/entities/CambioEstadoReserva.js'
+import { FactoryNotificacion } from '../models/entities/FactoryNotificacion.js'
 
 export class ReservationService {
     constructor(alojamientoRepository, userRepository, reservaRepository, notificacionRepository) {
@@ -16,7 +17,8 @@ export class ReservationService {
 
         // Instanciar rangoFechas
         const rangoFechasInstanciado = new RangoFechas(rangoFechas.fechaInicio, rangoFechas.fechaFin) // Sacar el date del constructor y ponerlo aca...
-
+        
+        
         const alojamientoDoc = await this.alojamientoRepository.findById(idAlojamiento)
         const huespedDoc = await this.userRepository.findById(idHuespedReservador)
 
@@ -29,13 +31,15 @@ export class ReservationService {
             throw new NotFoundError(`Huesped con id ${idHuespedReservador} no encontrado`) 
         } 
         
+        
         // Validate rangoFechas
         if (!alojamientoDoc.estasDisponibleEn(rangoFechasInstanciado)) {
             throw new NotAvailable("El alojamiento ya está reservado en esas fechas")
         }
-
+       
+        
         // Validate capacidad 
-        if (cantHuespedes > alojamientoDoc.capacidad) {
+        if (cantHuespedes > alojamientoDoc.cantHuespedesMax) {
             throw new NotHuespedCapacity("La cantidad de huéspedes excede la capacidad del alojamiento")
         }
        
@@ -47,7 +51,13 @@ export class ReservationService {
         //const notificacion = FactoryNotificacion.crearSegunReserva(reservaGuardada)
         //console.log(notificacion)
         // const notificacionGuardada = await this.notificacionRepository.save(notificacion)
-
+        
+        
+        const mensaje = "Se ha hecho una reserva"+  alojamientoDoc.nombre 
+            // Llamar al factory para crear la notificacion
+        const notificacion = FactoryNotificacion.crearNotificacionPara(alojamientoDoc.anfitrion, mensaje)
+        await this.notificacionRepository.save(notificacion)
+        
         return this.toDto(reservaGuardada)
     }
 
@@ -62,11 +72,11 @@ export class ReservationService {
 
     async update(reservaId, updatedData) {
         const reserva = await this.reservaRepository.findById(reservaId)
+        console.log(reserva.estado);
         
         if (!reserva) {
             throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
         }
-        
         
         const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
 
@@ -77,33 +87,16 @@ export class ReservationService {
         const nuevoEstado = updatedData.estado?.toUpperCase();
 
         if (nuevoEstado) { 
-            
-            
+          
            // Aclaracion ->  Esto solo lo podria hacer el anfitrion, pero por ahora no tenemos auth. 
             if (nuevoEstado === "CONFIRMADA" || nuevoEstado==="CANCELADA") {
                 
-                
-                const cambioEstadoReserva = new CambioEstadoReserva( nuevoEstado,reserva, huesped)
-                
-
+                const cambioEstadoReserva = new CambioEstadoReserva(nuevoEstado, reserva, huesped) // OK
+ 
                 const notificacionCreada = cambioEstadoReserva.cambiarEstadoReserva()
-                
-                
-                await this.notificacionRepository.save(notificacionCreada)
-            }
 
-            // Seguir por aca... MANDAR A CAMBIOESTADO
-            /*
-            if (nuevoEstado !== "CANCELADA") {
-                throw new ConflictError ("No se puede modificar el estado de la reserva a algo distinto de cancelada")
-            } */
-
-            if (reserva.estaCancelada()) {
-                throw new ConflictError ("No se puede cancelar una reserva ya que esta cancelada")
-            } 
-            
-            if (reserva.pasoFechaInicial()) {
-                throw new ConflictError ("No se puede cancelar una reserva que ya ha pasado la fecha de inicio")
+                await this.notificacionRepository.save(notificacionCreada) // OK
+                
             }
         }
 
@@ -122,13 +115,15 @@ export class ReservationService {
             }
             reserva.rangoFechas=updatedData.rangoFechas
         }
+
+        // guardar los cambios en la reserva
         
         await this.reservaRepository.save(reserva)
         const reservaActualizada = await this.reservaRepository.findById(reservaId)
    
         return this.toDto(reservaActualizada);
     }
-
+    
     // Cambiar dto, se puede añadir dto de alojamiento directo aca... 
     toDto(reserva) {
         return {
@@ -145,7 +140,7 @@ export class ReservationService {
             fechaAlta: reserva.fechaAlta
         }
     }
-
+}
     /*** DISCLAIMER ****
      * 
     - Aca tenemos 2 opciones principales:
@@ -158,4 +153,4 @@ export class ReservationService {
     // Metodos auxiliares 
     
 
-}
+
