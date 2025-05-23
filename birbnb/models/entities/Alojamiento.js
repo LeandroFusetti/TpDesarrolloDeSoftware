@@ -1,7 +1,7 @@
 export class Alojamiento {
     id; 
     
-    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax) {
+    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas) {
         this.anfitrion = anfitrion;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -14,7 +14,7 @@ export class Alojamiento {
 
         this.reservas = [];
         this.fotos = [];
-        this.caracteristicas = [];
+        this.caracteristicas = caracteristicas;
     }
 
     estasDisponibleEn(rangoDeFechas) {
@@ -35,6 +35,7 @@ export class Alojamiento {
         return cantHuespedes <= this.cantHuespedesMax;
     }
 
+
     
     agregarReservas(reservas) {
         reservas.forEach(reserva => {
@@ -43,4 +44,5 @@ export class Alojamiento {
         
     }
     
+
 }

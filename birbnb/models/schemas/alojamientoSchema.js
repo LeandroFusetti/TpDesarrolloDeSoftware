@@ -32,13 +32,17 @@ export const alojamientoSchema = new mongoose.Schema({
         required: true
     },
     direccion: {
-        type: String,
-        required: true
+        calle: { type: String, required: true },
+        altura: { type: String, required: true },
+        ciudad: { type: String, required: true },
+        pais: { type: String, required: true }
+
     },
     cantHuespedesMax: {
         type: Number,
         required: true
     },
+
     fotos: [{
          type: String
     }],

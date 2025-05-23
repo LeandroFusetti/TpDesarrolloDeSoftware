@@ -1,3 +1,4 @@
+import { registrarAlojamientoRutas } from './alojamientoRoutes.js';
 import { registrarReservaRutas } from './reservaRoutes.js';
 import { registrarUsuarioRutas } from './usuarioRutas.js';
 import { registrarAlojamientoRutas } from './alojamientoRutas.js';

@@ -30,4 +30,27 @@ export class AlojamientoController {
       }
     }
 
+    async findByFiltro(req, res, next) {
+        try {
+            const filtros = {
+                pais: req.query.pais,
+                ciudad: req.query.ciudad,
+                precioMin: req.query.precioMin,
+                precioMax: req.query.precioMax,
+                huespedesMin: req.query.huespedesMin,
+                caractEspecial: []
+                };
+
+                if(req.query.caractEspecial){
+                    filtros.caractEspecial = req.query.caractEspecial.split(",")
+                }
+    
+            const alojamientos = await this.AlojamientoService.findByFiltro(filtros);
+
+            res.status(200).json(alojamientos);
+        } catch (error) {
+            next(error);
+        }
+    }
+
 }

@@ -32,16 +32,27 @@ export class AlojamientoService {
       horarioCheckIn:alojamiento.horarioCheckIn,
       horarioCheckout:alojamiento.horarioCheckout,
       direccion:alojamiento.direccion,
-      cantHuespedesMax:alojamiento.cantHuespedesMax
+      cantHuespedesMax:alojamiento.cantHuespedesMax,
+      caracteristicas: alojamiento.caracteristicas
+
     };
   }
 
     async create(alojamiento) {
-        const { anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax} = alojamiento
-   
-        const alojamientoParaGuardar= new Alojamiento(anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax)
+        const { anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax, caracteristicas} = alojamiento
+        const alojamientoParaGuardar= new Alojamiento(anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax, caracteristicas)
+
 
         const alojamientoGuardado = this.alojamientoRepository.save(alojamientoParaGuardar)
         return alojamientoGuardado
     }
+
+    async findByFiltro(filtros){
+
+          const alojamientos = await this.alojamientoRepository.findAll(filtros);
+          return alojamientos.map(alojamiento => this.toDTO(alojamiento));
+
+
+    }
+
 }
