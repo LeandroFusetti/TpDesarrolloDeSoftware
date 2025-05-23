@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { Reserva } from '../entities/Reserva.js';
-import{EstadoReserva} from '../entities/EstadoReserva.js'
+//import{ EstadoReserva } from '../entities/EstadoReserva.js'
 import { RangoFechas } from '../entities/RangoFechas.js';
 import rangoFechasSchema  from './rangoDeFechasSchema.js';
 
@@ -44,8 +44,8 @@ export const reservationSchema = new mongoose.Schema({
     },
     estado: {
         type: String,
-        enum: Object.values(EstadoReserva),
-        default: EstadoReserva.PENDIENTE
+        enum: ['CONFIRMADA', 'CANCELADA', 'PENDIENTE'],
+        required: true
     }
 });
 
