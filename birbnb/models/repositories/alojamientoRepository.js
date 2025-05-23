@@ -37,7 +37,7 @@ export class AlojamientoRepository {
     }
   
   
-      async findAll(filtros = {}, skip = 0, limit = 10){
+    async findAll(filtros = {}, skip = 0, limit = 10){
         const query ={}
 
         if (filtros.pais) {
@@ -62,8 +62,4 @@ export class AlojamientoRepository {
         return await AlojamientoModel.find(query).skip(skip).limit(limit);
     
     }
-
-        async count(filtros = {}) {
-        return await AlojamientoModel.countDocuments(filtros);
-        }
 }
