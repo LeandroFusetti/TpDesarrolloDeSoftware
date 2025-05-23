@@ -11,110 +11,197 @@
     }
   ],
   "paths": {
-    "/reservations": {
+    "/usuarios/{id}": {
+      "get": {
+        "summary": "Obtener usuario por ID",
+        "tags": ["Usuarios"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuario encontrado"
+          }
+        }
+      }
+    },
+    "/usuarios": {
+      "post": {
+        "summary": "Crear un nuevo usuario",
+        "tags": ["Usuarios"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuario creado"
+          }
+        }
+      }
+    },
+    "/notificaciones": {
+      "get": {
+        "summary": "Obtener notificaciones",
+        "tags": ["Notificaciones"],
+        "parameters": [
+          {
+            "name": "usuario",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "leida",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de notificaciones"
+          }
+        }
+      }
+    },
+    "/notificaciones/{id}": {
+      "patch": {
+        "summary": "Marcar notificación como leída",
+        "tags": ["Notificaciones"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notificación actualizada"
+          }
+        }
+      }
+    },
+    "/reservas": {
       "get": {
         "summary": "Obtener todas las reservas",
         "tags": ["Reservas"],
+        "parameters": [
+          {
+            "name": "huespedReservador",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Lista de reservas"
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear una reserva",
+        "tags": ["Reservas"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reserva creada"
+          }
+        }
+      }
+    },
+    "/reservas/{id}": {
+      "patch": {
+        "summary": "Actualizar una reserva",
+        "tags": ["Reservas"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reserva actualizada"
           }
         }
       }
     },
     "/alojamientos": {
       "get": {
-  "summary": "Obtener todos los alojamientos",
-  "tags": ["Alojamientos"],
-  "parameters": [
-    {
-      "name": "pais",
-      "in": "query",
-      "description": "Filtrar por país",
-      "required": false,
-      "schema": {
-        "type": "string"
-      }
-    },
-    {
-      "name": "ciudad",
-      "in": "query",
-      "description": "Filtrar por ciudad",
-      "required": false,
-      "schema": {
-        "type": "string"
-      }
-    },
-    {
-      "name": "precioMin",
-      "in": "query",
-      "description": "Precio mínimo por noche",
-      "required": false,
-      "schema": {
-        "type": "number"
-      }
-    },
-    {
-      "name": "precioMax",
-      "in": "query",
-      "description": "Precio máximo por noche",
-      "required": false,
-      "schema": {
-        "type": "number"
-      }
-    },
-    {
-      "name": "huespedesMin",
-      "in": "query",
-      "description": "Cantidad mínima de huéspedes",
-      "required": false,
-      "schema": {
-        "type": "integer"
-      }
-    },
-    {
-      "name": "caractEspecial",
-      "in": "query",
-      "description": "Características especiales, separadas por coma (ej: WIFI,PISCINA)",
-      "required": false,
-      "schema": {
-        "type": "string"
-      }
-    },
-    {
-      "name": "limit",
-      "in": "query",
-      "description": "Cantidad de documentos por página",
-      "required": false,
-      "schema": {
-        "type": "integer"
-      }
-    },
-    {
-      "name": "page",
-      "in": "query",
-      "description": "Número de página",
-      "required": false,
-      "schema": {
-        "type": "integer"
-      }
-    }
-  ],
-  "responses": {
-    "200": {
-      "description": "Lista de alojamientos"
-    }
-  }
-},
+        "summary": "Obtener todos los alojamientos (puede ser con filtros)",
+        "tags": ["Alojamientos"],
+        "parameters": [
+          { "name": "pais", "in": "query", "schema": { "type": "string" } },
+          { "name": "ciudad", "in": "query", "schema": { "type": "string" } },
+          { "name": "precioMin", "in": "query", "schema": { "type": "number" } },
+          { "name": "precioMax", "in": "query", "schema": { "type": "number" } },
+          { "name": "huespedesMin", "in": "query", "schema": { "type": "integer" } },
+          { "name": "caractEspecial", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de alojamientos"
+          }
+        }
+      },
       "post": {
         "summary": "Crear un alojamiento",
         "tags": ["Alojamientos"],
+        "requestBody": {
+          "required": true,
+          "content":{
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "description": "Creación de un alojamiento"
+            "description": "Alojamiento creado correctamente"
           }
         }
       }
+      
     }
   }
 }
