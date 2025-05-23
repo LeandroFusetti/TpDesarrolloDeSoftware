@@ -36,10 +36,9 @@ const swaggerDocument = JSON.parse(fs.readFileSync('./swagger.json', 'utf8'));
 
 // Montá Swagger en /api-docs
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-const reservationRepo = new ReservationRepository();
 
-const userRepo = new UserRepository();
 const reservationRepo = new ReservationRepository();
+const userRepo = new UserRepository();
 const notificacionRepo = new notificacionRepository();
 const alojamientoRepo = new AlojamientoRepository();
 const alojamientoService = new AlojamientoService(alojamientoRepo);
@@ -48,14 +47,12 @@ const alojamientoController = new AlojamientoController(alojamientoService);
 
 
 const userService = new UsuarioService(userRepo, reservationRepo);
-const alojamientoService = new AlojamientoService(alojamientoRepo,userRepo,reservationRepo);
 const notificacionService = new NotificacionService(notificacionRepo);
 const reservationService = new ReservationService(alojamientoRepo, userRepo, reservationRepo);
 
 const userController = new UserController(userService);   
 const notificacionController = new NotificacionController(notificacionService, notificacionRepo);
 const reservationController = new ReservationController(reservationService);   
-const alojamientoController = new AlojamientoController(alojamientoService);
 
 server.setController(ReservationController, reservationController);
 server.setController(UserController, userController);
