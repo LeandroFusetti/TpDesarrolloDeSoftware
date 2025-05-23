@@ -13,6 +13,14 @@ export class Reserva {
         this.precioPorNoche = precioPorNoche
     }
 
+    estaCancelada() {
+        return this.estado === EstadoReserva.CANCELADA;
+    }
+    
+    estaPendiente() {
+        return this.estado === EstadoReserva.PENDIENTE
+    }
+    
     estaConfirmada() {
         return this.estado === EstadoReserva.CONFIRMADA;
     }
@@ -24,4 +32,17 @@ export class Reserva {
     actualizarEstado(estadoDeReserva) {
         this.estado = estadoDeReserva;
     }
+    actualizarCantidadHuespedes(cantHuespedes){
+        this.cantHuespedes=cantHuespedes;
+    }
+    cancelarReserva() {
+        this.estado = EstadoReserva.CANCELADA
+    }
+
+    pasoFechaInicial() {
+        const fechaActual = new Date();
+        const fechaInicial = new Date(this.rangoFechas.fechaInicio);
+        return fechaActual > fechaInicial;
+    }
+
 }

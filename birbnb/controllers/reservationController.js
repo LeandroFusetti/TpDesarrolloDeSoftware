@@ -1,62 +1,56 @@
 import { reservationSchema } from '../models/schemas/reservationSchema.js'
 import { crearRangoFechasDesdeStrings } from '../utils/rangoFechasUtils.js';
 
-
-const aReservaRest = (reserva) => {
-    return {
-        id: reserva.id,
-        huespedReservador: reserva.huespedReservador,
-        cantHuespedes: reserva.cantHuespedes,
-        alojamiento: reserva.alojamiento,
-        rangoFechas: {
-            fechaInicio: reserva.rangoFechas.fechaInicio,
-            fechaFin: reserva.rangoFechas.fechaFin
-        },
-        precioPorNoche: reserva.precioPorNoche,
-        estado: reserva.estado,
-        fechaAlta: reserva.fechaAlta
-    }
-}
-
 export class ReservationController {
 
     constructor(ReservationService) {
         this.ReservationService = ReservationService
     }
 
-    createReservation(req, res) {
+    async create(req, res,next) {
 
-        // {
-        //     "huespedReservador": 1,
-        //     "cantHuespedes": 2,
-        //     "rangoFechas": { -> Entiendo que el front me lo puede enviar de esta forma
-        //         "fechaInicio": "2023-10-01",
-        //         "fechaFin": "2023-10-05"
-        //     },
-        //     "alojamiento": 1
-        // }
-
-        const resultBody = reservationSchema.safeParse(req.body)
-
-        if (!result.success) {
-            return res.status(400).json({ error: result.error.issues });
+        try {
+            const reserva = await this.ReservationService.create(req.body)
+            
+            res.status(201).json({
+                message: "Reserva creada",
+                reserva: reserva
+            })
+        } catch (error) {
+            next(error)
         }
 
-        const { 
-            alojamiento: idAlojamiento, 
-            huespedReservador: idHuespedReservador, 
-            cantHuespedes, 
-            rangoFechas: { fechaInicio, fechaFin } 
-        } = resultBody.data
-
-        const rangoFechas = crearRangoFechasDesdeStrings(fechaInicio, fechaFin)
-
-        const reservac = this.ReservationService.createReservation(idAlojamiento, idHuespedReservador, cantHuespedes, rangoFechas)
-
-        res.status(201).json({
-            message: "Reserva creada",
-            reserva: aReservaRest(reservac)
-        })
     }
 
+    async findAll(req,res,next) {
+        try {
+            const filtros = {
+               idhuespedReservador: req.query.idhuespedReservador,
+              // alojamiento: req.query.alojamiento
+            } 
+            
+            const reservas = await this.ReservationService.findAll(filtros)
+            
+            res.status(200).json({
+                reservas
+            })
+        } catch (error) {
+            next(error)
+        }
+    }
+    
+    async update(req,res,next){
+        try {
+            const { id } = req.params;
+            const updateDate = req.body;
+            const reserva = await this.ReservationService.update(id, updateDate)
+
+            res.status(201).json({
+                message: "Reserva Actualizada!",
+                reserva
+            })
+        } catch (error) {
+            next(error)
+        }
+    }
 }
