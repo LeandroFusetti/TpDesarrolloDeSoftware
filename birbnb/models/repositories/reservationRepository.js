@@ -1,17 +1,10 @@
 import { Reserva } from '../entities/Reserva.js';
+import { EstadoReserva } from '../entities/EstadoReserva.js';
 import { ReservationModel } from '../schemas/reservationSchema.js';
 import { Types } from 'mongoose';
 const { ObjectId } = Types;
 
 export class ReservationRepository {
-    //reservations = [];
-/*
-    save(reservation) {
-        reservation.id = this.reservations.length + 1; 
-        this.reservations.push(reservation);
-        return reservation;
-    }
-    */
     constructor(){
         this.model=ReservationModel
     }
@@ -19,49 +12,45 @@ export class ReservationRepository {
     async save(reserva) {
 
         if (reserva.id) {
-            const reservaActualizada = await this.model.findByIdAndUpdate(reserva.id,reserva)
-            return reservaActualizada
+            const reservaActualizada = await this.model.findByIdAndUpdate(reserva.id, toReservaDB(reserva))
+            return fromReservaDb(reservaActualizada)
         } else {
-            const nuevaReserva = new this.model(reserva)
+            const nuevaReserva = new this.model(toReservaDB(reserva))
             const reservaGuardada = await nuevaReserva.save()
-            return reservaGuardada
+            return fromReservaDb(reservaGuardada)
         }
     }   
 
     async findAll(filtros = {}) {
         const query = {}
-        console.log(filtros);
         
         if (filtros.huespedReservador) {
                 query.huespedReservador = filtros.huespedReservador
-
                 // = {huespedReservador: new ObjectId(filtros.huespedReservador)};
-        
         }
         
-        
-        return await this.model.find(query )
+        return await this.model.find(query)
             .populate("huespedReservador")
             .populate("alojamiento")
-            
-        /* 
-        if (filtros.alojamiento) {
-                query.alojamiento = { alojamiento: new ObjectId(filtros.alojamiento)};
-                return await this.model.find(query.alojamiento);
-            }else return await this.model.find(query);
-        */ 
+            .then(reservas => reservas.map(reserva => fromReservaDb(reserva)))  
     }
 
     async findById(id) {
-        return await this.model.findById(id)
-        .populate("huespedReservador")
-        .populate("alojamiento");
+        const reservaEncontrada = await this.model.findById(id)
+                                            .populate("huespedReservador")
+                                            .populate("alojamiento");
+        return fromReservaDb(reservaEncontrada);
     }
+}
 
-/*
-async save(reservation) {
-        const newReservation = new this.model(reservation);
-        const reservaGuardada = await newReservation.save();
-        return reservaGuardada;
-    }*/
+const fromReservaDb = (reservaDB) => {
+    // Solo convierte el campo estado, el resto queda igual
+    reservaDB.estado = EstadoReserva.fromString(reservaDB.estado);
+    return reservaDB;
+}
+
+const toReservaDB = (reserva) => {
+    // Solo convierte el campo estado, el resto queda igual 
+    reserva.estado = reserva.estado.toString();
+    return reserva;
 }
