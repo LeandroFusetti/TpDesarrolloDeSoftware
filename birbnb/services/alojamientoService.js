@@ -34,13 +34,14 @@ export class AlojamientoService {
       direccion:alojamiento.direccion,
       cantHuespedesMax:alojamiento.cantHuespedesMax,
       caracteristicas: alojamiento.caracteristicas
+
     };
   }
 
     async create(alojamiento) {
         const { anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax, caracteristicas} = alojamiento
-   
         const alojamientoParaGuardar= new Alojamiento(anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax, caracteristicas)
+
 
         const alojamientoGuardado = this.alojamientoRepository.save(alojamientoParaGuardar)
         return alojamientoGuardado
@@ -53,4 +54,5 @@ export class AlojamientoService {
 
 
     }
+
 }

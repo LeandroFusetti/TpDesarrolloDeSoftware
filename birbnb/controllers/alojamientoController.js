@@ -52,5 +52,5 @@ export class AlojamientoController {
             next(error);
         }
     }
-    
+
 }

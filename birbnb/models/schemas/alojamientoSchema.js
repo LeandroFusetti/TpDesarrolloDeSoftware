@@ -36,16 +36,13 @@ export const alojamientoSchema = new mongoose.Schema({
         altura: { type: String, required: true },
         ciudad: { type: String, required: true },
         pais: { type: String, required: true }
+
     },
     cantHuespedesMax: {
         type: Number,
         required: true
     },
-    reservas: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Reserva',
-        type: String
-    }],
+
     fotos: [{
          type: String
     }],

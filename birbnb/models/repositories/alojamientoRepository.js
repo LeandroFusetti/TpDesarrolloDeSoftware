@@ -1,33 +1,43 @@
 
 import { AlojamientoModel } from '../schemas/alojamientoSchema.js';
+import { ReservationModel } from '../schemas/reservationSchema.js';
 import { Types } from 'mongoose';
 const { ObjectId } = Types;
+import { RangoFechas } from '../entities/RangoFechas.js';
+import { Reserva } from '../entities/Reserva.js';
+
+
+
 
 export class AlojamientoRepository {
 
-    constructor(){
-        this.model=AlojamientoModel
+    constructor() {
+        this.model = AlojamientoModel
     }
 
-    async save(alojamiento){
-        //hacerlo d la otra forma
-        if(alojamiento.id){
-            const alojamientoActualizada =await this.model.findByIdAndUpdate(alojamiento.id,alojamiento)
+    async save(alojamiento) {
+        if (alojamiento.id) {
+            const alojamientoActualizada = await this.model.findByIdAndUpdate(alojamiento.id,alojamiento)
             return alojamientoActualizada
         }else{
             const nuevoAlojamiento= new this.model(alojamiento)
             const AlojameintoGuardado= nuevoAlojamiento.save()
             return AlojameintoGuardado
         }
-
-        }
+}
 
     async findById(id) {
-            return await this.model.findById(id)//.populate("anfitrion")
-
+        const alojamiento = await this.model.findById(id).populate("anfitrion")
+        
+        if ( alojamiento ) {
+            const reservasTraidas = await ReservationModel.find({ alojamiento: alojamiento._id })
+            alojamiento.reservas = reservasTraidas           
         }
-
-    async findAll(filtros){
+        return alojamiento
+    }
+  
+  
+      async findAll(filtros){
         const query ={}
 
         if (filtros.pais) {
@@ -52,5 +62,4 @@ export class AlojamientoRepository {
         return await this.model.find(query)/*.populate('Reserva')*/;
     
     }
-
 }
