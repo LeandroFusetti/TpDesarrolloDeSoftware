@@ -34,7 +34,7 @@ export class AlojamientoController {
         try {
 
             const page = parseInt(req.query.page) || 1;
-            const limit = parseInt(req.query.limit) || 10;
+            const limit = parseInt(req.query.limit)>10? 10 : parseInt(req.query.limit) || 10; // se puede hacer de una forma mejor?
 
             const filtros = {
                 pais: req.query.pais,
