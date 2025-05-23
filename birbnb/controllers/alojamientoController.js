@@ -32,6 +32,10 @@ export class AlojamientoController {
 
     async findByFiltro(req, res, next) {
         try {
+
+            const page = parseInt(req.query.page) || 1;
+            const limit = parseInt(req.query.limit) || 10;
+
             const filtros = {
                 pais: req.query.pais,
                 ciudad: req.query.ciudad,
@@ -45,7 +49,7 @@ export class AlojamientoController {
                     filtros.caractEspecial = req.query.caractEspecial.split(",")
                 }
     
-            const alojamientos = await this.AlojamientoService.findByFiltro(filtros);
+            const alojamientos = await this.AlojamientoService.findByFiltro(filtros, page, limit);
 
             res.status(200).json(alojamientos);
         } catch (error) {

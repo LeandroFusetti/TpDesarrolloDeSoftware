@@ -47,12 +47,20 @@ export class AlojamientoService {
         return alojamientoGuardado
     }
 
-    async findByFiltro(filtros){
+    async findByFiltro(filtros, page, limit) {
+      const skip = (page - 1) * limit;
 
-          const alojamientos = await this.alojamientoRepository.findAll(filtros);
-          return alojamientos.map(alojamiento => this.toDTO(alojamiento));
+        const [total, alojamientos] = await Promise.all([
+          this.alojamientoRepository.count(filtros),
+          this.alojamientoRepository.findAll(filtros, skip, limit)
+        ]);
 
-
-    }
-
+        return {
+          page,
+          limit,
+          total,
+          totalPages: Math.ceil(total / limit),
+          data: alojamientos.map(alojamiento => this.toDTO(alojamiento))
+        };
+      }
 }

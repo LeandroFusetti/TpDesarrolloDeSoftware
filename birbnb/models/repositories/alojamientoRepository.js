@@ -37,7 +37,7 @@ export class AlojamientoRepository {
     }
   
   
-      async findAll(filtros){
+      async findAll(filtros = {}, skip = 0, limit = 10){
         const query ={}
 
         if (filtros.pais) {
@@ -59,7 +59,11 @@ export class AlojamientoRepository {
         if (filtros.caractEspecial && filtros.caractEspecial.length > 0) {
         query.caracteristicas = { $all: filtros.caractEspecial };
         }
-        return await this.model.find(query)/*.populate('Reserva')*/;
+        return await AlojamientoModel.find(query).skip(skip).limit(limit);
     
     }
+
+        async count(filtros = {}) {
+        return await AlojamientoModel.countDocuments(filtros);
+        }
 }
