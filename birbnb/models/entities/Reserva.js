@@ -55,7 +55,7 @@ export class Reserva {
 
     actualizarCantidadHuespedes(cantHuespedes){
 
-        this.validarCantidadHuespedes(cantHuespedes, this.alojamiento);
+        Reserva.validarCantidadHuespedes(cantHuespedes, this.alojamiento);
 
         this.cantHuespedes = cantHuespedes;
     }

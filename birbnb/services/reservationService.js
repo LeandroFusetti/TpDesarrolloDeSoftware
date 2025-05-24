@@ -13,10 +13,8 @@ export class ReservationService {
 
     async create(reserva) {
         const { alojamiento: idAlojamiento, huespedReservador: idHuespedReservador, cantHuespedes, rangoFechas } = reserva
-
         const alojamientoDoc = await this.alojamientoRepository.findById(idAlojamiento)
         const huespedDoc = await this.userRepository.findById(idHuespedReservador)
-
         ////////// VALIDACIONES //////////
 
         if (!alojamientoDoc) {
@@ -49,14 +47,14 @@ export class ReservationService {
     async update(reservaId, updatedData) {
         const reserva = await this.reservaRepository.findById(reservaId)
         
-        console.log(reserva.estado)
+        //console.log(reserva.estado)
         //console.log(reserva.estadoObj)
 
         if (!reserva) {
             throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
         }
         
-        //const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
+        const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
 
         // Para enviar/recibir mensajes
         //const anfitrion = alojamientoDoc.anfitrion
@@ -71,7 +69,7 @@ export class ReservationService {
             switch (nuevoEstado) {
                 case "CONFIRMADA":
                     notificacionCambioDeEstado = reserva.confirmarReserva()
-                    console.log('entra por aca')
+                    //console.log('entra por aca')
                     break;
                 case "CANCELADA":
                     notificacionCambioDeEstado = reserva.cancelarReserva()
@@ -83,7 +81,7 @@ export class ReservationService {
                     throw new ConflictError("Nuevo estado de reserva no válido")
             }
 
-            console.log(notificacionCambioDeEstado) // BORRAR DPS
+            //console.log(notificacionCambioDeEstado) // BORRAR DPS
 
             /////// guardar la notificacion ///////
 
@@ -91,9 +89,6 @@ export class ReservationService {
             const notificacionGuardada = await this.notificacionRepository.save(notificacionCambioDeEstado)
             
         }
-
-        
-
 
         /////// MODIFICACION: cantHuespedes //////////
 
