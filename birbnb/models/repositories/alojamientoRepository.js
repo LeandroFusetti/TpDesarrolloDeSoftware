@@ -37,29 +37,37 @@ export class AlojamientoRepository {
     }
   
   
-    async findAll(filtros = {}, skip = 0, limit = 10){
-        const query ={}
+    async findAll(filtros = {}, skip = 0, limit = 10) {
+        const query = {}
 
         if (filtros.pais) {
-        query["direccion.pais"] = filtros.pais;
+            query["direccion.pais"] = filtros.pais;
         }
+
         if (filtros.ciudad) {
-        query["direccion.ciudad"] = filtros.ciudad;
+            query["direccion.ciudad"] = filtros.ciudad;
         }
 
         if (filtros.precioMin) {
             query.precioPorNoche = { $gt: Number(filtros.precioMin) };
         }
+
         if (filtros.precioMax) {
             query.precioPorNoche = { $lt: Number(filtros.precioMax) };
         }
+
         if (filtros.huespedesMin) {
             query.cantHuespedesMax = { $gt: Number(filtros.huespedesMin) };
         }
+
         if (filtros.caractEspecial && filtros.caractEspecial.length > 0) {
         query.caracteristicas = { $all: filtros.caractEspecial };
         }
-        return await AlojamientoModel.find(query).skip(skip).limit(limit);
-    
+
+        return await AlojamientoModel
+            .find(query)
+            .skip(skip)
+            .limit(limit)
+            .populate("anfitrion")
     }
 }

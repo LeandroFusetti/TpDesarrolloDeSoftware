@@ -29,7 +29,17 @@ export class UserRepository {
                }
            )
    
-}
+    }
+
+    async findAll() {
+        return await this.model.find()
+    }
+
+    async findByEmail(email) {
+        const usuarios = await this.findAll()
+        const usuario = usuarios.find(u => u.email === email)
+        return usuario
+    }
 
     async findById(id){
         return await this.model.findById(id)

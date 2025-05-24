@@ -14,6 +14,7 @@ export class UserController {
       }
     }
     
+    
     async createUsuario(req, res, next) {
         try {
             const usuario = await this.UsuarioService.create(req.body)

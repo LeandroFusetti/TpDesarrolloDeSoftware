@@ -1,3 +1,4 @@
+import { ConflictError, NotFoundError } from '../errors/AppError.js';
 import { TipoUsuario } from '../models/entities/TipoUsuario.js'
 import { Usuario } from '../models/entities/Usuario.js'
 // import { EstadoReserva } from '../models/entities/EstadoReserva.js'
@@ -22,7 +23,15 @@ export class UsuarioService {
   
     async create(usuario) {
         const { nombre, email, tipo } = usuario
-      
+        
+        const existente = await this.userRepository.findByEmail(email)
+
+        if (existente) {
+          throw new ConflictError("El mail ya esta registrado")
+        }
+    
+        // Hacerlo de otro forma..
+        
         if(tipo == "HUESPED") {
            var tipoUsuario = TipoUsuario.HUESPED
         }
@@ -33,17 +42,18 @@ export class UsuarioService {
     
   
         const usuarioGuardado = await this.userRepository.save(new Usuario(nombre, email,tipoUsuario))
-        console.log(usuarioGuardado)
-        return usuarioGuardado
+        console.log(usuarioGuardado);
+        
+        return this.toDTO(usuarioGuardado)
+
     };
 
     toDTO(usuario) {
       return {
         id: usuario.id,
         nombre: usuario.nombre,
-        email: usuario.precioBase,
+        email: usuario.email,
         tipoUsuario: usuario.tipoUsuario,
-        reservas: usuario.reservas
     }
   }
 }
