@@ -66,7 +66,7 @@ describe('AlojamientoService', () => {
           precioPorNoche: 100,
           moneda: 'USD',
           horarioCheckIn: '14:00',
-          horarioCheckout: '11:00',
+          horarioCheckOut: '11:00',
           direccion: 'Calle Falsa 123',
           cantHuespedesMax: 4,
           caracteristicas: ['WiFi', 'TV'],
@@ -96,10 +96,11 @@ describe('AlojamientoService', () => {
           precioPorNoche: a.precioPorNoche,
           moneda: a.moneda,
           horarioCheckIn: a.horarioCheckIn,
-          horarioCheckout: a.horarioCheckout,
+          horarioCheckOut: a.horarioCheckOut,
           direccion: a.direccion,
           cantHuespedesMax: a.cantHuespedesMax,
           caracteristicas: a.caracteristicas,
+          fotos: a.fotos
         })),
       });
     });

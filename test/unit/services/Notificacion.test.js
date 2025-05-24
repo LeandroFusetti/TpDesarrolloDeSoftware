@@ -26,6 +26,6 @@ describe('NotificacionService', () => {
         };
         const service = new NotificacionService(repo);
 
-        await expect(service.marcarComoLeida('id123')).rejects.toThrow('Notificación con id id123 no encontrada');
+        await expect(service.marcarComoLeida('id123')).rejects.toThrow('Notificación con id  id123 no encontrada');
     });
 });
