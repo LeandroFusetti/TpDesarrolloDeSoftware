@@ -35,8 +35,8 @@ export class NotificacionController {
                 leida: req.query.leida
             }
 
-            // Al no tener un service, no hay ningun tipo de validacion
-            const notificaciones = await this.notificacionRepository.findAll(filters);
+            const notificaciones = await this.notificacionService.findAll(filters);
+            
 
             res.status(200).json(notificaciones.map(aNotificacionRest));
 

@@ -2,6 +2,8 @@ import { Notificacion } from "../models/entities/Notificacion.js";
 import { NotFoundError } from "../errors/AppError.js";
 
 export class NotificacionService {
+
+
   constructor(notificacionRepository) {
     this.notificacionRepository = notificacionRepository;
   }
@@ -28,5 +30,12 @@ export class NotificacionService {
 
     // Aca debe pasar lo mismo quee me pasaba a mi, esta noti hay que hacerle devuelta el find porque no se actualiza en el dominio el atributo de leida.
     return notificacionActualizada;
+    
   }
+    async findAll(filtros={}) {
+        const notificaciones = await this.notificacionRepository.findAll(filtros);
+
+        return notificaciones;
+    }
 }
+
