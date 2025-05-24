@@ -44,13 +44,20 @@ export class ReservationRepository {
 }
 
 const fromReservaDb = (reservaDB) => {
+    /*
     // Solo convierte el campo estado, el resto queda igual
-    reservaDB.estado = EstadoReserva.fromString(reservaDB.estado);
+    //console.log(reservaDB.estado);
+    const nuevoEstado = EstadoReserva.fromString(reservaDB.estado);
+    //console.log(nuevoEstado);
+    reservaDB.estadoObj = nuevoEstado;
+    //console.log(reservaDB.estadoObj);*/
     return reservaDB;
+    
 }
 
 const toReservaDB = (reserva) => {
+    /*
     // Solo convierte el campo estado, el resto queda igual 
-    reserva.estado = reserva.estado.toString();
+    reserva.estado = reserva.estadoObj.toString();*/
     return reserva;
 }

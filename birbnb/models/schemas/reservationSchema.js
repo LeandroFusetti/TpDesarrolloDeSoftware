@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { Reserva } from '../entities/Reserva.js';
-//import{ EstadoReserva } from '../entities/EstadoReserva.js'
+import{ EstadoReserva } from '../entities/EstadoReserva.js'
 import { RangoFechas } from '../entities/RangoFechas.js';
 import rangoFechasSchema  from './rangoDeFechasSchema.js';
 
@@ -51,5 +51,17 @@ export const reservationSchema = new mongoose.Schema({
 
 reservationSchema.loadClass(Reserva);
 
+/*
+reservationSchema.virtual('estadoObj')
+    .get(function () {
+        return EstadoReserva.fromString(this.estado);
+    })
+    .set(function (nuevoEstadoObj) {
+        // Asumimos que la clase tiene un método `.nombre` o similar
+        this.estado = nuevoEstadoObj.toString();
+    });
+*/
+
 export const ReservationModel = mongoose.model('Reserva', reservationSchema);
+
 

@@ -11,7 +11,7 @@ const mensajesPorEstado = {
 export class FactoryNotificacion {
     constructor() {}
 
-    static crearNotificacionPara(destinatario, mensaje) {
+    static crearNotificacion(destinatario, mensaje) {
         // const reservador = reserva.huespedReservador;
         // const mensaje = this.mensajeReserva(reserva);
         return new Notificacion(mensaje, destinatario);
