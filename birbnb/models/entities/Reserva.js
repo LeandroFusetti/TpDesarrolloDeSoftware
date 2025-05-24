@@ -1,5 +1,6 @@
 import {EstadoReserva, Pendiente} from "./EstadoReserva.js";
 import { NotFoundError, NotAvailable, NotHuespedCapacity, ConflictError } from '../../errors/AppError.js'
+import { FactoryNotificacion } from "./FactoryNotificacion.js";
 
 export class Reserva {
     id;
@@ -21,15 +22,15 @@ export class Reserva {
     ////// CAMBIOS DE ESTADO //////
 
     confirmarReserva() { 
-        this.superEstado().confirmarReserva(this);
+        return this.superEstado().confirmarReserva(this);
     }
 
     rechazarReserva() {
-        this.superEstado().rechazarReserva(this);
+        return this.superEstado().rechazarReserva(this);
     }
 
     cancelarReserva() {
-        this.superEstado().cancelarReserva(this);
+        return this.superEstado().cancelarReserva(this);
     }
 
     /////// VALIDACIONES ///////
@@ -58,4 +59,21 @@ export class Reserva {
 
         this.cantHuespedes = cantHuespedes;
     }
+
+    notificacionAlHuesped(mensaje) {
+        const destinatario = this.huespedReservador
+        const nuevaNotificacion = FactoryNotificacion.crearNotificacion(destinatario, mensaje)
+        return nuevaNotificacion;
+    }
+
+    notificacionAlAnfitrion(mensaje) {
+        const destinatario = this.alojamiento.anfitrion
+        const nuevaNotificacion = FactoryNotificacion.crearNotificacion(destinatario, mensaje)
+        return nuevaNotificacion;
+    }
+
+    estaPendiente() {
+        return this.superEstado() instanceof Pendiente;
+    }
+
 }

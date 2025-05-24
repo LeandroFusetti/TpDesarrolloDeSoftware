@@ -64,58 +64,45 @@ export class ReservationService {
 
         const nuevoEstado = updatedData.estado?.toUpperCase();
 
+        /////// MODIFICACION: ESTADO //////////
+
         if (nuevoEstado) { 
-            var notificacion
+            var notificacionCambioDeEstado
             switch (nuevoEstado) {
                 case "CONFIRMADA":
-                    notificacion = reserva.confirmarReserva()
+                    notificacionCambioDeEstado = reserva.confirmarReserva()
+                    console.log('entra por aca')
                     break;
                 case "CANCELADA":
-                    notificacion = reserva.cancelarReserva()
+                    notificacionCambioDeEstado = reserva.cancelarReserva()
                     break;
                 case "RECHAZADA":
-                    notificacion = reserva.rechazarReserva()
+                    notificacionCambioDeEstado = reserva.rechazarReserva()
                     break;
                 default:
                     throw new ConflictError("Nuevo estado de reserva no válido")
             }
 
-        /*
-           // Aclaracion ->  Esto solo lo podria hacer el anfitrion, pero por ahora no tenemos auth. 
-            if (nuevoEstado === "CONFIRMADA" || nuevoEstado==="CANCELADA") {
-                
-                
-                const cambioEstadoReserva = new CambioEstadoReserva( nuevoEstado,reserva, huesped)
-                
+            console.log(notificacionCambioDeEstado) // BORRAR DPS
 
-                const notificacionCreada = cambioEstadoReserva.cambiarEstadoReserva()
-                
-                
-                await this.notificacionRepository.save(notificacionCreada)
-            }
+            /////// guardar la notificacion ///////
 
-            // Seguir por aca... MANDAR A CAMBIOESTADO
+            // por ahora solo se guarda la notificacion en la BD
+            const notificacionGuardada = await this.notificacionRepository.save(notificacionCambioDeEstado)
             
-            if (nuevoEstado !== "CANCELADA") {
-                throw new ConflictError ("No se puede modificar el estado de la reserva a algo distinto de cancelada")
-            } 
-
-            if (reserva.estaCancelada()) {
-                throw new ConflictError ("No se puede cancelar una reserva ya que esta cancelada")
-            } 
-            
-            if (reserva.pasoFechaInicial()) {
-                throw new ConflictError ("No se puede cancelar una reserva que ya ha pasado la fecha de inicio")
-            }
-            */
         }
 
-        // guardar la notificacion
+        
+
+
+        /////// MODIFICACION: cantHuespedes //////////
 
         if(updatedData.cantHuespedes){
             
             reserva.actualizarCantidadHuespedes(updatedData.cantHuespedes)
         }
+
+        /////// MODIFICACION: rangoFechas //////////
 
         if(updatedData.rangoFechas){
             const rangoFechasInstanciado = new RangoFechas(updatedData.rangoFechas.fechaInicio, updatedData.rangoFechas.fechaFin) 
@@ -125,6 +112,8 @@ export class ReservationService {
             }
             reserva.rangoFechas=updatedData.rangoFechas
         }
+
+        //////// GUARDAR LA RESERVA //////////
         
         await this.reservaRepository.save(reserva)
         const reservaActualizada = await this.reservaRepository.findById(reservaId)

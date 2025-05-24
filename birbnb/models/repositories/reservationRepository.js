@@ -12,12 +12,12 @@ export class ReservationRepository {
     async save(reserva) {
 
         if (reserva.id) {
-            const reservaActualizada = await this.model.findByIdAndUpdate(reserva.id, toReservaDB(reserva))
-            return fromReservaDb(reservaActualizada)
+            const reservaActualizada = await this.model.findByIdAndUpdate(reserva.id, reserva)
+            return reservaActualizada
         } else {
-            const nuevaReserva = new this.model(toReservaDB(reserva))
+            const nuevaReserva = new this.model(reserva)
             const reservaGuardada = await nuevaReserva.save()
-            return fromReservaDb(reservaGuardada)
+            return reservaGuardada
         }
     }    
 
@@ -26,38 +26,25 @@ export class ReservationRepository {
 
         if (filtros.huespedReservador) {
                 query.huespedReservador = filtros.huespedReservador
-                // = {huespedReservador: new ObjectId(filtros.huespedReservador)};
         }
         
         return await this.model.find(query)
             .populate("huespedReservador")
             .populate("alojamiento")
-            .then(reservas => reservas.map(reserva => fromReservaDb(reserva)))  
     }
 
     async findById(id) {
         const reservaEncontrada = await this.model.findById(id)
                                             .populate("huespedReservador")
                                             .populate("alojamiento");
-        return fromReservaDb(reservaEncontrada);
+        return reservaEncontrada;
     }
 }
 
 const fromReservaDb = (reservaDB) => {
-    /*
-    // Solo convierte el campo estado, el resto queda igual
-    //console.log(reservaDB.estado);
-    const nuevoEstado = EstadoReserva.fromString(reservaDB.estado);
-    //console.log(nuevoEstado);
-    reservaDB.estadoObj = nuevoEstado;
-    //console.log(reservaDB.estadoObj);*/
     return reservaDB;
-    
 }
 
 const toReservaDB = (reserva) => {
-    /*
-    // Solo convierte el campo estado, el resto queda igual 
-    reserva.estado = reserva.estadoObj.toString();*/
     return reserva;
 }

@@ -34,28 +34,26 @@ export class Pendiente extends EstadoReserva {
 
     confirmarReserva(reserva) {
         reserva.estado = 'CONFIRMADA'
-        
+
         // notificar al huesped
-
-        mensaje = "La reserva fue CONFIRMADA por el anfitrion"
-
-        const destinatario = reserva.huespedReservador
-    
-        const nuevaNotificacion = FactoryNotificacion.crearNotificacion(destinatario, mensaje)
-
-        return nuevaNotificacion;
+        const mensaje = "La reserva fue CONFIRMADA por el anfitrion"
+        return reserva.notificacionAlHuesped(mensaje);
     }
+
     rechazarReserva(reserva) {
         reserva.estado = 'RECHAZADA'
-        mensaje = "La reserva fue RECHAZADA por el anfitrion"
+
         // notificar al huesped
+        mensaje = "La reserva fue RECHAZADA por el anfitrion"
+        return reserva.notificacionAlHuesped(mensaje);
     }
 
-    // Duda: puede el huesped cancelar un reserva pendiente?
     cancelarReserva(reserva) {
         reserva.estado = 'CANCELADA'
-        mensaje = "La reserva fue CANCELADA por el huesped"
+
         // notificar al anfitrion
+        mensaje = "La reserva fue CANCELADA por el huesped"
+        return reserva.notificacionAlAnfitrion(mensaje);
     }
 }
 
@@ -71,8 +69,9 @@ export class Confirmada extends EstadoReserva {
 
     cancelarReserva(reserva) {
         reserva.estado = 'CANCELADA'
-        mensaje = "La reserva fue CANCELADA por el huesped"
         // notificar al anfitrion
+        const mensaje = "La reserva fue CANCELADA por el huesped"
+        return reserva.notificacionAlAnfitrion(mensaje);
     }
 }
 
