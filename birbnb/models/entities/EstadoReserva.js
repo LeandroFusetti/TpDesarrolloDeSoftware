@@ -44,7 +44,7 @@ export class Pendiente extends EstadoReserva {
         reserva.estado = 'RECHAZADA'
 
         // notificar al huesped
-        mensaje = "La reserva fue RECHAZADA por el anfitrion"
+       const mensaje = "La reserva fue RECHAZADA por el anfitrion"
         return reserva.notificacionAlHuesped(mensaje);
     }
 
@@ -52,7 +52,7 @@ export class Pendiente extends EstadoReserva {
         reserva.estado = 'CANCELADA'
 
         // notificar al anfitrion
-        mensaje = "La reserva fue CANCELADA por el huesped"
+        const mensaje = "La reserva fue CANCELADA por el huesped"
         return reserva.notificacionAlAnfitrion(mensaje);
     }
 }
