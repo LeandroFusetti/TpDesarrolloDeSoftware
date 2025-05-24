@@ -16,7 +16,7 @@ export class NotificacionService {
         //console.log(notificacion.usuario.esFeliz());
 
         if (!notificacion) {
-            throw new NotFoundError('Notificación con id  ' + notificacionId + ' no encontrada');
+            throw new NotFoundError('Notificación con id ' + notificacionId + ' no encontrada');
         }
 
         // iniicio logica de dominio
@@ -34,7 +34,4 @@ export class NotificacionService {
 
         return notificaciones;
     }
-
-    
-
 }
