@@ -42,10 +42,17 @@ export const reservationSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    /*
     estado: {
         type: String,
         enum: ['CONFIRMADA', 'CANCELADA', 'PENDIENTE'],
         required: true
+    }
+    */
+   estado: {
+        type: String,
+        enum: Object.values(EstadoReserva),
+        default: EstadoReserva.PENDIENTE
     }
 });
 
