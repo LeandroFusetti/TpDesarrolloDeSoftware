@@ -50,3 +50,4 @@ describe('Alojamiento', () => {
     expect(alojamiento.estasDisponibleEn(rango)).toBe(false);
   });
 });
+
