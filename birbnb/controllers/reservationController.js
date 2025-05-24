@@ -30,8 +30,7 @@ export class ReservationController {
                huespedReservador: req.query.huespedReservador,
               // alojamiento: req.query.alojamiento
             } 
-        
-            
+      
             const reservas = await this.ReservationService.findAll(filtros)
             
             res.status(200).json({
@@ -48,7 +47,7 @@ export class ReservationController {
             const updateDate = req.body;
             const reserva = await this.ReservationService.update(id, updateDate)
 
-            res.status(201).json({
+            res.status(200).json({
                 message: "Reserva Actualizada!",
                 reserva
             })

@@ -36,8 +36,6 @@ export class CambioEstadoReserva {
             // Llamar al factory para crear la notificacion
             const notificacion = FactoryNotificacion.crearNotificacion(this.usuario, mensaje)
             
-           
-            
             
             return notificacion
         } 
