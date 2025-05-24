@@ -17,6 +17,7 @@ export class FactoryNotificacion {
         return new Notificacion(mensaje, destinatario);
     }
 
+    
     // Por ahora en desuso, ya que el msg se genera en la clase de cambioEstadoReserva
     static mensajeReserva(reserva) {
         return `${mensajesPorEstado[reserva.estado]} en ${reserva.alojamiento.nombre} ${reserva.rangoFechas.printRangoFechas()}`
