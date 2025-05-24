@@ -56,7 +56,7 @@ export class ReservationService {
             throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
         }
         
-        //const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
+        const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
 
         // Para enviar/recibir mensajes
         //const anfitrion = alojamientoDoc.anfitrion
@@ -91,9 +91,6 @@ export class ReservationService {
             const notificacionGuardada = await this.notificacionRepository.save(notificacionCambioDeEstado)
             
         }
-
-        
-
 
         /////// MODIFICACION: cantHuespedes //////////
 
