@@ -37,14 +37,10 @@ export class Alojamiento {
         return cantHuespedes <= this.cantHuespedesMax;
     }
 
-
-    
     agregarReservas(reservas) {
         reservas.forEach(reserva => {
             this.reservas.push(reserva)
         });
         
     }
-    
-
 }

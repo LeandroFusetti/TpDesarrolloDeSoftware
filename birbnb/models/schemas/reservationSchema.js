@@ -58,5 +58,17 @@ export const reservationSchema = new mongoose.Schema({
 
 reservationSchema.loadClass(Reserva);
 
+/*
+reservationSchema.virtual('estadoObj')
+    .get(function () {
+        return EstadoReserva.fromString(this.estado);
+    })
+    .set(function (nuevoEstadoObj) {
+        // Asumimos que la clase tiene un método `.nombre` o similar
+        this.estado = nuevoEstadoObj.toString();
+    });
+*/
+
 export const ReservationModel = mongoose.model('Reserva', reservationSchema);
+
 

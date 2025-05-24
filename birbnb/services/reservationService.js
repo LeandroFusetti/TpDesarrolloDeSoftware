@@ -1,8 +1,7 @@
 import { Reserva } from '../models/entities/Reserva.js'
 import { NotFoundError, NotAvailable, NotHuespedCapacity, ConflictError } from '../errors/AppError.js'
 import { RangoFechas } from '../models/entities/RangoFechas.js'
-import { CambioEstadoReserva } from '../models/entities/CambioEstadoReserva.js'
-import { FactoryNotificacion } from '../models/entities/FactoryNotificacion.js'
+import { ReservaFactory } from '../models/entities/ReservaFactory.js'
 
 export class ReservationService {
     constructor(alojamientoRepository, userRepository, reservaRepository, notificacionRepository) {
@@ -15,13 +14,10 @@ export class ReservationService {
     async create(reserva) {
         const { alojamiento: idAlojamiento, huespedReservador: idHuespedReservador, cantHuespedes, rangoFechas } = reserva
 
-        // Instanciar rangoFechas
-        const rangoFechasInstanciado = new RangoFechas(rangoFechas.fechaInicio, rangoFechas.fechaFin) // Sacar el date del constructor y ponerlo aca...
-        
-        
         const alojamientoDoc = await this.alojamientoRepository.findById(idAlojamiento)
         const huespedDoc = await this.userRepository.findById(idHuespedReservador)
 
+        ////////// VALIDACIONES //////////
 
         if (!alojamientoDoc) {
             throw new NotFoundError(`Alojamiento con id ${idAlojamiento} no encontrado`) 
@@ -31,33 +27,13 @@ export class ReservationService {
             throw new NotFoundError(`Huesped con id ${idHuespedReservador} no encontrado`) 
         } 
         
-        
-        // Validate rangoFechas
-        if (!alojamientoDoc.estasDisponibleEn(rangoFechasInstanciado)) {
-            throw new NotAvailable("El alojamiento ya está reservado en esas fechas")
-        }
+        ///////////// CREACION DE RESERVA /////////////
        
-        
-        // Validate capacidad 
-        if (cantHuespedes > alojamientoDoc.cantHuespedesMax) {
-            throw new NotHuespedCapacity("La cantidad de huéspedes excede la capacidad del alojamiento")
-        }
-       
-        const reservaSinId = new Reserva(new Date(), huespedDoc, cantHuespedes, alojamientoDoc, rangoFechasInstanciado, alojamientoDoc.precioPorNoche)
+        const [reservaSinId, notificacion] = ReservaFactory.crearReserva(huespedDoc, cantHuespedes, alojamientoDoc, rangoFechas, alojamientoDoc.precioPorNoche)
 
         const reservaGuardada = await this.reservaRepository.save(reservaSinId)
+        const notificacionGuardada = await this.notificacionRepository.save(notificacion)
 
-        // Crear notificacion  - CAMBIAR SEGUN REFACTOR
-        //const notificacion = FactoryNotificacion.crearSegunReserva(reservaGuardada)
-        //console.log(notificacion)
-        // const notificacionGuardada = await this.notificacionRepository.save(notificacion)
-        
-        
-        const mensaje = "Se ha hecho una reserva"+  alojamientoDoc.nombre 
-            // Llamar al factory para crear la notificacion
-        const notificacion = FactoryNotificacion.crearNotificacionPara(alojamientoDoc.anfitrion, mensaje)
-        await this.notificacionRepository.save(notificacion)
-        
         return this.toDto(reservaGuardada)
     }
 
@@ -72,8 +48,10 @@ export class ReservationService {
 
     async update(reservaId, updatedData) {
         const reserva = await this.reservaRepository.findById(reservaId)
-        console.log(reserva.estado);
         
+        console.log(reserva.estado)
+        //console.log(reserva.estadoObj)
+
         if (!reserva) {
             throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
         }
@@ -81,31 +59,47 @@ export class ReservationService {
         const alojamientoDoc = await this.alojamientoRepository.findById(reserva.alojamiento)
 
         // Para enviar/recibir mensajes
-        const anfitrion = alojamientoDoc.anfitrion
-        const huesped = reserva.huespedReservador
+        //const anfitrion = alojamientoDoc.anfitrion
+        //const huesped = reserva.huespedReservador
 
         const nuevoEstado = updatedData.estado?.toUpperCase();
 
-        if (nuevoEstado) { 
-          
-           // Aclaracion ->  Esto solo lo podria hacer el anfitrion, pero por ahora no tenemos auth. 
-            if (nuevoEstado === "CONFIRMADA" || nuevoEstado==="CANCELADA") {
-                
-                const cambioEstadoReserva = new CambioEstadoReserva(nuevoEstado, reserva, huesped) // OK
- 
-                const notificacionCreada = cambioEstadoReserva.cambiarEstadoReserva()
+        /////// MODIFICACION: ESTADO //////////
 
-                await this.notificacionRepository.save(notificacionCreada) // OK
-                
+        if (nuevoEstado) { 
+            var notificacionCambioDeEstado
+            switch (nuevoEstado) {
+                case "CONFIRMADA":
+                    notificacionCambioDeEstado = reserva.confirmarReserva()
+                    console.log('entra por aca')
+                    break;
+                case "CANCELADA":
+                    notificacionCambioDeEstado = reserva.cancelarReserva()
+                    break;
+                case "RECHAZADA":
+                    notificacionCambioDeEstado = reserva.rechazarReserva()
+                    break;
+                default:
+                    throw new ConflictError("Nuevo estado de reserva no válido")
             }
+
+            console.log(notificacionCambioDeEstado) // BORRAR DPS
+
+            /////// guardar la notificacion ///////
+
+            // por ahora solo se guarda la notificacion en la BD
+            const notificacionGuardada = await this.notificacionRepository.save(notificacionCambioDeEstado)
+            
         }
+
+        /////// MODIFICACION: cantHuespedes //////////
 
         if(updatedData.cantHuespedes){
-            if(!alojamientoDoc.puedenAlojarse(updatedData.cantHuespedes)){
-                throw new ConflictError ("La cantidad de huspedes supera la cantidad maxima del alojamiento maxima")
-            }
+            
             reserva.actualizarCantidadHuespedes(updatedData.cantHuespedes)
         }
+
+        /////// MODIFICACION: rangoFechas //////////
 
         if(updatedData.rangoFechas){
             const rangoFechasInstanciado = new RangoFechas(updatedData.rangoFechas.fechaInicio, updatedData.rangoFechas.fechaFin) 
@@ -116,14 +110,14 @@ export class ReservationService {
             reserva.rangoFechas=updatedData.rangoFechas
         }
 
-        // guardar los cambios en la reserva
+        //////// GUARDAR LA RESERVA //////////
         
         await this.reservaRepository.save(reserva)
         const reservaActualizada = await this.reservaRepository.findById(reservaId)
    
         return this.toDto(reservaActualizada);
     }
-    
+
     // Cambiar dto, se puede añadir dto de alojamiento directo aca... 
     toDto(reserva) {
         return {
@@ -140,7 +134,7 @@ export class ReservationService {
             fechaAlta: reserva.fechaAlta
         }
     }
-}
+
     /*** DISCLAIMER ****
      * 
     - Aca tenemos 2 opciones principales:
@@ -153,4 +147,4 @@ export class ReservationService {
     // Metodos auxiliares 
     
 
-
+}
