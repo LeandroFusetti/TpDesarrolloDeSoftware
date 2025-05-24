@@ -11,6 +11,7 @@ import {
     NotHuespedCapacity,
     ConflictError } 
 from '../../errors/AppError.js'
+
 export class EstadoReserva {
 
     constructor() { }
@@ -44,7 +45,9 @@ export class Pendiente extends EstadoReserva {
         reserva.estado = 'RECHAZADA'
 
         // notificar al huesped
-        const mensaje = "La reserva fue RECHAZADA por el anfitrion"
+
+       const mensaje = "La reserva fue RECHAZADA por el anfitrion"
+
         return reserva.notificacionAlHuesped(mensaje);
     }
 

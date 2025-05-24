@@ -11,6 +11,11 @@ export class CambioEstadoReserva {
     }
 
     cambiarEstadoReserva() {
+
+        if (reserva.pasoFechaInicial()) {
+            throw new ConflictError ("No se puede cancelar una reserva que ya ha pasado la fecha de inicio")
+        }
+
         if(this.estado === "CONFIRMADA") {
            console.log("entra por confirmada");
            
@@ -24,7 +29,7 @@ export class CambioEstadoReserva {
                 }
         
             this.reserva.confirmarReserva()
-
+            
             const mensaje = "La reserva fue confirmada con exito por el anfitrion en el alojamiento " + this.reserva.alojamiento.nombre // Ver si esto no explota, scar el alojamiento de la reserva.
             
                 
