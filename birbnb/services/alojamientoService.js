@@ -10,63 +10,72 @@ export class AlojamientoService {
         this.reservaRepository = reservaRepository
         this.alojamientoRepository = alojamientoRepository
         this.userRepository = userRepository
-
     }
 
-    async findById(id){
-    const alojamiento = await this.alojamientoRepository.findById(id);
-    if (!alojamiento) {
-      throw new NotFoundError(`Alojamiento con id ${id} no encontrado`);
-    }
-    return this.toDTO(alojamiento);
-    }
+    async findById(id) {
+      const alojamiento = await this.alojamientoRepository.findById(id);
 
-     toDTO(alojamiento) {
-    return {
-      id: alojamiento.id,
-      anfitrion:alojamiento.anfitrion,
-      nombre: alojamiento.nombre,
-      descripcion: alojamiento.descripcion,
-      precioPorNoche: alojamiento.precioPorNoche,
-      moneda: alojamiento.moneda,
-      horarioCheckIn:alojamiento.horarioCheckIn,
-      horarioCheckout:alojamiento.horarioCheckout,
-      direccion:alojamiento.direccion,
-      cantHuespedesMax:alojamiento.cantHuespedesMax,
-      caracteristicas: alojamiento.caracteristicas
-
-    };
-  }
+      if (!alojamiento) {
+        throw new NotFoundError(`Alojamiento con id ${id} no encontrado`);
+      }
+      
+      return this.toDTO(alojamiento);
+    }
 
     async create(alojamiento) {
-        const { anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax, caracteristicas} = alojamiento
-        const alojamientoParaGuardar= new Alojamiento(anfitrion, nombre, descripcion ,precioPorNoche,moneda,horarioCheckIn,horarioCheckOut,direccion,cantHuespedesMax, caracteristicas)
+
+        const { anfitrion, nombre, descripcion, precioPorNoche,moneda,horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas} = alojamiento
+
+        const alojamientoParaGuardar = new Alojamiento(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut,direccion, cantHuespedesMax, caracteristicas)
 
 
-        const alojamientoGuardado = this.alojamientoRepository.save(alojamientoParaGuardar)
-        return alojamientoGuardado
+        const alojamientoGuardado = await this.alojamientoRepository.save(alojamientoParaGuardar)
+        console.log(alojamientoGuardado);
+        
+        return this.toDTO(alojamientoGuardado)
     }
 
     async findByFiltro(filtros, page, limit) {
+        const limpios = {};
 
-      const limpios = {};
-
-      for (const clave in filtros) {
-        const valor = filtros[clave];
-        if (valor !== undefined && valor !== null && valor !== '') {
-          limpios[clave] = valor;
+        for (const clave in filtros) {
+          const valor = filtros[clave];
+          if (valor !== undefined && valor !== null && valor !== '') {
+            limpios[clave] = valor;
+          }
         }
-      }
 
-      const skip = (page - 1) * limit;
+        const skip = (page - 1) * limit;
 
         const alojamientos = await 
-          this.alojamientoRepository.findAll(limpios, skip, limit)
+            this.alojamientoRepository.findAll(limpios, skip, limit)
 
         return {
-          page,
-          limit,
-          data: alojamientos.map(alojamiento => this.toDTO(alojamiento))
+            page,
+            limit,
+            data: alojamientos.map(alojamiento => this.toDTO(alojamiento))
         };
       }
+
+      toDTO(alojamiento) {
+        return {
+         id: alojamiento.id,
+         /* anfitrion: {
+            id: alojamiento.anfitrion.id?.toString(),
+            nombre: alojamiento.anfitrion.nombre,
+            email: alojamiento.anfitrion.email
+          }, */
+          anfitrion:alojamiento.anfitrion,
+          nombre: alojamiento.nombre,
+          descripcion: alojamiento.descripcion,
+          precioPorNoche: alojamiento.precioPorNoche,
+          moneda: alojamiento.moneda,
+          horarioCheckIn:alojamiento.horarioCheckIn,
+          horarioCheckOut:alojamiento.horarioCheckOut,
+          direccion:alojamiento.direccion,
+          cantHuespedesMax:alojamiento.cantHuespedesMax,
+          fotos:alojamiento.fotos,
+          caracteristicas: alojamiento.caracteristicas
+        };
+  }
 }
