@@ -29,7 +29,11 @@ export class NotificacionService {
         return notificacionActualizada
     }
 
+    async findAll(filtros={}) {
+        const notificaciones = await this.notificacionRepository.findAll(filtros);
 
+        return notificaciones;
+    }
 
     
 
