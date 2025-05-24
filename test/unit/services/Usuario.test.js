@@ -1,6 +1,5 @@
 import { UsuarioService } from "../../../birbnb/services/UsuarioService.js"
 import jest from 'jest-mock'
-import { NotFoundError } from '../../../src/errors/AppError.js'
 
 
 describe('UsuarioService', () => {

@@ -2,8 +2,6 @@
 import { NotificacionService } from "../../../birbnb/services/NotificacionService.js";
 import jest from 'jest-mock';
 
-import jest from 'jest-mock';
-
 describe('NotificacionService', () => {
     it('marca una notificación como leída', async () => {
         const mockNoti = { marcarComoLeida: jest.fn(), leida: false };
@@ -28,6 +26,6 @@ describe('NotificacionService', () => {
         };
         const service = new NotificacionService(repo);
 
-        await expect(service.marcarComoLeida('id123')).rejects.toThrow('Notificación con id  id123 no encontrada');
+        await expect(service.marcarComoLeida('id123')).rejects.toThrow('Notificación con id id123 no encontrada');
     });
 });
