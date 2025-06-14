@@ -21,6 +21,7 @@
   "homepage": "https://github.com/fmosqueraalfaro/DDS-TPC-G1#readme",
   "description": "![Node.js](https://img.shields.io/badge/Node.js-18.x-green)\r ![NPM](https://img.shields.io/badge/NPM-%3E%3D6.0.0-red)\r ![Estado](https://img.shields.io/badge/status-en%20desarrollo-yellow)",
   "dependencies": {
+    "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
     "mongo": "^0.1.0",

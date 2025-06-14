@@ -3,7 +3,6 @@ export class Direccion {
         this.calle = calle;
         this.altura = altura;
         this.ciudad = ciudad;
-        this.lat = lat;
-        this.long = long;
+        this.pais = pais;
     }
 }

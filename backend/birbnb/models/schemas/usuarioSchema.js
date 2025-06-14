@@ -17,8 +17,6 @@ export const usuarioSchema = new mongoose.Schema({
         enum: Object.values(TipoUsuario),
         default: TipoUsuario.HUESPED
     }
-}, {
-    timestamps: true
 });
 
 usuarioSchema.loadClass(Usuario);

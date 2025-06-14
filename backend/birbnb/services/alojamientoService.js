@@ -59,22 +59,21 @@ export class AlojamientoService {
 
       toDTO(alojamiento) {
         return {
-         id: alojamiento.id,
-         /* anfitrion: {
-            id: alojamiento.anfitrion.id?.toString(),
+          id: alojamiento.id,
+          anfitrion: {
+            id: alojamiento.anfitrion.id,
             nombre: alojamiento.anfitrion.nombre,
             email: alojamiento.anfitrion.email
-          }, */
-          anfitrion:alojamiento.anfitrion,
+          },
           nombre: alojamiento.nombre,
           descripcion: alojamiento.descripcion,
           precioPorNoche: alojamiento.precioPorNoche,
           moneda: alojamiento.moneda,
-          horarioCheckIn:alojamiento.horarioCheckIn,
-          horarioCheckOut:alojamiento.horarioCheckOut,
-          direccion:alojamiento.direccion,
-          cantHuespedesMax:alojamiento.cantHuespedesMax,
-          fotos:alojamiento.fotos,
+          horarioCheckIn: alojamiento.horarioCheckIn,
+          horarioCheckOut: alojamiento.horarioCheckOut,
+          direccion: alojamiento.direccion,
+          cantHuespedesMax: alojamiento.cantHuespedesMax,
+          fotos: alojamiento.fotos,
           caracteristicas: alojamiento.caracteristicas
         };
   }
