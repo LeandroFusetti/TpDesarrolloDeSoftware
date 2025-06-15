@@ -1,15 +1,15 @@
 import './App.css';
-import { getAlojamientos } from './api/alojamientos';
+//import { getAlojamientos } from './api/alojamientos';
+import { AppRoutes } from './routes';
 
 function App() {
-  
-  getAlojamientos({precioMax: 1500, caractEspecial: "PISCINA,ESTACIONAMIENTO"}, 1, 8);
+
+  //getAlojamientos({precioMax: 1500, caractEspecial: "PISCINA,ESTACIONAMIENTO"}, 1, 8);
   
   return (
 
-    <div>"hola mundo"</div>
-    
-    
+    <AppRoutes/>
+  
   );
 }
 
