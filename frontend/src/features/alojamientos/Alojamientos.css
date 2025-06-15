@@ -1,0 +1,18 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  padding: 10px 0;
+  background: rgb(232, 234, 238);
+}
+
+.filters {
+  border: 1px solid #000000;
+  padding: 16px;
+  background: #fff;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}

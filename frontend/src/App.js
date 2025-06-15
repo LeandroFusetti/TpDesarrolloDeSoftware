@@ -1,15 +1,39 @@
 import './App.css';
-//import { getAlojamientos } from './api/alojamientos';
-import { AppRoutes } from './routes';
+import { AppRoutes } from './AppRoutes';
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { AlojamientosProvider } from './context/AlojamientosProvider';
+
+// Puedes personalizar el theme aquí
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#1976d2", // azul MUI
+    },
+    secondary: {
+      main: "#ff4081", // rosa MUI
+    },
+    background: {
+      default: "#f8f9fa",
+    },
+  },
+  typography: {
+    h1: {
+      fontSize: "2rem",
+      fontWeight: 700,
+    },
+  },
+});
 
 function App() {
 
   //getAlojamientos({precioMax: 1500, caractEspecial: "PISCINA,ESTACIONAMIENTO"}, 1, 8);
   
   return (
-
-    <AppRoutes/>
-  
+    <ThemeProvider theme={theme}>
+      <AlojamientosProvider>
+        <AppRoutes/>
+      </AlojamientosProvider>
+    </ThemeProvider>
   );
 }
 
