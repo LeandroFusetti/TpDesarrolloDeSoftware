@@ -10,7 +10,7 @@ export const getAlojamientos = async (filtros, page, limit) => {
   try {
     const response = await alojamientosApi.get('/alojamientos', {
       params: {
-        //...filtros,
+        ...filtros,
         page: page,
         limit: limit
       }
