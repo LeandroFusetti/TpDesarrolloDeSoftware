@@ -13,6 +13,7 @@ function NotificacionesButton({ notificaciones = [] }) {
 
   const cantidadNoLeidas = notificaciones.filter(n => !n.leida).length;
 
+  /* ToDo: agregar realmente las notis del usuario*/
   return (
     <>
       <IconButton color="inherit" onClick={handleOpen}>

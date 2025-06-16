@@ -7,38 +7,18 @@
   gap: 16px;
 }
 
-/*
-.carousel::-webkit-scrollbar {
-  display: none;
-}*/
-¡/*
-.carousel-arrow {
-  background: none;
-  border: none;
-  font-size: 2rem;
-  cursor: pointer;
-  color: #333;
-  padding: 0 1rem;
-  transition: color 0.2s;
-}
-
-.carousel-arrow:disabled {
-  color: #ccc;
-  cursor: default;
-}*/
-
 .carousel-items {
   display: flex;
   flex-direction: row;
   gap: 16px;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
+/*
 .carousel-item {
-  flex: 0 0 320px;
-  max-width: 320px;
+  max-width: 250px;
   margin: 10px;
-}
+}*/
 
 .carousel-controls {
   display: flex;
@@ -47,3 +27,25 @@
   gap: 8px;
   margin-top: 10px;
 }
+
+/*
+.carousel::-webkit-scrollbar {
+  display: none;
+}*/
+
+/*
+.carousel-arrow {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #333;
+  padding: 0 1rem;
+  transition: color 0.2s;
+}*/
+
+/*
+.carousel-arrow:disabled {
+  color: #ccc;
+  cursor: default;
+}*/

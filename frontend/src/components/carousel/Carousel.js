@@ -19,11 +19,10 @@ export const Carousel = ({ currentPageAlojamientos, pageNumber, handlePageNumber
     <div className="carousel">
       <div className="carousel-items">
         {currentPageAlojamientos.map(alojamiento => (
-          <div className="carousel-item" key={alojamiento.id}>
             <AlojamientoCard alojamiento={alojamiento} />
-          </div>
         ))}
       </div>
+      {/** ToDo:  */}
       <div className="carousel-controls">
         <button onClick={handlePreviousPage} disabled={pageNumber === 1}>Previous</button>
         <span>Page {pageNumber} of {totalPages}</span>
