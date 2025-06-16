@@ -1,5 +1,6 @@
 import React from 'react';
 import './Carousel.css'; // Assuming you have a CSS file for styling
+import { AlojamientoCard } from '../alojamientos/AlojamientoCard'; // Adjust the import path as necessary
 
 export const Carousel = ({ currentPageAlojamientos, pageNumber, handlePageNumberChange, totalPages }) => {
   const handleNextPage = () => {
@@ -17,11 +18,9 @@ export const Carousel = ({ currentPageAlojamientos, pageNumber, handlePageNumber
   return (
     <div className="carousel">
       <div className="carousel-items">
-        {currentPageAlojamientos.map((alojamiento, index) => (
-          <div key={index} className="carousel-item">
-            <img src={alojamiento.fotos?.[0]} alt={alojamiento.nombre} />
-            <h3>{alojamiento.nombre}</h3>
-            <p>{alojamiento.descripcion}</p>
+        {currentPageAlojamientos.map(alojamiento => (
+          <div className="carousel-item" key={alojamiento.id}>
+            <AlojamientoCard alojamiento={alojamiento} />
           </div>
         ))}
       </div>

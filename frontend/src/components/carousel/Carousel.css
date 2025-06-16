@@ -1,15 +1,17 @@
 .carousel{
   display: flex;
+  flex-direction: column;
   overflow-x: auto;
   width: 100%;
-  padding: 60px 0 ;
+  padding: 10px 0 ;
   gap: 16px;
 }
 
+/*
 .carousel::-webkit-scrollbar {
   display: none;
-}
-
+}*/
+¡/*
 .carousel-arrow {
   background: none;
   border: none;
@@ -23,14 +25,25 @@
 .carousel-arrow:disabled {
   color: #ccc;
   cursor: default;
+}*/
+
+.carousel-items {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: center;
 }
 
-/*
-.carousel-pagination {
+.carousel-item {
+  flex: 0 0 320px;
+  max-width: 320px;
+  margin: 10px;
+}
+
+.carousel-controls {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;         // Reduce el espacio entre elementos
-  margin-top: 0.5rem;  // Reduce el margen superior
-  font-size: 1rem;
-}*/
+  gap: 8px;
+  margin-top: 10px;
+}
