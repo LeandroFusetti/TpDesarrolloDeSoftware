@@ -21,7 +21,6 @@ export const Alojamientos = () => {
 
         {alojamientosLoading ? 
           <div className="spinner">
-            pepe
             <Spinner/>
           </div> :
           <Carousel currentPageAlojamientos = {currentPageAlojamientos} 
