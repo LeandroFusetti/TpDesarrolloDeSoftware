@@ -9,6 +9,7 @@ export const AlojamientosProvider = ({children}) => {
   const [alojamientosLoading, setAlojamientosLoading ] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
+  const [filtros, setFiltros] = useState({})
   //const [pageSize, setPageSize] = useState(8);
 
   useEffect(() => {
@@ -26,8 +27,8 @@ export const AlojamientosProvider = ({children}) => {
   const cargarAlojamientos = async () => {
     try {
       setAlojamientosLoading(true);
-      await sleep(1000);
-      const data = await getAlojamientosFromApi({}, pageNumber);
+      await sleep(100);
+      const data = await getAlojamientosFromApi(filtros, pageNumber);
       setCurrentPageAlojamientos(data.data || []);
       setTotalPages(data.totalPages || 1 );
       //setPageSize(data.pageSize);
@@ -46,7 +47,10 @@ export const AlojamientosProvider = ({children}) => {
       totalPages,
       //pageSize,
       handlePageNumberChange,
-      setPageNumber
+      setPageNumber,
+      filtros,
+      setFiltros,
+      cargarAlojamientos
     }}>
       {children}
     </AlojamientosContext.Provider>
