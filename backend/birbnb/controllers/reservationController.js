@@ -49,7 +49,7 @@ export class ReservationController {
 
             res.status(200).json({
                 message: "Reserva Actualizada!",
-                reserva
+                reserva: reserva
             })
         } catch (error) {
             next(error)

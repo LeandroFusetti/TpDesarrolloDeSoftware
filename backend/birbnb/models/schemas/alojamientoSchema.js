@@ -36,7 +36,6 @@ export const alojamientoSchema = new mongoose.Schema({
         altura: { type: String, required: true },
         ciudad: { type: String, required: true },
         pais: { type: String, required: true }
-
     },
     cantHuespedesMax: {
         type: Number,
@@ -44,13 +43,12 @@ export const alojamientoSchema = new mongoose.Schema({
     },
 
     fotos: [{
-         type: String
+        type: String,
+        required: true
     }],
     caracteristicas: [{
         type: String
     }]
-}, {
-    timestamps: true
 });
 
 alojamientoSchema.loadClass(Alojamiento);

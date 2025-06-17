@@ -1,5 +1,5 @@
 export const Moneda = {
-    DOLAR_USA: "DOLAR_USA",
-    PESO_ARG: "PESO_ARG",
-    REALES: "REALES"
+    USD: "USD",
+    ARS: "ARS",
+    EUR: "EUR"
 };

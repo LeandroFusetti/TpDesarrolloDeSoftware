@@ -1,0 +1,26 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  /*background: #282c34;*/
+  color: white;
+  padding: 1rem 2rem;
+}
+
+/*
+main {
+  flex: 1;
+  padding: 2rem;
+  // background: #f8f9fa;
+}*/
+
+
+.app-footer {
+  background: #1976d2;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}

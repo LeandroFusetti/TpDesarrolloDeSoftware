@@ -14,7 +14,7 @@ export class AlojamientoController {
             
             res.status(201).json({
                 message: "Alojamiento creado",
-                reserva: alojamiento
+                alojamiento: alojamiento
             })
         } catch (error) {
             next(error)
@@ -56,5 +56,4 @@ export class AlojamientoController {
             next(error);
         }
     }
-
 }

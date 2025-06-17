@@ -36,45 +36,58 @@ export class AlojamientoService {
     }
 
     async findByFiltro(filtros, page, limit) {
-        const limpios = {};
+        const filtrosLimpios = {};
 
         for (const clave in filtros) {
-          const valor = filtros[clave];
-          if (valor !== undefined && valor !== null && valor !== '') {
-            limpios[clave] = valor;
-          }
+        const valor = filtros[clave];
+        if (
+          valor !== undefined &&
+          valor !== null &&
+          valor !== '' &&
+          !(Array.isArray(valor) && valor.length === 0)
+        ) {
+          filtrosLimpios[clave] = valor;
         }
+}
 
         const skip = (page - 1) * limit;
+        console.log(filtrosLimpios) 
+        
+        // 1. Contar el total de alojamientos que cumplen el filtro
+        const totalAlojamientos = await this.alojamientoRepository.countByFiltro(filtrosLimpios);
 
-        const alojamientos = await 
-            this.alojamientoRepository.findAll(limpios, skip, limit)
+        // 2. Buscar los alojamientos paginados
+        const alojamientos = await this.alojamientoRepository.findAll(filtrosLimpios, skip, limit);
+
+        // 3. Calcular totalPages
+        const totalPages = Math.ceil(totalAlojamientos / limit);
 
         return {
             page,
             limit,
+            totalPages,
+            totalResults: totalAlojamientos,
             data: alojamientos.map(alojamiento => this.toDTO(alojamiento))
         };
       }
 
       toDTO(alojamiento) {
         return {
-         id: alojamiento.id,
-         /* anfitrion: {
-            id: alojamiento.anfitrion.id?.toString(),
+          id: alojamiento.id,
+          anfitrion: {
+            id: alojamiento.anfitrion.id,
             nombre: alojamiento.anfitrion.nombre,
             email: alojamiento.anfitrion.email
-          }, */
-          anfitrion:alojamiento.anfitrion,
+          },
           nombre: alojamiento.nombre,
           descripcion: alojamiento.descripcion,
           precioPorNoche: alojamiento.precioPorNoche,
           moneda: alojamiento.moneda,
-          horarioCheckIn:alojamiento.horarioCheckIn,
-          horarioCheckOut:alojamiento.horarioCheckOut,
-          direccion:alojamiento.direccion,
-          cantHuespedesMax:alojamiento.cantHuespedesMax,
-          fotos:alojamiento.fotos,
+          horarioCheckIn: alojamiento.horarioCheckIn,
+          horarioCheckOut: alojamiento.horarioCheckOut,
+          direccion: alojamiento.direccion,
+          cantHuespedesMax: alojamiento.cantHuespedesMax,
+          fotos: alojamiento.fotos,
           caracteristicas: alojamiento.caracteristicas
         };
   }

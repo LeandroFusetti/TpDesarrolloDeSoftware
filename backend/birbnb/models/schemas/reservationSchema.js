@@ -54,7 +54,8 @@ export const reservationSchema = new mongoose.Schema({
         enum: Object.values(EstadoReserva),
         default: EstadoReserva.PENDIENTE
     }
-});
+} , { timestamps: true} 
+);
 
 reservationSchema.loadClass(Reserva);
 
