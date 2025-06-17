@@ -19,9 +19,14 @@ export const AlojamientosProvider = ({children}) => {
     setPageNumber(newPageNumber);
   }
 
+  function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
   const cargarAlojamientos = async () => {
     try {
       setAlojamientosLoading(true);
+      await sleep(1000);
       const data = await getAlojamientosFromApi({}, pageNumber);
       setCurrentPageAlojamientos(data.data || []);
       setTotalPages(data.totalPages || 1 );

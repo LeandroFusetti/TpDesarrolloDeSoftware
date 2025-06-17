@@ -1,6 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
 import { Spinner } from "react-bootstrap";
-
 import { AlojamientosContext } from '../../context/AlojamientosProvider';
 import { Carousel } from '../../components/carousel/Carousel';
 
@@ -10,7 +9,8 @@ export const Alojamientos = () => {
   const {currentPageAlojamientos, 
           pageNumber, 
           totalPages, 
-          handlePageNumberChange} = useContext(AlojamientosContext);
+          handlePageNumberChange,
+          alojamientosLoading} = useContext(AlojamientosContext);
 
   return (
     <div className="root">
@@ -19,8 +19,9 @@ export const Alojamientos = () => {
           Aca van los filtros de busqueda
         </div>
 
-        {!currentPageAlojamientos.length ? 
+        {alojamientosLoading ? 
           <div className="spinner">
+            pepe
             <Spinner/>
           </div> :
           <Carousel currentPageAlojamientos = {currentPageAlojamientos} 
