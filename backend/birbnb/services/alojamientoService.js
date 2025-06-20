@@ -24,9 +24,9 @@ export class AlojamientoService {
 
     async create(alojamiento) {
 
-        const { anfitrion, nombre, descripcion, precioPorNoche,moneda,horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas} = alojamiento
+        const { anfitrion, nombre, descripcion, precioPorNoche,moneda,horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,fotos,caracteristicas} = alojamiento
 
-        const alojamientoParaGuardar = new Alojamiento(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut,direccion, cantHuespedesMax, caracteristicas)
+        const alojamientoParaGuardar = new Alojamiento(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut,direccion, cantHuespedesMax, fotos,caracteristicas)
 
 
         const alojamientoGuardado = await this.alojamientoRepository.save(alojamientoParaGuardar)
