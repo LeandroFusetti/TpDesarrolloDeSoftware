@@ -6,13 +6,8 @@ import { Alojamientos } from "./features/alojamientos/Alojamientos";
 import { AlojamientosContext } from "./context/AlojamientosProvider"
 import { AlojamientoDetail } from "./components/alojamientos/AlojamientoDetail";
 
-export const AppRoutes = () => {
-  /*
-  const {platos, platosLoading} = useContext(PlatosContext);
-  const {bebidas} = useContext(BebidasContext);
-  */
-  const {alojamientosLoading} = useContext(AlojamientosContext);
 
+export const AppRoutes = () => {
 
   return <BrowserRouter>
     <Routes>
