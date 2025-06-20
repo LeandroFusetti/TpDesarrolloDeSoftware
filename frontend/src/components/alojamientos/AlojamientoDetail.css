@@ -1,3 +1,17 @@
+ 
+ /*galeria imagenes*/
+  .gallery-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+  }
+
+  .gallery-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
  .gallery {
     display: grid;
     grid-template-columns: 1fr 1fr; 
@@ -32,9 +46,118 @@
     object-fit: cover;
     border-radius: 10px; 
   }
+
+
   .cardDetail{
 display: flex;
 flex-direction: column;
 border-color:black 5px ;
-background: grey;
+
   }
+
+  /*boton y nombre de alojamiento*/
+  .conteiner-title{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    
+  }
+/* Tarjeta de descripción */
+.description-card {
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.description-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+  .back-button{
+    margin: 10px 50px 10px 10px;
+    padding: 5px 10px;
+    background-color: #dce9f6;
+    color: black;
+    border: none;
+    border-radius: 5px;
+   
+
+  }
+
+  /* Sección de reserva */
+
+/* Contenedor principal */
+.booking-container {
+  display: flex;
+  gap: 30px;
+  padding:0px 50px;
+  align-items: flex-start;
+  background-color: #dce9f6;
+}
+
+/* Sección de calendarios */
+.calendars-section {
+  display: flex;
+  gap: 20px;
+}
+
+.calendar-container {
+  width: 300px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Sección de acciones */
+.booking-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 15px;
+  background: #ebe7e7;
+  border-radius: 8px;
+  min-width: 200px;
+  position: sticky;
+  top: 20px;
+}
+
+.price-display {
+  display: flex;
+  flex-direction: row;
+  justify-content:center;
+  margin: 0 100px ;
+  align-items: center;
+}
+
+.price-amount {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1890ff;
+}
+
+.price-text {
+  font-size: 16px;
+  margin-left: 10px;
+  color: #666;
+}
+
+.book-button {
+  background: #ff4d4f;
+  border: none;
+  height: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 0 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(255, 77, 79, 0.3);
+  width: 100%;
+}
+
+.book-button:hover {
+  background: #ff7875 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255, 77, 79, 0.4);
+}
+  
