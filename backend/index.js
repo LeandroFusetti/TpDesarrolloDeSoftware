@@ -27,6 +27,8 @@ import cors from "cors";
 
 const app = express();
 const port = config.SERVER_PORT;
+
+
 const server = new Server(app, port);
 
 app.use(cors()); // <-- esto antes de cualquier ruta o middleware propio
@@ -64,3 +66,5 @@ server.setController(NotificacionController, notificacionController);
 server.configureRoutes()
 server.configureHealthCheck();
 server.launch();
+
+

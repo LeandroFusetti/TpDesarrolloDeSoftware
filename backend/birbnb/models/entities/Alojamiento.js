@@ -1,7 +1,7 @@
 export class Alojamiento {
     id; 
     
-    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas) {
+    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, fotos,caracteristicas) {
         this.anfitrion = anfitrion;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -13,7 +13,7 @@ export class Alojamiento {
         this.cantHuespedesMax = cantHuespedesMax;
 
         //this.reservas = [];
-        this.fotos = [];
+        this.fotos =fotos|| [];
         this.caracteristicas = caracteristicas;
     }
 
