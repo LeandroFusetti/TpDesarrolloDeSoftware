@@ -7,36 +7,25 @@ import { Filtros } from '../../components/filtros/Filtros';
 import './Alojamientos.css';
 
 export const Alojamientos = () => {
-  const {currentPageAlojamientos, 
-          pageNumber, 
-          totalPages, 
-          handlePageNumberChange,
-          alojamientosLoading,
-        cargarAlojamientos} = useContext(AlojamientosContext);
+  const { alojamientosLoading } = useContext(AlojamientosContext);
   const [filtros, setFiltros] = useState({})
 
   const handlerFiltrosChange = (newFiltros) => {
     setFiltros(newFiltros);
   }
 
-  
   return (
     <div className="root">
 
         <div className="filters">
-         <Filtros filtros={filtros} handlerFiltrosChange={handlerFiltrosChange}/>
+         <Filtros filtros={filtros} handlerFiltrosChange={handlerFiltrosChange} />
         </div>
 
         {alojamientosLoading ? 
           <div className="spinner">
             <Spinner/>
           </div> :
-          <Carousel currentPageAlojamientos = {currentPageAlojamientos} 
-                    pageNumber = {pageNumber} 
-                    handlePageNumberChange = {handlePageNumberChange} 
-                    totalPages = {totalPages}
-                    cargarAlojamientos={cargarAlojamientos} 
-                    filtros={filtros}/>
+          <Carousel filtros={filtros} />
 
         }
     </div>  

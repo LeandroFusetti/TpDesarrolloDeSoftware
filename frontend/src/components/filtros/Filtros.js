@@ -2,14 +2,14 @@ import "./Filtros.css";
 import { TextField, Button, Box } from "@mui/material";
 import { useContext } from "react";
 import { AlojamientosContext } from "../../context/AlojamientosProvider";
+import { useState } from "react";
 
-export const Filtros = ({handlerFiltrosChange,filtros}) => {
+export const Filtros = ({handlerFiltrosChange, filtros}) => {
   const { setPageNumber, cargarAlojamientos } = useContext(AlojamientosContext);
-
+  const [filtrosTemporal, setFiltroTemporal] = useState(filtros);
   
   const handleBuscar = () => {
-    setPageNumber(1);
-    //cargarAlojamientos(filtros);
+    cargarAlojamientos(1, filtros);
   };
 
   return (
@@ -43,8 +43,8 @@ export const Filtros = ({handlerFiltrosChange,filtros}) => {
           label="Precio máximo"
           type="number"
           variant="outlined"
-          value={filtros.precioMax || ""}
-          onChange={e => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
+          value={filtrosTemporal.precioMax || ""}
+          onChange={e => handlerFiltrosChange({ ...filtrosTemporal, precioMax: e.target.value })}
           size="small"
           sx={{ minWidth: 140, background: "#fafafa", borderRadius: 1 }}
         />
