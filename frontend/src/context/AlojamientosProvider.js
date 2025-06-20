@@ -9,13 +9,13 @@ export const AlojamientosProvider = ({children}) => {
   const [alojamientosLoading, setAlojamientosLoading ] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const [filtros, setFiltros] = useState({})
   //const [pageSize, setPageSize] = useState(8);
 
   useEffect(() => {
-    cargarAlojamientos();
-  }, [pageNumber]);
+    cargarAlojamientos()
+  },[]);
 
+  
   const handlePageNumberChange = (newPageNumber) => {
     setPageNumber(newPageNumber);
   }
@@ -24,11 +24,13 @@ export const AlojamientosProvider = ({children}) => {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
-  const cargarAlojamientos = async () => {
+  const cargarAlojamientos = async (filtros,page=pageNumber) => {
     try {
+      
       setAlojamientosLoading(true);
       await sleep(100);
-      const data = await getAlojamientosFromApi(filtros, pageNumber);
+      const data = await getAlojamientosFromApi(filtros, page);
+      
       setCurrentPageAlojamientos(data.data || []);
       setTotalPages(data.totalPages || 1 );
       //setPageSize(data.pageSize);
@@ -48,8 +50,6 @@ export const AlojamientosProvider = ({children}) => {
       //pageSize,
       handlePageNumberChange,
       setPageNumber,
-      filtros,
-      setFiltros,
       cargarAlojamientos
     }}>
       {children}

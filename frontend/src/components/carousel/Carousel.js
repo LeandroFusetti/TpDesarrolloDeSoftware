@@ -2,16 +2,19 @@ import React from 'react';
 import './Carousel.css'; // Assuming you have a CSS file for styling
 import { AlojamientoCard } from '../alojamientos/AlojamientoCard'; // Adjust the import path as necessary
 
-export const Carousel = ({ currentPageAlojamientos, pageNumber, handlePageNumberChange, totalPages }) => {
+
+export const Carousel = ({ filtros,cargarAlojamientos,currentPageAlojamientos, pageNumber, handlePageNumberChange, totalPages }) => {
   const handleNextPage = () => {
     if (pageNumber < totalPages) {
       handlePageNumberChange(pageNumber + 1);
+      cargarAlojamientos(filtros);
     }
   };
 
   const handlePreviousPage = () => {
     if (pageNumber > 1) {
       handlePageNumberChange(pageNumber - 1);
+      cargarAlojamientos(filtros);
     }
   };
 

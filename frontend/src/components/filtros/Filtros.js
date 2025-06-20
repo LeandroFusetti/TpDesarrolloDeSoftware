@@ -3,12 +3,13 @@ import { TextField, Button, Box } from "@mui/material";
 import { useContext } from "react";
 import { AlojamientosContext } from "../../context/AlojamientosProvider";
 
-export const Filtros = () => {
-  const { filtros, setFiltros, setPageNumber, cargarAlojamientos } = useContext(AlojamientosContext);
+export const Filtros = ({handlerFiltrosChange,filtros}) => {
+  const { setPageNumber, cargarAlojamientos } = useContext(AlojamientosContext);
 
+  
   const handleBuscar = () => {
     setPageNumber(1);
-    cargarAlojamientos();
+    //cargarAlojamientos(filtros);
   };
 
   return (
@@ -43,7 +44,7 @@ export const Filtros = () => {
           type="number"
           variant="outlined"
           value={filtros.precioMax || ""}
-          onChange={e => setFiltros({ ...filtros, precioMax: e.target.value })}
+          onChange={e => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
           size="small"
           sx={{ minWidth: 140, background: "#fafafa", borderRadius: 1 }}
         />

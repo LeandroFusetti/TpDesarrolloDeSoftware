@@ -11,13 +11,20 @@ export const Alojamientos = () => {
           pageNumber, 
           totalPages, 
           handlePageNumberChange,
-          alojamientosLoading} = useContext(AlojamientosContext);
+          alojamientosLoading,
+        cargarAlojamientos} = useContext(AlojamientosContext);
+  const [filtros, setFiltros] = useState({})
 
+  const handlerFiltrosChange = (newFiltros) => {
+    setFiltros(newFiltros);
+  }
+
+  
   return (
     <div className="root">
 
         <div className="filters">
-         <Filtros/>
+         <Filtros filtros={filtros} handlerFiltrosChange={handlerFiltrosChange}/>
         </div>
 
         {alojamientosLoading ? 
@@ -27,7 +34,10 @@ export const Alojamientos = () => {
           <Carousel currentPageAlojamientos = {currentPageAlojamientos} 
                     pageNumber = {pageNumber} 
                     handlePageNumberChange = {handlePageNumberChange} 
-                    totalPages = {totalPages} />
+                    totalPages = {totalPages}
+                    cargarAlojamientos={cargarAlojamientos} 
+                    filtros={filtros}/>
+
         }
     </div>  
   )
