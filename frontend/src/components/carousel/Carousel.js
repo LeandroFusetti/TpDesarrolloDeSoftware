@@ -1,17 +1,24 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import './Carousel.css'; // Assuming you have a CSS file for styling
 import { AlojamientoCard } from '../alojamientos/AlojamientoCard'; // Adjust the import path as necessary
+import { AlojamientosContext } from '../../context/AlojamientosProvider'; // Adjust the import path as necessary
 
-export const Carousel = ({ currentPageAlojamientos, pageNumber, handlePageNumberChange, totalPages }) => {
+export const Carousel = ({filtros}) => {
+
+  const {pageNumber, 
+         totalPages, 
+         cargarAlojamientos, 
+         currentPageAlojamientos} = useContext(AlojamientosContext);
+
   const handleNextPage = () => {
     if (pageNumber < totalPages) {
-      handlePageNumberChange(pageNumber + 1);
+      cargarAlojamientos(pageNumber + 1, filtros);
     }
   };
 
   const handlePreviousPage = () => {
     if (pageNumber > 1) {
-      handlePageNumberChange(pageNumber - 1);
+      cargarAlojamientos(pageNumber - 1, filtros);
     }
   };
 
