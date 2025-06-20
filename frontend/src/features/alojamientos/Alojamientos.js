@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 import { Spinner } from "react-bootstrap";
 import { AlojamientosContext } from '../../context/AlojamientosProvider';
 import { Carousel } from '../../components/carousel/Carousel';
+import { Filtros } from '../../components/filtros/Filtros';
 
 import './Alojamientos.css';
 
@@ -16,7 +17,7 @@ export const Alojamientos = () => {
     <div className="root">
 
         <div className="filters">
-          Aca van los filtros de busqueda
+         <Filtros/>
         </div>
 
         {alojamientosLoading ? 
