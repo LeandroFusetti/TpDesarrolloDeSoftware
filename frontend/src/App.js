@@ -7,10 +7,11 @@ import { AlojamientosProvider } from './context/AlojamientosProvider';
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#1976d2", // azul MUI
+      main: "#fff", // blanco MUI
+      contrastText: "#1976d2", // opcional: texto azul sobre blanco
     },
     secondary: {
-      main: "#ff4081", // rosa MUI
+      main: "#ff4081",
     },
     background: {
       default: "#f8f9fa",

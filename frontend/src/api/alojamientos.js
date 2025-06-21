@@ -6,7 +6,7 @@ const alojamientosApi = axios.create({
   baseURL: API_BASE_URL
 })
 
-export const getAlojamientosFromApi = async (filtros, page, limit = 2) => {
+export const getAlojamientosFromApi = async (filtros, page, limit = 4) => {
   try {
     const response = await alojamientosApi.get('/alojamientos', {
       params: {

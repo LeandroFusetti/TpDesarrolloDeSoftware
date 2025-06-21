@@ -1,0 +1,18 @@
+@keyframes scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll linear infinite;
+}
+
+/* Fondo negro para el header */
+header {
+  background-color: rgb(50, 47, 47); /* Esto reemplaza el fondo blanco original */
+  color: rgb(237, 235, 232);
+}
