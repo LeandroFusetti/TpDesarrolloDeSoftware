@@ -12,7 +12,10 @@ describe('ReservationService', () => {
   beforeEach(() => {
     alojamientoRepo = { findById: jest.fn() };
     userRepo = { findById: jest.fn() };
-    reservaRepo = { save: jest.fn(), findAll: jest.fn(), findById: jest.fn() };
+    reservaRepo = { save: jest.fn(), 
+      findAll: jest.fn(), 
+      findById: jest.fn(),
+      update: jest.fn() };
     notificacionRepo = { save: jest.fn() };
 
     service = new ReservationService(alojamientoRepo, userRepo, reservaRepo, notificacionRepo);
@@ -56,6 +59,6 @@ describe('ReservationService', () => {
     const result = await service.update(1, { cantHuespedes: 4 });
 
     expect(mockReserva.actualizarCantidadHuespedes).toHaveBeenCalledWith(4);
-    expect(reservaRepo.save).toHaveBeenCalledWith(mockReserva);
+    expect(reservaRepo.update).toHaveBeenCalledWith(mockReserva);
   });
 });

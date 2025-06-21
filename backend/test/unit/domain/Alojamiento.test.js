@@ -4,7 +4,7 @@ describe('Alojamiento', () => {
   let alojamiento;
 
   beforeEach(() => {
-    alojamiento = new Alojamiento( 'Iña', 'Domo campestre', 'Reconfortante y amplio', 100, 'USD', '14:00', '11:00', 'Onas 1231', 6, ["WIFI"])
+    alojamiento = new Alojamiento( 'Iña', 'Domo campestre', 'Reconfortante y amplio', 100, 'USD', '14:00', '11:00', 'Onas 1231', 6, [], ["WIFI"])
     ;
   });
   it('puedenAlojarse: debería permitir si cantidad está dentro del máximo', () => {

@@ -12,6 +12,7 @@ describe('AlojamientoService', () => {
       findById: jest.fn(),
       save: jest.fn(),
       findAll: jest.fn(),
+      countByFiltro: jest.fn().mockResolvedValue(1),
     };
 
     alojamientoService = new AlojamientoService(
@@ -88,6 +89,8 @@ describe('AlojamientoService', () => {
       expect(result).toEqual({
         page,
         limit,
+        totalPages: 1,
+        totalResults: 1,
         data: alojamientosMock.map(a => ({
           id: a.id,
           anfitrion: a.anfitrion,

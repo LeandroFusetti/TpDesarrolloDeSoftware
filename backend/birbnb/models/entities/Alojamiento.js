@@ -13,8 +13,8 @@ export class Alojamiento {
         this.cantHuespedesMax = cantHuespedesMax;
 
         this.reservas = [];
-        this.fotos =fotos|| [];
-        this.caracteristicas = caracteristicas;
+        this.fotos = fotos || [];
+        this.caracteristicas = caracteristicas || [];
     }
 
     estasDisponibleEn(rangoDeFechas) {

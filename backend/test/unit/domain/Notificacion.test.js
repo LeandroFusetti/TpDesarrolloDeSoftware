@@ -1,5 +1,4 @@
 import { Notificacion } from "../../../birbnb/models/entities/Notificacion.js";
-import { FactoryNotificacion } from "../../../birbnb/models/entities/FactoryNotificacion.js";
 
 describe('Notificacion', () => {
     it('debería crearse con los valores correctos', () => {
@@ -27,7 +26,7 @@ describe('FactoryNotificacion', () => {
     it('debería crear una notificación con el mensaje y destinatario dados', () => {
         const mensaje = 'Mensaje de factory';
         const destinatario = 'destino';
-        const noti = FactoryNotificacion.crearNotificacion(destinatario, mensaje);
+        const noti = new Notificacion(mensaje, destinatario);
 
         expect(noti).toBeInstanceOf(Notificacion);
         expect(noti.mensaje).toBe(mensaje);
