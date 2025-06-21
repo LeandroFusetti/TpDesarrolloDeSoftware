@@ -174,6 +174,8 @@
           { "name": "precioMax", "in": "query", "schema": { "type": "number" } },
           { "name": "huespedesMin", "in": "query", "schema": { "type": "integer" } },
           { "name": "caractEspecial", "in": "query", "schema": { "type": "string" } },
+          { "name": "fechaInicio", "in": "query", "schema": { "type": "string", "format": "date" } },
+          { "name": "fechaFin", "in": "query", "schema": { "type": "string", "format": "date" } },
           { "name": "limit", "in": "query", "schema": { "type": "integer" } },
           { "name": "page", "in": "query", "schema": { "type": "integer" } }
         ],
