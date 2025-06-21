@@ -39,9 +39,10 @@ export const AlojamientosProvider = ({children}) => {
       };
       delete filtrosSerializados.checkIn;
       delete filtrosSerializados.checkOut;
+   
 
       handlePageNumberChange(page); // ToDo
-      const data = await getAlojamientosFromApi(filtros, page);
+      const data = await getAlojamientosFromApi(filtrosSerializados, page);
       setCurrentPageAlojamientos(data.data || []);
       setTotalPages(data.totalPages || 1 );
       //setPageSize(data.pageSize);
