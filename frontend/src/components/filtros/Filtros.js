@@ -1,74 +1,153 @@
 import "./Filtros.css";
-import { TextField, Button, Box } from "@mui/material";
+import {
+  TextField,
+  Button,
+  Box,
+  MenuItem,
+  Select,
+  InputLabel,
+  FormControl
+} from "@mui/material";
+import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { useContext } from "react";
 import { AlojamientosContext } from "../../context/AlojamientosProvider";
-import { useState } from "react";
 
-export const Filtros = ({handlerFiltrosChange, filtros}) => {
-  const { setPageNumber, cargarAlojamientos } = useContext(AlojamientosContext);
-  //const [filtrosTemporal, setFiltroTemporal] = useState(filtros);
-  
+export const Filtros = ({ handlerFiltrosChange, filtros }) => {
+  const { cargarAlojamientos } = useContext(AlojamientosContext);
+
+  const destinos = ["Buenos Aires", "Córdoba", "Mendoza", "Salta", "Bariloche"];
+  const caracteristicas = [
+    "Piscina",
+    "Estacionamiento",
+    "WiFi",
+    "Desayuno",
+    "Pet Friendly"
+  ];
+
   const handleBuscar = () => {
     cargarAlojamientos(1, filtros);
   };
 
   return (
-    <div className="homepage-container">
-      <div className="hero-content">
-        <h2 className="hero-title">¿A dónde quieres ir?</h2>
+    <>
+      <div className="homepage-container">
+        <div className="hero-content">
+          <h2 className="hero-title">¿A dónde quieres ir?</h2>
+        </div>
+
+        <Box className="homepage-box">
+          
+          {/* SELECT DE DESTINOS */}
+        <FormControl sx={{ minWidth: 180 }} size="small"  variant="filled" className="filtro-input">
+            <InputLabel id="select-destino">Destino</InputLabel>
+            <Select
+              labelId="select-destino"
+              value={filtros.destino || ""}
+              label="Destino"
+              onChange={(e) => handlerFiltrosChange({ ...filtros, destino: e.target.value })}
+            >
+              {destinos.map((destino) => (
+                <MenuItem key={destino} value={destino}>
+                  {destino}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          {/* CALENDARIO DE FECHAS */}
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DatePicker
+              label="Check-in"
+              value={filtros.checkIn || null}
+              onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkIn: newDate })}
+              slotProps={{
+                textField: {
+                  size: "small",
+                  variant: "filled",
+                  className: "datepicker-field filtro-input"
+                }
+              }}
+            />
+            <DatePicker
+              label="Check-out"
+              value={filtros.checkOut || null}
+              onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkOut: newDate })}
+              slotProps={{
+                textField: {
+                  size: "small",
+                  variant: "filled",
+                  className: "datepicker-field filtro-input"
+                }
+              }}
+            />
+          </LocalizationProvider>
+
+          {/* CAMPO DE PRECIO */}
+          <TextField
+            label="Precio máximo"
+            type="number"
+            value={filtros.precioMax || ""}
+            onChange={(e) => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
+            InputProps={{
+              className: "datepicker-field",
+            }}
+            size="small"
+            variant="filled"
+            className="filtro-input"
+          />
+
+          {/* CAMPO DE HUESPEDES */}
+          <TextField
+            label="Huespedes maximos"
+            type="number"
+            value={filtros.huespedesMin || ""}
+            onChange={(e) => handlerFiltrosChange({ ...filtros, huespedesMin: e.target.value })}
+            InputProps={{
+              className: "datepicker-field",
+            }}
+            size="small"
+            variant="filled"
+            className="filtro-input"
+          />
+
+          {/* CAMPO DE CARACTERISTICAS DESPLEGABLES */}
+          <FormControl sx={{ minWidth: 180 }} size="small" variant="filled" className="filtro-input">
+            <InputLabel id="select-caract"> Características </InputLabel>
+            <Select
+              labelId="select-caract"
+              multiple
+              value={filtros.caracteristicas || []}
+              onChange={(e) => handlerFiltrosChange({
+                ...filtros,
+                caracteristicas: e.target.value
+              })}
+              renderValue={(selected) => selected.join(', ')}
+            >
+              {caracteristicas.map((carac) => (
+                <MenuItem key={carac} value={carac}>
+                  <input
+                    type="checkbox"
+                    checked={filtros.caracteristicas?.includes(carac) || false}
+                    readOnly
+                    style={{ marginRight: 8 }}
+                  />
+                  {carac}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          {/* BOTÓN DE BÚSQUEDA */}
+          <button
+            className="search-button"
+            type="button"
+            onClick={handleBuscar}
+          >
+            <span className="search-icon">🔍</span> Buscar
+          </button>
+        </Box>
       </div>
-
-      <Box className="homepage-box" sx={{ gap: 2, flexWrap: "wrap", display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <div className="filter-item" data-filter="destino">
-          <span className="filter-icon">📍</span>
-          <span>Destino</span>
-        </div>
-
-        <div className="filter-item" data-filter="fechas">
-          <span className="filter-icon">📅</span>
-          <span>Check-in</span>
-        </div>
-
-        <div className="filter-item" data-filter="tipo">
-          <span className="filter-icon">📅</span>
-          <span>Check-out</span>
-        </div>
-
-        <div className="filter-item" data-filter="huespedes">
-          <span className="filter-icon">👥</span>
-          <span>Huéspedes</span>
-        </div>
-
-        <TextField
-          label="Precio máximo"
-          type="number"
-          variant="outlined"
-          value={filtros.precioMax || ""}
-          onChange={e => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
-          size="small"
-          sx={{ minWidth: 140, background: "#fafafa", borderRadius: 1 }}
-        />
-
-        <Button
-          variant="contained"
-          color="primary"
-          className="search-button"
-          sx={{
-            minWidth: 120,
-            fontWeight: 600,
-            borderRadius: 3,
-            boxShadow: 2,
-            py: 1.2,
-            px: 3,
-            fontSize: 16,
-            textTransform: "none"
-          }}
-          startIcon={<span className="search-icon">🔍</span>}
-          onClick={handleBuscar}
-        >
-          Buscar
-        </Button>
-      </Box>
-    </div>
+    </>
   );
 };

@@ -6,8 +6,10 @@ const alojamientosApi = axios.create({
   baseURL: API_BASE_URL
 })
 
-export const getAlojamientosFromApi = async (filtros, page, limit = 2) => {
+export const getAlojamientosFromApi = async (filtros, page, limit = 4) => {
   try {
+    console.log("getAlojamientosFromApi", filtros, page, limit);
+    
     const response = await alojamientosApi.get('/alojamientos', {
       params: {
         ...filtros,
@@ -15,7 +17,7 @@ export const getAlojamientosFromApi = async (filtros, page, limit = 2) => {
         limit: limit
       }
     });
-    //console.log(response.data);
+    
     return response.data;
   } catch (error) {
     console.error("Error fetching alojamientos:", error);
