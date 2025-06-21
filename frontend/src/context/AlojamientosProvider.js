@@ -27,6 +27,19 @@ export const AlojamientosProvider = ({children}) => {
     try {
       setAlojamientosLoading(true);
       await sleep(100);
+      
+      const filtrosSerializados = {
+        ...filtros,
+        fechaInicio: filtros.checkIn
+          ? filtros.checkIn.toISOString().slice(0, 10)
+          : undefined,
+        fechaFin: filtros.checkOut
+          ? filtros.checkOut.toISOString().slice(0, 10)
+          : undefined,
+      };
+      delete filtrosSerializados.checkIn;
+      delete filtrosSerializados.checkOut;
+
       handlePageNumberChange(page); // ToDo
       const data = await getAlojamientosFromApi(filtros, page);
       setCurrentPageAlojamientos(data.data || []);

@@ -6,6 +6,16 @@
   border-radius: 8px;
 }
 
+.MuiFormLabel-root.Mui-focused {
+  color: #0d0d0e !important; /* Cambia color input label */
+}
+
+.filtro-input {
+  min-width: 180px;
+  max-width: 220px;
+  width: 200px;
+}
+
 .hero-content {
   position: absolute;
   top: 20%;
@@ -102,30 +112,35 @@
 .search-button {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 15px 30px;
-  background: linear-gradient(135deg, #007bff, #0056b3);
-  color: white;
-  border: none;
-  border-radius: 25px;
+  background: #fff;
+  color: #ff5252;
+  border: 1px solid #ff5252;
+  border-radius: 15px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(255, 82, 82, 0.15);
   min-width: 150px;
   justify-content: center;
 }
 
 .search-button:hover {
-  background: linear-gradient(135deg, #0056b3, #004085);
+  background: #db8383;
+  color: #fff;
+  border-color: #ff1744;
+  box-shadow: 0 6px 16px rgba(255, 23, 68, 0.18);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 123, 255, 0.4);
 }
 
 .search-button:active {
+  background: #ff1744;
+  color: #fff;
+  border-color: #ff1744;
+  box-shadow: 0 2px 8px rgba(255, 23, 68, 0.18);
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
 }
 
 .search-icon {
@@ -196,3 +211,5 @@
     max-width: 200px;
   }
 }
+
+

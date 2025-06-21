@@ -17,104 +17,137 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
   const { cargarAlojamientos } = useContext(AlojamientosContext);
 
   const destinos = ["Buenos Aires", "Córdoba", "Mendoza", "Salta", "Bariloche"];
+  const caracteristicas = [
+    "Piscina",
+    "Estacionamiento",
+    "WiFi",
+    "Desayuno",
+    "Pet Friendly"
+  ];
 
   const handleBuscar = () => {
     cargarAlojamientos(1, filtros);
   };
 
   return (
-    <div className="homepage-container">
-      <div className="hero-content">
-        <h2 className="hero-title">¿A dónde quieres ir?</h2>
-      </div>
+    <>
+      <div className="homepage-container">
+        <div className="hero-content">
+          <h2 className="hero-title">¿A dónde quieres ir?</h2>
+        </div>
 
-      <Box className="homepage-box"
-        sx={{
-          gap: 2,
-          flexWrap: "wrap",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center"
-        }}
-      >
+        <Box className="homepage-box">
+          
+          {/* SELECT DE DESTINOS */}
+        <FormControl sx={{ minWidth: 180 }} size="small"  variant="filled" className="filtro-input">
+            <InputLabel id="select-destino">Destino</InputLabel>
+            <Select
+              labelId="select-destino"
+              value={filtros.destino || ""}
+              label="Destino"
+              onChange={(e) => handlerFiltrosChange({ ...filtros, destino: e.target.value })}
+            >
+              {destinos.map((destino) => (
+                <MenuItem key={destino} value={destino}>
+                  {destino}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
 
-        {/* SELECT DE DESTINOS */}
-        <FormControl sx={{ minWidth: 160 }} size="small">
-          <InputLabel id="select-destino-label">Destino</InputLabel>
-          <Select
-            labelId="select-destino-label"
-            value={filtros.destino || ""}
-            label="Destino"
-            onChange={(e) => handlerFiltrosChange({ ...filtros, destino: e.target.value })}
+          {/* CALENDARIO DE FECHAS */}
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DatePicker
+              label="Check-in"
+              value={filtros.checkIn || null}
+              onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkIn: newDate })}
+              slotProps={{
+                textField: {
+                  size: "small",
+                  variant: "filled",
+                  className: "datepicker-field filtro-input"
+                }
+              }}
+            />
+            <DatePicker
+              label="Check-out"
+              value={filtros.checkOut || null}
+              onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkOut: newDate })}
+              slotProps={{
+                textField: {
+                  size: "small",
+                  variant: "filled",
+                  className: "datepicker-field filtro-input"
+                }
+              }}
+            />
+          </LocalizationProvider>
+
+          {/* CAMPO DE PRECIO */}
+          <TextField
+            label="Precio máximo"
+            type="number"
+            value={filtros.precioMax || ""}
+            onChange={(e) => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
+            InputProps={{
+              className: "datepicker-field",
+            }}
+            size="small"
+            variant="filled"
+            className="filtro-input"
+          />
+
+          {/* CAMPO DE HUESPEDES */}
+          <TextField
+            label="Huespedes maximos"
+            type="number"
+            value={filtros.huespedesMin || ""}
+            onChange={(e) => handlerFiltrosChange({ ...filtros, huespedesMin: e.target.value })}
+            InputProps={{
+              className: "datepicker-field",
+            }}
+            size="small"
+            variant="filled"
+            className="filtro-input"
+          />
+
+          {/* CAMPO DE CARACTERISTICAS DESPLEGABLES */}
+          <FormControl sx={{ minWidth: 180 }} size="small" variant="filled" className="filtro-input">
+            <InputLabel id="select-caract"> Características </InputLabel>
+            <Select
+              labelId="select-caract"
+              multiple
+              value={filtros.caracteristicas || []}
+              onChange={(e) => handlerFiltrosChange({
+                ...filtros,
+                caracteristicas: e.target.value
+              })}
+              renderValue={(selected) => selected.join(', ')}
+            >
+              {caracteristicas.map((carac) => (
+                <MenuItem key={carac} value={carac}>
+                  <input
+                    type="checkbox"
+                    checked={filtros.caracteristicas?.includes(carac) || false}
+                    readOnly
+                    style={{ marginRight: 8 }}
+                  />
+                  {carac}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          {/* BOTÓN DE BÚSQUEDA */}
+          <button
+            className="search-button"
+            type="button"
+            onClick={handleBuscar}
           >
-            {destinos.map((destino) => (
-              <MenuItem key={destino} value={destino}>{destino}</MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-
-        {/* CALENDARIO DE FECHAS */}
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <DatePicker
-            label="Check-in"
-            value={filtros.checkIn || null}
-            onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkIn: newDate })}
-            slotProps={{
-              textField: {
-                size: "small",
-                variant: "filled",
-                className: "datepicker-field"
-              }
-            }}
-          />
-          <DatePicker
-            label="Check-out"
-            value={filtros.checkOut || null}
-            onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkOut: newDate })}
-            slotProps={{
-              textField: {
-                size: "small",
-                variant: "filled",
-                className: "datepicker-field"
-              }
-            }}
-          />
-        </LocalizationProvider>
-
-        {/* CAMPO DE PRECIO */}
-        <TextField
-          label="Precio máximo"
-          type="number"
-          value={filtros.precioMax || ""}
-          onChange={(e) => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
-          InputProps={{
-            className: "datepicker-field",
-          }}
-          size="small"
-          variant="filled"
-        />
-
-        {/* BOTÓN DE BÚSQUEDA */}
-        <Button
-          variant="contained"
-          color="primary"
-          className="search-button"
-          sx={{
-            minWidth: 120,
-            fontWeight: 600,
-            borderRadius: 3,
-            boxShadow: 2,
-            py: 1.2,
-            px: 3,
-            fontSize: 16,
-            textTransform: "none"
-          }}
-          startIcon={<span className="search-icon">🔍</span>}
-          onClick={handleBuscar}
-        >
-          Buscar
-        </Button>
-      </Box>
-    </div>
+            <span className="search-icon">🔍</span> Buscar
+          </button>
+        </Box>
+      </div>
+    </>
   );
 };

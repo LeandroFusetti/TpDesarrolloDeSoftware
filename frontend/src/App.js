@@ -8,7 +8,7 @@ const theme = createTheme({
   palette: {
     primary: {
       main: "#fff", // blanco MUI
-      contrastText: "#1976d2", // opcional: texto azul sobre blanco
+      contrastText: "#444", // Negro MUI
     },
     secondary: {
       main: "#ff4081",
