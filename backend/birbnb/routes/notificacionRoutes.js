@@ -1,10 +1,6 @@
 import { NotificacionController } from "../controllers/notificacionController.js";
 
 export function registrarRutasNotificacion(app, getController) {
-    
-    app.get("/healthcheckNotificacion", (req, res, next) => {
-            return res.status(200).json({ status: "OK" });
-    });
 
     // ENDPOINT: obtener notificaciones
     // filtros: 

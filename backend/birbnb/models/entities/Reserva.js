@@ -1,6 +1,6 @@
 import {EstadoReserva, Pendiente} from "./EstadoReserva.js";
-import { NotFoundError, NotAvailable, NotHuespedCapacity, ConflictError } from '../../errors/AppError.js'
-import { FactoryNotificacion } from "./FactoryNotificacion.js";
+import { ConflictError } from '../../errors/AppError.js'
+import { Notificacion } from './Notificacion.js';
 
 export class Reserva {
     id;
@@ -62,13 +62,13 @@ export class Reserva {
 
     notificacionAlHuesped(mensaje) {
         const destinatario = this.huespedReservador
-        const nuevaNotificacion = FactoryNotificacion.crearNotificacion(destinatario, mensaje)
+        const nuevaNotificacion = new Notificacion(mensaje, destinatario)
         return nuevaNotificacion;
     }
 
     notificacionAlAnfitrion(mensaje) {
         const destinatario = this.alojamiento.anfitrion
-        const nuevaNotificacion = FactoryNotificacion.crearNotificacion(destinatario, mensaje)
+        const nuevaNotificacion = new Notificacion(mensaje, destinatario)
         return nuevaNotificacion;
     }
 

@@ -1,13 +1,6 @@
 
 import { AlojamientoModel } from '../schemas/alojamientoSchema.js';
 import { ReservationModel } from '../schemas/reservationSchema.js';
-import { Types } from 'mongoose';
-const { ObjectId } = Types;
-import { RangoFechas } from '../entities/RangoFechas.js';
-import { Reserva } from '../entities/Reserva.js';
-
-
-
 
 export class AlojamientoRepository {
 
@@ -15,20 +8,27 @@ export class AlojamientoRepository {
         this.model = AlojamientoModel
     }
 
+    // Crear un nuevo alojamiento
     async save(alojamiento) {
-        if (alojamiento.id) {
-            const alojamientoActualizada = await this.model.findByIdAndUpdate(alojamiento.id,alojamiento, { new: true })
-            return alojamientoActualizada
-        }else{
-            const nuevoAlojamiento= new this.model(alojamiento)
-            const AlojameintoGuardado= nuevoAlojamiento.save()
-            return AlojameintoGuardado
-        }
-}
+        const nuevoAlojamiento = new this.model(alojamiento);
+        const alojamientoGuardado = await nuevoAlojamiento.save();
+        return await alojamientoGuardado.populate("anfitrion");;
+    }
+
+    /*
+    // Actualizar un alojamiento existente
+    async update(id, alojamientoData) {
+        const alojamientoActualizado = await this.model.findByIdAndUpdate(
+            id,
+            alojamientoData,
+            { new: true } // para que devuelva el documento actualizado
+        );
+        return alojamientoActualizado;
+    }*/
 
     async findById(id) {
         const alojamiento = await this.model.findById(id).populate("anfitrion")
-        
+
         if ( alojamiento ) {
             const reservasTraidas = await ReservationModel.find({ alojamiento: alojamiento._id })
             alojamiento.reservas = reservasTraidas           

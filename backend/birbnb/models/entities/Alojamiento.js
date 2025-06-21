@@ -12,7 +12,7 @@ export class Alojamiento {
         this.direccion = direccion;
         this.cantHuespedesMax = cantHuespedesMax;
 
-        //this.reservas = [];
+        this.reservas = [];
         this.fotos =fotos|| [];
         this.caracteristicas = caracteristicas;
     }

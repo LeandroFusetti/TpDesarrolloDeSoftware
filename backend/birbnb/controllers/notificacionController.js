@@ -1,5 +1,4 @@
 import { Notificacion } from '../models/entities/Notificacion.js';
-import { FactoryNotificacion } from '../models/entities/FactoryNotificacion.js';
 
 const aNotificacionRest = (noti) => {
     return {
@@ -12,6 +11,7 @@ const aNotificacionRest = (noti) => {
     };
 };
 
+/*
 const deNotificacionRest = (notificacion) => {
     return new Notificacion(
         notificacion.mensaje,
@@ -20,7 +20,7 @@ const deNotificacionRest = (notificacion) => {
         notificacion.leida,
         notificacion.fechaLeida
     );
-}
+}*/
 
 export class NotificacionController {
     constructor(notificacionService, notificacionRepository) {
@@ -58,9 +58,9 @@ export class NotificacionController {
     }
 
 
-
+    /*
     crearNotificacion(req, res, next) {
         // por ahora no 
-    }
+    }*/
 
 }

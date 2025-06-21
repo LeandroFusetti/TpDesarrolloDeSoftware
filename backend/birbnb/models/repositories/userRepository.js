@@ -44,7 +44,7 @@ export class UserRepository {
     async findById(id){
         return await this.model.findById(id)
     }
-
+    /*
     async saveReservation(reserva){
          const query = reserva.id ? { _id: reserva.id } : { _id: new this.model()._id };
            return await this.model.findOneAndUpdate(
@@ -56,7 +56,7 @@ export class UserRepository {
                    upsert: true
                }
            )
-    }
+    }*/
 
 
 }
