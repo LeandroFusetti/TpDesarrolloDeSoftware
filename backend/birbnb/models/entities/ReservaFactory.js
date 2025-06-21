@@ -1,10 +1,7 @@
-/*
-import { EstadoReserva } from "./EstadoReserva.js";*/
-import { NotFoundError, NotAvailable, NotHuespedCapacity } from '../../errors/AppError.js' 
-
+import { NotAvailable } from '../../errors/AppError.js' 
 import { RangoFechas } from "./RangoFechas.js";
 import { Reserva } from "./Reserva.js";
-import { FactoryNotificacion } from "./FactoryNotificacion.js";
+import { Notificacion } from "./Notificacion.js";
 
 export class ReservaFactory {
 
@@ -39,7 +36,7 @@ export class ReservaFactory {
         const mensaje = "Se ha hecho una reserva en " +  alojamiento.nombre 
         const destinatario = alojamiento.anfitrion
     
-        const nuevaNotificacion = FactoryNotificacion.crearNotificacion(destinatario, mensaje)
+        const nuevaNotificacion = new Notificacion(mensaje, destinatario)
 
         return [nuevaReserva, nuevaNotificacion];
     }

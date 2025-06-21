@@ -1,16 +1,4 @@
-/*
-export const EstadoReserva = {
-    PENDIENTE: "PENDIENTE",
-    CONFIRMADA: "CONFIRMADA",
-    CANCELADA: "CANCELADA"
-};*/
-
-import { 
-    NotFoundError, 
-    NotAvailable, 
-    NotHuespedCapacity,
-    ConflictError } 
-from '../../errors/AppError.js'
+import { ConflictError } from '../../errors/AppError.js'
 
 export class EstadoReserva {
 
@@ -24,11 +12,6 @@ export class EstadoReserva {
             default: throw new Error('Estado desconocido');
         }
     }
-
-    static verNombreDeClase() {
-        console.log(className(this));
-    }
-
 }
 
 export class Pendiente extends EstadoReserva {
@@ -45,7 +28,6 @@ export class Pendiente extends EstadoReserva {
         reserva.estado = 'RECHAZADA'
 
         // notificar al huesped
-
        const mensaje = "La reserva fue RECHAZADA por el anfitrion"
 
         return reserva.notificacionAlHuesped(mensaje);
@@ -62,11 +44,11 @@ export class Pendiente extends EstadoReserva {
 
 export class Confirmada extends EstadoReserva {
     
-    confirmarReserva(reserva) {
+    confirmarReserva() {
         throw new ConflictError ("No se puede CONFIRMAR una reserva que esta CONFIRMADA")
     }
 
-    rechazarReserva(reserva) {
+    rechazarReserva() {
         throw new ConflictError ("No se puede RECHAZAR una reserva que esta CONFIRMADA")
     }
 
@@ -80,30 +62,30 @@ export class Confirmada extends EstadoReserva {
 
 export class Cancelada extends EstadoReserva {
     
-    confirmarReserva(reserva) {
+    confirmarReserva() {
         throw new ConflictError ("No se puede CONFIRMAR una reserva que esta CANCELADA")
     }
 
-    rechazarReserva(reserva) {
+    rechazarReserva() {
         throw new ConflictError ("No se puede RECHAZAR una reserva que esta CANCELADA")
     }
 
-    cancelarReserva(reserva) {
+    cancelarReserva() {
         throw new ConflictError ("No se puede CANCELAR una reserva que esta CANCELADA")
     }
 }
 
 export class Rechazada extends EstadoReserva {
     
-    confirmarReserva(reserva) {
+    confirmarReserva() {
         throw new ConflictError ("No se puede CONFIRMAR una reserva que esta RECHAZADA")
     }
 
-    rechazarReserva(reserva) {
+    rechazarReserva() {
         throw new ConflictError ("No se puede RECHAZAR una reserva que esta RECHAZADA")
     }
 
-    cancelarReserva(reserva) {
+    cancelarReserva() {
         throw new ConflictError ("No se puede CANCELAR una reserva que esta RECHAZADA")
     }
 }

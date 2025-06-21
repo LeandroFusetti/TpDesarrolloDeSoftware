@@ -34,7 +34,7 @@ export class AlojamientoController {
         try {
 
             const page = parseInt(req.query.page) || 1;
-            const limit = parseInt(req.query.limit)>10? 10 : parseInt(req.query.limit) || 10; // se puede hacer de una forma mejor?
+            const limit = parseInt(req.query.limit)>10 ? 10 : parseInt(req.query.limit) || 10; // se puede hacer de una forma mejor?
 
             const filtros = {
                 pais: req.query.pais,
@@ -42,12 +42,14 @@ export class AlojamientoController {
                 precioMin: req.query.precioMin,
                 precioMax: req.query.precioMax,
                 huespedesMin: req.query.huespedesMin,
-                caractEspecial: []
-                };
+                caractEspecial: [],
+                fechaInicio: req.query.fechaInicio,
+                fechaFin: req.query.fechaFin
+            };
 
-                if(req.query.caractEspecial){
-                    filtros.caractEspecial = req.query.caractEspecial.split(",")
-                }
+            if (req.query.caractEspecial) {
+                filtros.caractEspecial = req.query.caractEspecial.split(",")
+            }
     
             const alojamientos = await this.AlojamientoService.findByFiltro(filtros, page, limit);
 

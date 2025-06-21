@@ -31,18 +31,18 @@ export class UsuarioService {
         }
     
         // Hacerlo de otro forma..
+
+        let tipoUsuario;
         
         if(tipo == "HUESPED") {
-           var tipoUsuario = TipoUsuario.HUESPED
+           tipoUsuario = TipoUsuario.HUESPED
         }
 
         if(tipo == "ANFITRION") {
-           var tipoUsuario = TipoUsuario.ANFITRION
+           tipoUsuario = TipoUsuario.ANFITRION
         }
     
-  
         const usuarioGuardado = await this.userRepository.save(new Usuario(nombre, email,tipoUsuario))
-        console.log(usuarioGuardado);
         
         return this.toDTO(usuarioGuardado)
 

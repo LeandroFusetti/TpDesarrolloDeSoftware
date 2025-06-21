@@ -1,9 +1,5 @@
 import { Alojamiento } from '../models/entities/Alojamiento.js'
-import { TipoUsuario } from '../models/entities/TipoUsuario.js'
-import { Usuario } from '../models/entities/Usuario.js'
-//import { EstadoReserva } from '../models/entities/EstadoReserva.js'
 import { NotFoundError } from '../errors/AppError.js'
-
 
 export class AlojamientoService {
     constructor(alojamientoRepository, userRepository, reservaRepository) {
@@ -26,11 +22,19 @@ export class AlojamientoService {
 
         const { anfitrion, nombre, descripcion, precioPorNoche,moneda,horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,fotos,caracteristicas} = alojamiento
 
-        const alojamientoParaGuardar = new Alojamiento(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut,direccion, cantHuespedesMax, fotos,caracteristicas)
-
+        const alojamientoParaGuardar = new Alojamiento(
+          anfitrion, 
+          nombre, 
+          descripcion, 
+          precioPorNoche,
+          moneda, 
+          horarioCheckIn, horarioCheckOut,
+          direccion, 
+          cantHuespedesMax, 
+          fotos,
+          caracteristicas)
 
         const alojamientoGuardado = await this.alojamientoRepository.save(alojamientoParaGuardar)
-        console.log(alojamientoGuardado);
         
         return this.toDTO(alojamientoGuardado)
     }
@@ -51,7 +55,6 @@ export class AlojamientoService {
 }
 
         const skip = (page - 1) * limit;
-        console.log(filtrosLimpios) 
         
         // 1. Contar el total de alojamientos que cumplen el filtro
         const totalAlojamientos = await this.alojamientoRepository.countByFiltro(filtrosLimpios);

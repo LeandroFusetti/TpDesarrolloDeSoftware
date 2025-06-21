@@ -1,13 +1,6 @@
 
 import { AlojamientoModel } from '../schemas/alojamientoSchema.js';
 import { ReservationModel } from '../schemas/reservationSchema.js';
-import { Types } from 'mongoose';
-const { ObjectId } = Types;
-import { RangoFechas } from '../entities/RangoFechas.js';
-import { Reserva } from '../entities/Reserva.js';
-
-
-
 
 export class AlojamientoRepository {
 
@@ -15,20 +8,16 @@ export class AlojamientoRepository {
         this.model = AlojamientoModel
     }
 
+    // Crear un nuevo alojamiento
     async save(alojamiento) {
-        if (alojamiento.id) {
-            const alojamientoActualizada = await this.model.findByIdAndUpdate(alojamiento.id,alojamiento, { new: true })
-            return alojamientoActualizada
-        }else{
-            const nuevoAlojamiento= new this.model(alojamiento)
-            const AlojameintoGuardado= nuevoAlojamiento.save()
-            return AlojameintoGuardado
-        }
-}
+        const nuevoAlojamiento = new this.model(alojamiento);
+        const alojamientoGuardado = await nuevoAlojamiento.save();
+        return await alojamientoGuardado.populate("anfitrion");
+    }
 
     async findById(id) {
         const alojamiento = await this.model.findById(id).populate("anfitrion")
-        
+
         if ( alojamiento ) {
             const reservasTraidas = await ReservationModel.find({ alojamiento: alojamiento._id })
             alojamiento.reservas = reservasTraidas           
@@ -38,41 +27,73 @@ export class AlojamientoRepository {
   
   
     async findAll(filtros = {}, skip = 0, limit = 10) {
-        const query = this.buildQuery(filtros);
+        const query = buildQuery(filtros);
 
-        return await AlojamientoModel
+        let alojamientos = await AlojamientoModel
             .find(query)
             .skip(skip)
             .limit(limit)
             .populate("anfitrion")
-    }
 
-    buildQuery(filtros = {}) {
-        const query = {};
+        if (filtros.fechaInicio && filtros.fechaFin) {
+            alojamientos = await filtrarAlojamientosDisponibles(alojamientos, filtros.fechaInicio, filtros.fechaFin);
+        }
 
-        if (filtros.pais) {
-            query["direccion.pais"] = filtros.pais;
-        }
-        if (filtros.ciudad) {
-            query["direccion.ciudad"] = filtros.ciudad;
-        }
-        if (filtros.precioMin) {
-            query.precioPorNoche = { ...query.precioPorNoche, $gt: Number(filtros.precioMin) };
-        }
-        if (filtros.precioMax) {
-            query.precioPorNoche = { ...query.precioPorNoche, $lt: Number(filtros.precioMax) };
-        }
-        if (filtros.huespedesMin) {
-            query.cantHuespedesMax = { $gt: Number(filtros.huespedesMin) };
-        }
-        if (filtros.caractEspecial && filtros.caractEspecial.length > 0) {
-            query.caracteristicas = { $all: filtros.caractEspecial };
-        }
-        return query;
+        return alojamientos;
     }
 
     async countByFiltro(filtros = {}) {
-        const query = this.buildQuery(filtros);
+        const query = buildQuery(filtros);
+        let alojamientos = await this.model.find(query);
+
+        if (filtros.fechaInicio && filtros.fechaFin) {
+            alojamientos = await filtrarAlojamientosDisponibles(alojamientos, filtros.fechaInicio, filtros.fechaFin);
+            return alojamientos.length;
+        }
+
         return await this.model.countDocuments(query);
     }
+}
+
+function buildQuery(filtros = {}) {
+    const query = {};
+
+    if (filtros.pais) {
+        query["direccion.pais"] = filtros.pais;
+    }
+    if (filtros.ciudad) {
+        query["direccion.ciudad"] = filtros.ciudad;
+    }
+    if (filtros.precioMin) {
+        query.precioPorNoche = { ...query.precioPorNoche, $gt: Number(filtros.precioMin) };
+    }
+    if (filtros.precioMax) {
+        query.precioPorNoche = { ...query.precioPorNoche, $lt: Number(filtros.precioMax) };
+    }
+    if (filtros.huespedesMin) {
+        query.cantHuespedesMax = { $gt: Number(filtros.huespedesMin) };
+    }
+    if (filtros.caractEspecial && filtros.caractEspecial.length > 0) {
+        query.caracteristicas = { $all: filtros.caractEspecial };
+    }
+    return query;
+}
+
+async function filtrarAlojamientosDisponibles(alojamientos, fechaInicioStr, fechaFinStr) {
+    const fechaInicio = new Date(fechaInicioStr);
+    const fechaFin = new Date(fechaFinStr);
+
+    const alojamientosDisponibles = [];
+    for (const alojamiento of alojamientos) {
+        const reservasSuperpuestas = await ReservationModel.find({
+            alojamiento: alojamiento._id,
+            "rangoFechas.fechaInicio": { $lt: fechaFin },
+            "rangoFechas.fechaFin": { $gt: fechaInicio },
+            estado: { $nin: ["CANCELADA", "RECHAZADA"] }
+        });
+        if (reservasSuperpuestas.length === 0) {
+            alojamientosDisponibles.push(alojamiento);
+        }
+    }
+    return alojamientosDisponibles;
 }

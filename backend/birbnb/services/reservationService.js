@@ -1,5 +1,4 @@
-import { Reserva } from '../models/entities/Reserva.js'
-import { NotFoundError, NotAvailable, NotHuespedCapacity, ConflictError } from '../errors/AppError.js'
+import { NotFoundError, NotAvailable, ConflictError } from '../errors/AppError.js'
 import { RangoFechas } from '../models/entities/RangoFechas.js'
 import { ReservaFactory } from '../models/entities/ReservaFactory.js'
 
@@ -30,7 +29,7 @@ export class ReservationService {
         const [reservaSinId, notificacion] = ReservaFactory.crearReserva(huespedDoc, cantHuespedes, alojamientoDoc, rangoFechas, alojamientoDoc.precioPorNoche)
 
         const reservaGuardada = await this.reservaRepository.save(reservaSinId)
-        const notificacionGuardada = await this.notificacionRepository.save(notificacion)
+        const notificacionGuardada = await this.notificacionRepository.save(notificacion) // ToDo
 
         return this.toDto(reservaGuardada)
     }
@@ -46,9 +45,6 @@ export class ReservationService {
 
     async update(reservaId, updatedData) {
         const reserva = await this.reservaRepository.findById(reservaId)
-        
-        //console.log(reserva.estado)
-        //console.log(reserva.estadoObj)
 
         if (!reserva) {
             throw new NotFoundError(`Reserva con id ${reservaId} no encontrada`);
@@ -69,7 +65,6 @@ export class ReservationService {
             switch (nuevoEstado) {
                 case "CONFIRMADA":
                     notificacionCambioDeEstado = reserva.confirmarReserva()
-                    //console.log('entra por aca')
                     break;
                 case "CANCELADA":
                     notificacionCambioDeEstado = reserva.cancelarReserva()
@@ -81,12 +76,10 @@ export class ReservationService {
                     throw new ConflictError("Nuevo estado de reserva no válido")
             }
 
-            //console.log(notificacionCambioDeEstado) // BORRAR DPS
-
             /////// guardar la notificacion ///////
 
             // por ahora solo se guarda la notificacion en la BD
-            const notificacionGuardada = await this.notificacionRepository.save(notificacionCambioDeEstado)
+            const notificacionGuardada = await this.notificacionRepository.save(notificacionCambioDeEstado) // ToDo
             
         }
 
@@ -110,7 +103,7 @@ export class ReservationService {
 
         //////// GUARDAR LA RESERVA //////////
         
-        await this.reservaRepository.save(reserva)
+        await this.reservaRepository.update(reserva)  
         const reservaActualizada = await this.reservaRepository.findById(reservaId)
    
         return this.toDto(reservaActualizada);

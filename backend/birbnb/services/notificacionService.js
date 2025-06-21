@@ -1,4 +1,3 @@
-import { Notificacion } from "../models/entities/Notificacion.js";
 import { NotFoundError } from "../errors/AppError.js";
 
 export class NotificacionService {
@@ -24,18 +23,18 @@ export class NotificacionService {
     notificacion.marcarComoLeida();
     // fin logica de dominio
 
-    const notificacionActualizada = await this.notificacionRepository.save(
-      notificacion
-    );
+    const notificacionActualizada = await this.notificacionRepository.update(notificacion);
 
     // Aca debe pasar lo mismo quee me pasaba a mi, esta noti hay que hacerle devuelta el find porque no se actualiza en el dominio el atributo de leida.
     return notificacionActualizada;
     
   }
-    async findAll(filtros={}) {
-        const notificaciones = await this.notificacionRepository.findAll(filtros);
+    
+  async findAll(filtros={}) {
+    const notificaciones = await this.notificacionRepository.findAll(filtros);
 
-        return notificaciones;
-    }
+     return notificaciones;
+  }
+
 }
 

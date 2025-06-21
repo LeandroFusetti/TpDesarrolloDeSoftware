@@ -7,6 +7,7 @@ describe('NotificacionService', () => {
         const mockNoti = { marcarComoLeida: jest.fn(), leida: false };
         const repo = {
             findById: jest.fn().mockResolvedValue(mockNoti),
+            update: jest.fn().mockResolvedValue(mockNoti),
             save: jest.fn().mockResolvedValue(mockNoti)
         };
         const service = new NotificacionService(repo);
@@ -15,7 +16,7 @@ describe('NotificacionService', () => {
 
         expect(repo.findById).toHaveBeenCalledWith('id123');
         expect(mockNoti.marcarComoLeida).toHaveBeenCalled();
-        expect(repo.save).toHaveBeenCalledWith(mockNoti);
+        expect(repo.update).toHaveBeenCalledWith(mockNoti);
         expect(result).toBe(mockNoti);
     });
 

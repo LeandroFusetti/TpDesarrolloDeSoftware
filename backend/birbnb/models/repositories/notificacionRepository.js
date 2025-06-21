@@ -1,6 +1,5 @@
-import { Notificacion } from '../entities/Notificacion.js';
 import { NotificacionModel } from '../schemas/notificacionSchema.js';
-import {ObjectId} from "mongodb";
+//import {ObjectId} from "mongodb";
 
 export class notificacionRepository {
     constructor() {
@@ -14,7 +13,7 @@ export class notificacionRepository {
         }
 
         if (filters.usuario) {
-            query.usuario = new ObjectId(filters.usuario);
+            query.usuario = filters.usuario;
         }
 
         const notificacionesDB = await this.model.find(query); // populate("usuario"); ??
@@ -23,16 +22,21 @@ export class notificacionRepository {
 
     }
 
+    // Guardar una nueva notificacion
     async save(notificacion) {
+        const nuevaNotificacion = new this.model(notificacion);
+        const notificacionGuardada = await nuevaNotificacion.save();
+        return await notificacionGuardada.populate("usuario");
+    }
 
-        if (notificacion.id) {
-            const notificacionActualizada = await this.model.findByIdAndUpdate(notificacion.id, notificacion, { new: true })
-            return notificacionActualizada
-        } else {
-            const nuevaNotificacion = new this.model(notificacion)
-            const notificacionGuardada = await nuevaNotificacion.save()
-            return notificacionGuardada
-        }
+    // Actualizar una notificacion existente
+    async update(notificacion) {
+        const notificacionActualizada = await this.model.findByIdAndUpdate(
+            notificacion.id,
+            notificacion,
+            { new: true } // para que devuelva el documento actualizado
+        );
+        return notificacionActualizada.populate("usuario");
     }
 
     async findById(notificacionID) {
