@@ -1,13 +1,6 @@
 import "./Filtros.css";
-import {
-  TextField,
-  Button,
-  Box,
-  MenuItem,
-  Select,
-  InputLabel,
-  FormControl
-} from "@mui/material";
+import { TextField, Button, Box, MenuItem, Select, InputLabel, FormControl } 
+from "@mui/material";
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { useContext } from "react";
@@ -17,15 +10,10 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
   const { cargarAlojamientos } = useContext(AlojamientosContext);
 
   const destinos = ["Buenos Aires", "Córdoba", "Mendoza", "Salta", "Bariloche"];
-  const caracteristicas = [
-    "Piscina",
-    "Estacionamiento",
-    "WiFi",
-    "Desayuno",
-    "Pet Friendly"
-  ];
+  const caracteristicas = ["Piscina", "Estacionamiento", "WiFi", "Desayuno", "Pet Friendly"];
 
   const handleBuscar = () => {
+    console.log("Filtros enviados:", filtros);
     cargarAlojamientos(1, filtros);
   };
 

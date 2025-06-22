@@ -25,8 +25,11 @@ export const AlojamientosProvider = ({children}) => {
 
   const cargarAlojamientos = async (page = pageNumber, filtros = {}) => {
     try {
+      
+      console.log("Cargando alojamientos con filtros:", filtros, "página:", page);
       setAlojamientosLoading(true);
-      await sleep(100);
+
+      await sleep(10000); /* No le da bola al sleep */
 
       const filtrosSerializados = {
         ...filtros,
@@ -40,10 +43,13 @@ export const AlojamientosProvider = ({children}) => {
       delete filtrosSerializados.checkIn;
       delete filtrosSerializados.checkOut;
 
-      handlePageNumberChange(page); // ToDo
+      handlePageNumberChange(page); 
+      
       const data = await getAlojamientosFromApi(filtrosSerializados, page);
+      
       setCurrentPageAlojamientos(data.data || []);
       setTotalPages(data.totalPages || 1 );
+      
       //setPageSize(data.pageSize);
     } catch (error) {
       console.error("Error al cargar los alojamientos:", error);

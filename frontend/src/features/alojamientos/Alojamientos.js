@@ -5,6 +5,8 @@ import { Carousel } from '../../components/carousel/Carousel';
 import { Filtros } from '../../components/filtros/Filtros';
 import fondoFiltros from '../../assets/homePageBackground.png';
 import { Banner } from '../../components/banner/banner';
+import Skeleton from '@mui/material/Skeleton';
+import  CarouselSkeleton  from '../../components/skeletons/carouselSkeleton';
 
 import './Alojamientos.css';
 
@@ -27,17 +29,16 @@ export const Alojamientos = () => {
             <Banner />
         </div>
 
-          <h2 className="alojamientos-heading">
-            Descubrí nuestros hoteles favoritos
-          </h2>
+        {/* Maybe un componente? */}
+        <h2 className="alojamientos-heading">
+          Descubrí nuestros hoteles favoritos
+        </h2>
 
         {alojamientosLoading ? 
-          <div className="spinner">
-            <Spinner/>
-          </div> :
+          <CarouselSkeleton /> :
           <Carousel filtros={filtros} />
-
         }
+
     </div>  
   )
 }

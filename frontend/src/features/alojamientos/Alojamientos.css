@@ -6,8 +6,30 @@
   align-items: center;
   padding: 10px 0;
   background: transparent;
+  justify-content: center;
 }
 
+.filters {
+  border: none !important;
+  outline: none !important;
+  padding: 16px;
+  background: #fff;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  min-height: 100px;
+}
+
+
+/** **/
+
+
+/* Cosas que podrian ir en un componente aparte */
 .alojamientos-heading .arrow {
   color: #ff5252;
   font-weight: 700;
@@ -26,23 +48,6 @@
   text-align: left;
   align-self: flex-start;   /* <-- Esto lo pega a la izquierda del flex container */
   padding-left: 0;          /* Por si hay padding heredado */
-}
-
-.filters {
-  border: none !important;
-  outline: none !important;
-  padding: 16px;
-  background: #fff;
-  border-radius: 10px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-
-.spinner {
-  display: flex;
-  align-items: center;
-  min-height: 100px;
 }
 
 .banner-wrapper {
