@@ -3,7 +3,6 @@ import { AppRoutes } from './AppRoutes';
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { AlojamientosProvider } from './context/AlojamientosProvider';
 
-// Puedes personalizar el theme aquí
 const theme = createTheme({
   palette: {
     primary: {

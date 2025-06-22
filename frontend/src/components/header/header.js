@@ -1,15 +1,14 @@
-import './header.css'; 
-import React from 'react';
+import "./header.css"
 
 const Header = () => {
-  const mensaje = "✈️ ¡Bienvenidos a Birbnb! Ofertas especiales disponibles ✈️";
-  const velocidad = 15;
+  const mensaje = "✈️ ¡Bienvenidos a Birbnb! Ofertas especiales disponibles ✈️"
+  const velocidad = 10
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      <header className="shadow-md overflow-hidden relative">
+    <div className="header-container">
+      <header className="header-banner">
         <div
-          className="whitespace-nowrap py-3 text-lg font-semibold text-blue-600 inline-block animate-scroll"
+          className="header-message"
           style={{
             animationDuration: `${velocidad}s`,
             "--scroll-width": "100%",
@@ -19,7 +18,7 @@ const Header = () => {
         </div>
       </header>
     </div>
-  );
-};
+  )
+}
 
-export default Header;
+export default Header
