@@ -1,24 +1,25 @@
 .alojamiento-card {
-  width: 320px;
-  min-width: 220px;
-  max-width: 250px;
+  width: 250px;
   margin: 0 auto;
   padding: 10px;
-  display: flex;
-  flex-direction: column;
   border: 1px solid #ccc;
   border-radius: 8px;
-  overflow: hidden;
-  transition: transform 0.2s ease-in-out;
+  overflow: hidden; /* ¡Importante! */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.alojamiento-card:hover {
+  transform: scale(1.05); /* Escala uniforme del 5% */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Sombra más intensa */
+  z-index: 1; /* Evita colisiones con elementos adyacentes */
 }
 
 .alojamiento-img {
   width: 100%;
-  max-width: 320px;
   height: 200px;
   object-fit: cover;
   border-radius: 8px 8px 0 0;
-  display: block;
-  margin: 0 auto;
-  padding: 0px;
+  /* La imagen escalará con la card (no necesita transición individual) */
 }

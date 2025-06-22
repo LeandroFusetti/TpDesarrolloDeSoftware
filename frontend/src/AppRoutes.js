@@ -12,7 +12,7 @@ export const AppRoutes = () => {
   return <BrowserRouter>
     <Routes>
       <Route path="/" element={<Layout/>}>
-        <Route path="/alojamientos" element={ <Alojamientos/>}/>
+        <Route index element={ <Alojamientos/>}/>
         <Route path="/alojamientos/:id" element={<AlojamientoDetail/>} />
         {/*  /alojamiento/id  */ } 
         {/*  /reservar  */ } 

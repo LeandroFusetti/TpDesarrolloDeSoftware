@@ -43,7 +43,7 @@ export class AlojamientoRepository {
     }
 
     async countByFiltro(filtros = {}) {
-        console.log("countByFiltro", filtros);
+        
         
         const query = buildQuery(filtros);
         let alojamientos = await this.model.find(query);

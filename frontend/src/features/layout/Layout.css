@@ -18,8 +18,9 @@ main {
 
 
 .app-footer {
-  background: #1976d2;
-  color: white;
+  background-color: rgb(50, 47, 47); /* Esto reemplaza el fondo blanco original */
+  color: rgb(237, 235, 232);
+ 
   text-align: center;
   padding: 1rem;
 }
