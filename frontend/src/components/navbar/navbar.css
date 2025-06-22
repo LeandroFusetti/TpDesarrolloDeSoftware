@@ -1,2 +1,161 @@
-/* Place your CSS styles for the navbar here. 
-   All JavaScript/React code should be moved to a .js or .jsx file. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Quiza esto se lo podria traer de un comp padre / archivo */
+.layout { 
+   margin-bottom: 8px;
+   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Navbar principal */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #faebeb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: static; /* Se podria aplicar un fixed / sticky y cambiar el comportamiento del navbar */
+  z-index: 1000;
+  width: 100%;
+}
+
+/* Container del navbar */
+.navbar-container {
+  max-width: 1200px; /* Limita ancho */
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* Contenido principal del navbar */
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  width: 100%;
+}
+
+/* Sección de marca (logo + título) */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+/* Logo */
+.navbar-logo {
+  background-size: contain;
+  /* background-repeat: no-repeat; */
+  background-position: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0; /* No se reduce cuando el contenedor padre se achica */
+  display: flex;
+  align-items: center;
+}
+
+/* Título */
+.navbar-title {
+  font-size: 1.8rem;
+  font-weight: 520;
+  color: #302e2e;
+  letter-spacing: -0.02em;
+  font-family: "Inter", sans-serif;
+  line-height: 1;
+  margin: 0; /* ?? */
+  display: flex;
+  align-items: center;
+}
+
+/* Sección de acciones (iconos derechos) */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botones de iconos */
+.navbar-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer; /* Manito al pasar por encima */
+  transition: all 0.2s ease;
+  color: #717171;
+}
+
+/* Detalles para que el boton tenga efecto al pasar por arriba */
+.navbar-icon-btn:hover {
+  background-color: #f7f7f7;
+  color: #222222;
+}
+
+.navbar-icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Iconos */
+.navbar-icon {
+  width: 25px;
+  height: 25px;
+}
+
+/* Estados de focus para accesibilidad */
+.navbar-icon-btn:focus {
+  outline: 2px solid #ff385c;
+  outline-offset: 2px;
+}
+
+.navbar-icon-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 16px;
+  }
+
+  .navbar-title {
+    font-size: 1.5rem;
+  }
+
+  .navbar-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .navbar-brand {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-content {
+    height: 56px;
+  }
+
+  .navbar-title {
+    font-size: 1.3rem;
+  }
+
+  .navbar-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+
