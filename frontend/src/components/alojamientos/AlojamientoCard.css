@@ -1,24 +1,98 @@
 .alojamiento-card {
-  width: 320px;
-  min-width: 220px;
-  max-width: 250px;
-  margin: 0 auto;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  width: 280px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.alojamiento-card:hover {
+  transform: scale(1.02);
+}
+
+.alojamiento-img-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.2s ease-in-out;
+  margin-bottom: 8px;
 }
 
 .alojamiento-img {
   width: 100%;
-  max-width: 320px;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 8px 8px 0 0;
-  display: block;
-  margin: 0 auto;
-  padding: 0px;
+  transition: transform 0.3s ease;
+}
+
+.alojamiento-card:hover .alojamiento-img {
+  transform: scale(1.05);
+}
+
+.alojamiento-content {
+  padding: 0;
+}
+
+.alojamiento-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.alojamiento-price {
+  font-size: 14px;
+  color: #717171;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .alojamiento-card {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .alojamiento-img-container {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .alojamiento-card {
+    width: calc(50% - 8px);
+    margin-right: 8px;
+  }
+
+  .alojamiento-img-container {
+    height: 160px;
+  }
+
+  .alojamiento-title {
+    font-size: 14px;
+  }
+
+  .alojamiento-price {
+    font-size: 13px;
+  }
+}
+
+/* Focus states */
+.alojamiento-card:focus {
+  outline: 2px solid #ff385c;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.alojamiento-card:focus:not(:focus-visible) {
+  outline: none;
 }

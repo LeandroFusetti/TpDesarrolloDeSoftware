@@ -11,13 +11,14 @@ export const AlojamientoCard = ({ alojamiento }) => {
 
 }
   return (
-    <Card className ="alojamiento-card" onClick={toAlojamientoDetail}>
-      <Card.Img variant="top" src={alojamiento.fotos[0]} className="alojamiento-img"/>
-      <Card.Body>
-        <Card.Title>{alojamiento.nombre}</Card.Title>
-        <Card.Text>{alojamiento.descripcion}</Card.Text>
-        <Card.Text>Precio: ${alojamiento.precioPorNoche}</Card.Text>
-      </Card.Body>  
-    </Card>
+    <div className="alojamiento-card" onClick={toAlojamientoDetail}>
+      <div className="alojamiento-img-container">
+        <img src={alojamiento.fotos[0] || "/placeholder.svg"} className="alojamiento-img" alt={alojamiento.nombre} />
+      </div>
+      <div className="alojamiento-content">
+        <h3 className="alojamiento-title">{alojamiento.nombre}</h3>
+        <p className="alojamiento-price">${alojamiento.precioPorNoche} USD por noche</p>
+      </div>
+    </div>
   );
-}
+};
