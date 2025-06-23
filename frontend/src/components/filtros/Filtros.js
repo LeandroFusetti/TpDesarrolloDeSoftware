@@ -10,7 +10,8 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
   const { cargarAlojamientos } = useContext(AlojamientosContext);
 
   const destinos = ["Buenos Aires", "Córdoba", "Mendoza", "Salta", "Bariloche"];
-  const caracteristicas = ["Piscina", "Estacionamiento", "WiFi", "Desayuno", "Pet Friendly"];
+  const caracteristicas = ["PISCINA", "ESTACIONAMIENTO", "WIFI", "MASCOTAS_PERMITIDAS"];
+  // en el back: WIFI,PISCINA,ESTACIONAMIENTO,MASCOTAS_PERMITIDAS
 
   const handleBuscar = () => {
     console.log("Filtros enviados:", filtros);
@@ -28,12 +29,12 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
           
           {/* SELECT DE DESTINOS */}
         <FormControl sx={{ minWidth: 180 }} size="small"  variant="filled" className="filtro-input">
-            <InputLabel id="select-destino">Destino</InputLabel>
+            <InputLabel id="select-ciudad">Ciudad</InputLabel>
             <Select
-              labelId="select-destino"
-              value={filtros.destino || ""}
-              label="Destino"
-              onChange={(e) => handlerFiltrosChange({ ...filtros, destino: e.target.value })}
+              labelId="select-ciudad"
+              value={filtros.ciudad || ""}
+              //label="Ciudad"
+              onChange={(e) => handlerFiltrosChange({ ...filtros, ciudad: e.target.value })}
             >
               {destinos.map((destino) => (
                 <MenuItem key={destino} value={destino}>
@@ -76,7 +77,13 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
             label="Precio máximo"
             type="number"
             value={filtros.precioMax || ""}
-            onChange={(e) => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
+            onChange={(e) => {
+              const raw = e.target.value;
+              handlerFiltrosChange({
+                ...filtros,
+                precioMax: raw === "" ? undefined : Math.max(0, Number(raw))
+              });
+            }}
             InputProps={{
               className: "datepicker-field",
             }}
@@ -90,7 +97,10 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
             label="Mínimo de huéspedes"
             type="number"
             value={filtros.huespedesMin || ""}
-            onChange={(e) => handlerFiltrosChange({ ...filtros, huespedesMin: e.target.value })}
+            onChange={(e) => {
+              const value = Math.max(0, Number(e.target.value));
+              handlerFiltrosChange({ ...filtros, huespedesMin: value });
+            }}
             InputProps={{
               className: "datepicker-field",
             }}

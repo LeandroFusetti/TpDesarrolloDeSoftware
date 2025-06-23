@@ -23,6 +23,27 @@ export const AlojamientosProvider = ({children}) => {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
+  function serializarFiltros(filtros) {
+    const filtrosSerializados = {
+      ...filtros,
+      fechaInicio: filtros.checkIn
+        ? filtros.checkIn.toISOString().slice(0, 10)
+        : undefined,
+      fechaFin: filtros.checkOut
+        ? filtros.checkOut.toISOString().slice(0, 10)
+        : undefined,
+      caractEspecial: filtros.caracteristicas && filtros.caracteristicas.length > 0
+        ? filtros.caracteristicas.join(",")
+        : undefined,
+    };
+
+
+    delete filtrosSerializados.checkIn;
+    delete filtrosSerializados.checkOut;
+
+    return filtrosSerializados
+  }
+
   const cargarAlojamientos = async (page = pageNumber, filtros = {}) => {
     try {
       
@@ -31,17 +52,7 @@ export const AlojamientosProvider = ({children}) => {
 
       await sleep(500);
 
-      const filtrosSerializados = {
-        ...filtros,
-        fechaInicio: filtros.checkIn
-          ? filtros.checkIn.toISOString().slice(0, 10)
-          : undefined,
-        fechaFin: filtros.checkOut
-          ? filtros.checkOut.toISOString().slice(0, 10)
-          : undefined,
-      };
-      delete filtrosSerializados.checkIn;
-      delete filtrosSerializados.checkOut;
+      const filtrosSerializados = serializarFiltros(filtros);
 
       handlePageNumberChange(page); 
       
@@ -73,3 +84,4 @@ export const AlojamientosProvider = ({children}) => {
     </AlojamientosContext.Provider>
   );
 }
+
