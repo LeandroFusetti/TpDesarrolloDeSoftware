@@ -17,7 +17,7 @@ export const AlojamientoCard = ({ alojamiento }) => {
       </div>
       <div className="alojamiento-content">
         <h3 className="alojamiento-title">{ alojamiento.nombre }</h3>
-        <p className="alojamiento-price">${ alojamiento.precioPorNoche } USD por noche</p>
+        <p className="alojamiento-price">${ alojamiento.precioPorNoche } $ por noche</p>
       </div>
     </div>
   );

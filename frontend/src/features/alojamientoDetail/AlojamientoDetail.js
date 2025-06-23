@@ -1,28 +1,27 @@
 import { useParams } from "react-router-dom";
 import { getAlojamientoById } from "../../api/alojamientos.js";
-import { useEffect } from "react";
-import { useState } from "react";
-
-import { Calendar, theme, Card, Tag, Divider } from "antd";
+import { useEffect, useState } from "react";
+import { EnvironmentOutlined, UserOutlined } from '@ant-design/icons';
+import { Calendar, theme, Card } from "antd";
 import { Button } from "antd";
-import { LeftOutlined,StarFilled, CheckOutlined } from "@ant-design/icons";
-import {useNavigate} from "react-router";
-import Spinner from 'react-bootstrap/Spinner';
+import { LeftOutlined, CheckOutlined } from "@ant-design/icons";
+import { useNavigate } from "react-router";
+import Spinner from "react-bootstrap/Spinner";
 
 import dayjs from "dayjs";
 import "./AlojamientoDetail.css";
+
 export const AlojamientoDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [alojamiento, setAlojamiento] = useState(null);
-  const [alojamientoLoading, setAlojamientoLoading ] = useState(true);
-
+  const [alojamientoLoading, setAlojamientoLoading] = useState(true);
 
   useEffect(() => {
     const fetchAlojamiento = async () => {
       try {
-        const response = await getAlojamientoById(id); // Ya recibimos data directamente
+        const response = await getAlojamientoById(id);
         setAlojamiento(response);
         setAlojamientoLoading(false);
       } catch (err) {
@@ -34,102 +33,104 @@ export const AlojamientoDetail = () => {
 
   const { token } = theme.useToken();
   const wrapperStyle = {
-    width: 300,
+    width: "100%",
     border: `1px solid ${token.colorBorderSecondary}`,
     borderRadius: token.borderRadiusLG,
-  };
-
-  const onPanelChange = (value, mode) => {
-    console.log(value.format("YYYY-MM-DD"), mode);
   };
 
   const disabledDate = (current) => {
     return current && current < dayjs().startOf("day");
   };
 
-  const toCarrusel=()=>{
-  navigate(`/alojamientos/`);
-  }
+  const toCarrusel = () => {
+    navigate(`/alojamientos/`);
+  };
 
   return !alojamientoLoading ? (
     <div className="cardDetail">
       <div className="conteiner-title">
-      <Button className="back-button" shape="circle" icon={<LeftOutlined />} onClick={toCarrusel}/>
-      <h1>{alojamiento.nombre}</h1>
+        <Button
+          className="back-button"
+          shape="circle"
+          icon={<LeftOutlined />}
+          onClick={toCarrusel}
+        />
+        <div className="title-info">
+          <h1>{alojamiento.nombre}</h1>
+          <div className="property-details">
+            <span className="text-details"><EnvironmentOutlined />  {alojamiento.direccion.calle} {alojamiento.direccion.altura}, {alojamiento.direccion.ciudad} <UserOutlined /> {alojamiento.cantHuespedesMax} huéspedes</span>
+          </div>
+        </div>
       </div>
+
+      {/* Galería */}
       <div className="gallery">
         <div className="main-photo">
-          <img src={alojamiento.fotos[0]}></img>
+          <img src={alojamiento.fotos[0]} alt={alojamiento.nombre} />
         </div>
         <div className="side-photos">
-          <img src={alojamiento.fotos[1]}></img>
-          <img src={alojamiento.fotos[2]}></img>
-          <img src={alojamiento.fotos[3]}></img>
-          <img src={alojamiento.fotos[4]}></img>
-        </div>
-      </div>
-      
-      {/* Sección de descripción */}
-      <Card className="description-card" title="Descripción">
-        <p>{alojamiento.descripcion}</p>
-      </Card>
-
-      <Card className="features-card" title="Características del alojamiento">
-        <div className="features-grid">
-          {alojamiento.caracteristicas.map((servicio, index) => (
-            <div key={index} className="feature-item">
-              <CheckOutlined className="feature-icon" />
-              <span>{servicio}</span>
-            </div>
+          {alojamiento.fotos.slice(1, 5).map((foto, i=1) => (
+            <img key={i} src={foto} alt={`${alojamiento.nombre} ${i}`} />
           ))}
         </div>
-      </Card>
+      </div>
 
-      
+      {/* Info general */}
+      <div className="info-section">
+        <div className="left-info">
+          <Card className="description-card" title="Descripción">
+            <p>{alojamiento.descripcion}</p>
+          </Card>
 
+          <Card className="features-card" title="Características del alojamiento">
+            <div className="features-grid">
+              {alojamiento.caracteristicas.map((servicio, index) => (
+                <div key={index} className="feature-item">
+                  <CheckOutlined className="feature-icon" />
+                  <span>{servicio}</span>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
 
-<div className="booking-container">
-  {/* Sección de calendarios */}
-  <div className="calendars-section">
-    <div className="calendar-container" style={wrapperStyle}>
-      <Calendar
-        disabledDate={disabledDate}
-        fullscreen={false}
-        onPanelChange={onPanelChange}
-      />
-    </div>
-    <div className="calendar-container" style={wrapperStyle}>
-      <Calendar
-        disabledDate={disabledDate}
-        fullscreen={false}
-        onPanelChange={onPanelChange}
-      />
-    </div>
-  </div>
+        <div className="right-info">
+          <div className="booking-container">
+            <div className="booking-actions">
+              <div className="price-display">
+                <span className="price-amount">${alojamiento.precioPorNoche}</span>
+                <span className="price-text">por noche</span>
+              </div>
 
-  {/* Sección de precio y botón */}
-  <div className="booking-actions">
-    <div className="price-display">
-      <span className="price-amount">${alojamiento.precioPorNoche}</span>
-      
-    <span className="price-text">por noche</span>
-    </div>
-    
-    <Button 
-      type="primary" 
-      size="large" 
-      className="book-button"
-    >
-      Reservar ahora
-    </Button>
-  </div>
-</div>
+              <Button type="primary" size="middle" className="book-button">
+                Reservar ahora
+              </Button>
+            </div>
+            <div className="calendars-section">
+              <div className="calendar-container" style={wrapperStyle}>
+                <span className="price-text">Check-in</span>
+                <Calendar
+                  disabledDate={disabledDate}
+                  fullscreen={false}
+                />
+              </div>
+              <div className="calendar-container" style={wrapperStyle}>
+                <span className="price-text">Check-out</span>
+                <Calendar
+                  disabledDate={disabledDate}
+                  fullscreen={false}
+                />
+              </div>
+            </div>
 
+            
+          </div>
+        </div>
+      </div>
     </div>
   ) : (
     <Spinner animation="border" role="status">
       <span className="visually-hidden">Loading...</span>
     </Spinner>
   );
-}
-
+};

@@ -1,145 +1,153 @@
- 
- /*galeria imagenes*/
-  .gallery-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 20px 0;
-  }
+/* Título + botón atrás */
+.conteiner-title {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
 
-  .gallery-title {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 15px;
-  }
- .gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr; 
-    gap: 15px; 
-    max-width: 1200px;
-    margin: 0 auto;
-    height: 400px; 
-  }
+.back-button {
+  margin: 10px 50px 10px 10px;
+  padding: 5px 10px;
+  
+  color: black;
+  border:solid 1px #ccc;
+  border-radius: 5px;
+}
 
-  .main-photo {
-    height: 100%; 
-  }
+/* Galería de imágenes */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 400px;
+}
 
-  .main-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px; 
-  }
+.main-photo {
+  height: 100%;
+}
 
-  .side-photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr; 
-    grid-template-rows: 1fr 1fr;
-    gap: 15px;
-    height: 100%;
-  }
+.main-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
 
-  .side-photos img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px; 
-  }
+.side-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 15px;
+  height: 100%;
+}
 
+.side-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
 
-  .cardDetail{
-display: flex;
-flex-direction: column;
-border-color:black 5px ;
+/* Layout general info */
+.info-section {
+  display: flex;
+  gap: 10px;
+  padding: 0 50px;
+  margin-top: 30px;
+}
 
-  }
+.left-info {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
 
-  /*boton y nombre de alojamiento*/
-  .conteiner-title{
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    
-  }
-/* Tarjeta de descripción */
-.description-card {
-  margin-bottom: 30px;
+.right-info {
+  flex: 1;
+  position: sticky;
+  top: 20px;
+}
+
+/* Descripción y características */
+.description-card, .features-card {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .description-card p {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.6;
   margin: 0;
 }
-  .back-button{
-    margin: 10px 50px 10px 10px;
-    padding: 5px 10px;
-    background-color: #dce9f6;
-    color: black;
-    border: none;
-    border-radius: 5px;
-   
-
-  }
-
-  /* Sección de reserva */
-
-/* Contenedor principal */
-.booking-container {
-  display: flex;
-  gap: 30px;
-  padding:0px 50px;
-  align-items: flex-start;
-  background-color: #dce9f6;
+.text-details{
+  font-size: 15px;
+  
+}
+.feature-icon {
+  color: #52c41a;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-/* Sección de calendarios */
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Reserva */
+.booking-container {
+ 
+  padding: 15px;
+  border-radius: 8px;
+}
+
 .calendars-section {
   display: flex;
   gap: 20px;
+  flex-wrap: wrap;
 }
 
 .calendar-container {
-  width: 300px;
+  width: 100%;
   border: 1px solid #f0f0f0;
   border-radius: 8px;
   padding: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Sección de acciones */
+/* Precio + botón */
 .booking-actions {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 15px;
-  background: #ebe7e7;
-  border-radius: 8px;
-  min-width: 200px;
-  position: sticky;
-  top: 20px;
+  margin-bottom: 20px;
+  align-items: center;
+  width: 100%;
 }
 
 .price-display {
   display: flex;
-  flex-direction: row;
-  justify-content:center;
-  margin: 0 100px ;
+  justify-content: center;
   align-items: center;
+  gap: 10px;
 }
 
 .price-amount {
   font-size: 28px;
   font-weight: bold;
-  color: #1890ff;
+  
 }
 
 .price-text {
-  font-size: 16px;
-  margin-left: 10px;
+  font-size: 20px;
+  font-weight: 500;
   color: #666;
 }
 
@@ -152,7 +160,7 @@ border-color:black 5px ;
   padding: 0 30px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(255, 77, 79, 0.3);
-  width: 100%;
+  width: 80%;
 }
 
 .book-button:hover {
@@ -160,4 +168,37 @@ border-color:black 5px ;
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(255, 77, 79, 0.4);
 }
-  
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .main-photo,
+  .side-photos img {
+    width: 100%;
+    height: auto;
+  }
+
+  .side-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .info-section {
+    flex-direction: column;
+    padding: 0 20px;
+  }
+
+  .calendar-container {
+    width: 100%;
+  }
+
+  .right-info {
+    position: static;
+  }
+}
