@@ -5,6 +5,7 @@ import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { useContext } from "react";
 import { AlojamientosContext } from "../../context/AlojamientosProvider";
+import { startOfToday } from "date-fns";
 
 export const Filtros = ({ handlerFiltrosChange, filtros }) => {
   const { cargarAlojamientos } = useContext(AlojamientosContext);
@@ -50,6 +51,8 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
               label="Check-in"
               value={filtros.checkIn || null}
               onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkIn: newDate })}
+              minDate={startOfToday()}
+              maxDate={filtros.checkOut || undefined} 
               slotProps={{
                 textField: {
                   size: "small",
@@ -62,6 +65,7 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
               label="Check-out"
               value={filtros.checkOut || null}
               onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkOut: newDate })}
+              minDate={filtros.checkIn || startOfToday()}
               slotProps={{
                 textField: {
                   size: "small",
