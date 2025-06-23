@@ -1,21 +1,27 @@
 import "./Filtros.css";
-import { TextField, Button, Box, MenuItem, Select, InputLabel, FormControl } 
+import { TextField, Box, MenuItem, Select, InputLabel, FormControl } 
 from "@mui/material";
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AlojamientosContext } from "../../context/AlojamientosProvider";
 import { startOfToday } from "date-fns";
 
-export const Filtros = ({ handlerFiltrosChange, filtros }) => {
+export const Filtros = ({ handlerFiltrosChange }) => {
   const { cargarAlojamientos } = useContext(AlojamientosContext);
+  const [filtrosTemporales, setFiltrosTemporales] = useState({});
 
   const destinos = ["Buenos Aires", "Córdoba", "Mendoza", "Salta", "Bariloche"];
-  const caracteristicas = ["Piscina", "Estacionamiento", "WiFi", "Desayuno", "Pet Friendly"];
+  const caracteristicas = ["PISCINA", "ESTACIONAMIENTO", "WIFI", "MASCOTAS_PERMITIDAS"];
+  // en el back: WIFI,PISCINA,ESTACIONAMIENTO,MASCOTAS_PERMITIDAS
+
+  const handleFiltroChange = (nuevoFiltro) => {
+    setFiltrosTemporales(prev => ({ ...prev, ...nuevoFiltro }));
+  };
 
   const handleBuscar = () => {
-    console.log("Filtros enviados:", filtros);
-    cargarAlojamientos(1, filtros);
+    handlerFiltrosChange(filtrosTemporales); // actualiza el padre
+    cargarAlojamientos(1, filtrosTemporales); // busca con los nuevos filtros
   };
 
   return (
@@ -29,12 +35,12 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
           
           {/* SELECT DE DESTINOS */}
         <FormControl sx={{ minWidth: 180 }} size="small"  variant="filled" className="filtro-input">
-            <InputLabel id="select-destino">Destino</InputLabel>
+            <InputLabel id="select-ciudad">Ciudad</InputLabel>
             <Select
-              labelId="select-destino"
-              value={filtros.destino || ""}
-              label="Destino"
-              onChange={(e) => handlerFiltrosChange({ ...filtros, destino: e.target.value })}
+              labelId="select-ciudad"
+              value={filtrosTemporales.ciudad || ""}
+              label="Ciudad"
+              onChange={(e) => handleFiltroChange({ciudad: e.target.value })}
             >
               {destinos.map((destino) => (
                 <MenuItem key={destino} value={destino}>
@@ -48,10 +54,10 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
           <LocalizationProvider dateAdapter={AdapterDateFns}>
             <DatePicker
               label="Check-in"
-              value={filtros.checkIn || null}
-              onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkIn: newDate })}
+              value={filtrosTemporales.checkIn || null}
+              onChange={(newDate) => handleFiltroChange({checkIn: newDate })}
               minDate={startOfToday()}
-              maxDate={filtros.checkOut || undefined} 
+              maxDate={filtrosTemporales.checkOut || undefined} 
               slotProps={{
                 textField: {
                   size: "small",
@@ -62,9 +68,9 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
             />
             <DatePicker
               label="Check-out"
-              value={filtros.checkOut || null}
-              onChange={(newDate) => handlerFiltrosChange({ ...filtros, checkOut: newDate })}
-              minDate={filtros.checkIn || startOfToday()}
+              value={filtrosTemporales.checkOut || null}
+              onChange={(newDate) => handleFiltroChange({checkOut: newDate })}
+              minDate={filtrosTemporales.checkIn || startOfToday()}
               slotProps={{
                 textField: {
                   size: "small",
@@ -79,8 +85,13 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
           <TextField
             label="Precio máximo"
             type="number"
-            value={filtros.precioMax || ""}
-            onChange={(e) => handlerFiltrosChange({ ...filtros, precioMax: e.target.value })}
+            value={filtrosTemporales.precioMax || ""}
+            onChange={(e) => {
+              const raw = e.target.value;
+              handleFiltroChange({
+                precioMax: raw === "" ? undefined : Math.max(0, Number(raw))
+              });
+            }}
             InputProps={{
               className: "datepicker-field",
             }}
@@ -93,8 +104,11 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
           <TextField
             label="Mínimo de huéspedes"
             type="number"
-            value={filtros.huespedesMin || ""}
-            onChange={(e) => handlerFiltrosChange({ ...filtros, huespedesMin: e.target.value })}
+            value={filtrosTemporales.huespedesMin || ""}
+            onChange={(e) => {
+              const value = Math.max(0, Number(e.target.value));
+              handleFiltroChange({huespedesMin: value });
+            }}
             InputProps={{
               className: "datepicker-field",
             }}
@@ -109,9 +123,8 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
             <Select
               labelId="select-caract"
               multiple
-              value={filtros.caracteristicas || []}
-              onChange={(e) => handlerFiltrosChange({
-                ...filtros,
+              value={filtrosTemporales.caracteristicas || []}
+              onChange={(e) => handleFiltroChange({
                 caracteristicas: e.target.value
               })}
               renderValue={(selected) => selected.join(', ')}
@@ -120,7 +133,7 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
                 <MenuItem key={carac} value={carac}>
                   <input
                     type="checkbox"
-                    checked={filtros.caracteristicas?.includes(carac) || false}
+                    checked={filtrosTemporales.caracteristicas?.includes(carac) || false}
                     readOnly
                     style={{ marginRight: 8 }}
                   />
