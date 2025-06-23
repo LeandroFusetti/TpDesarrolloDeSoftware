@@ -58,4 +58,13 @@ export class AlojamientoController {
             next(error);
         }
     }
+
+    async getFiltrosDisponibles(req, res, next) {
+        try {
+            const filtros = this.AlojamientoService.getFiltrosDisponibles();
+            res.status(200).json(filtros);
+        } catch (error) {
+            next(error);
+        }
+    }
 }

@@ -8,16 +8,12 @@ import { AlojamientosContext } from "../../context/AlojamientosProvider";
 import { startOfToday } from "date-fns";
 
 export const Filtros = ({ handlerFiltrosChange }) => {
-  const { cargarAlojamientos } = useContext(AlojamientosContext);
+  const { cargarAlojamientos, filtrosDisponibles } = useContext(AlojamientosContext);
   const [filtrosTemporales, setFiltrosTemporales] = useState({});
-
-  const destinos = ["Buenos Aires", "Córdoba", "Mendoza", "Salta", "Bariloche"];
-  const caracteristicas = ["PISCINA", "ESTACIONAMIENTO", "WIFI", "MASCOTAS_PERMITIDAS"];
-  // en el back: WIFI,PISCINA,ESTACIONAMIENTO,MASCOTAS_PERMITIDAS
 
   const handleFiltroChange = (nuevoFiltro) => {
     setFiltrosTemporales(prev => ({ ...prev, ...nuevoFiltro }));
-  };
+  }; 
 
   const handleBuscar = () => {
     handlerFiltrosChange(filtrosTemporales); // actualiza el padre
@@ -33,7 +29,7 @@ export const Filtros = ({ handlerFiltrosChange }) => {
 
         <Box className="homepage-box">
           
-          {/* SELECT DE DESTINOS */}
+          {/* SELECT DE CIUDADES */}
         <FormControl sx={{ minWidth: 180 }} size="small"  variant="filled" className="filtro-input">
             <InputLabel id="select-ciudad">Ciudad</InputLabel>
             <Select
@@ -42,7 +38,7 @@ export const Filtros = ({ handlerFiltrosChange }) => {
               label="Ciudad"
               onChange={(e) => handleFiltroChange({ciudad: e.target.value })}
             >
-              {destinos.map((destino) => (
+              {filtrosDisponibles.ciudades.map((destino) => (
                 <MenuItem key={destino} value={destino}>
                   {destino}
                 </MenuItem>
@@ -129,7 +125,7 @@ export const Filtros = ({ handlerFiltrosChange }) => {
               })}
               renderValue={(selected) => selected.join(', ')}
             >
-              {caracteristicas.map((carac) => (
+              {filtrosDisponibles.caracteristicas.map((carac) => (
                 <MenuItem key={carac} value={carac}>
                   <input
                     type="checkbox"

@@ -12,4 +12,8 @@ export function registrarAlojamientoRutas(app, getController) {
 	app.get("/alojamientos", (req, res, next) => {
 		getController(AlojamientoController).findByFiltro(req, res, next);
 	});
+
+	app.get("/alojamientos-filtros", (req, res, next) => {
+        getController(AlojamientoController).getFiltrosDisponibles(req, res, next);
+    });
 }
