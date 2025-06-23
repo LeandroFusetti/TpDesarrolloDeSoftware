@@ -4,12 +4,10 @@ import {getAlojamientosFromApi} from "../api/alojamientos";
 export const AlojamientosContext = createContext();
 
 export const AlojamientosProvider = ({children}) => {
-  /*const [alojamientos, setAlojamientos] = useState([]);*/
   const [currentPageAlojamientos, setCurrentPageAlojamientos] = useState([]);
   const [alojamientosLoading, setAlojamientosLoading ] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  //const [pageSize, setPageSize] = useState(8);
 
   useEffect(() => {
     cargarAlojamientos()
@@ -49,19 +47,12 @@ export const AlojamientosProvider = ({children}) => {
       
       console.log("Cargando alojamientos con filtros:", filtros, "página:", page);
       setAlojamientosLoading(true);
-
-      await sleep(500);
-
-      const filtrosSerializados = serializarFiltros(filtros);
-
       handlePageNumberChange(page); 
-      
+      await sleep(500);
+      const filtrosSerializados = serializarFiltros(filtros);
       const data = await getAlojamientosFromApi(filtrosSerializados, page);
-      
       setCurrentPageAlojamientos(data.data || []);
       setTotalPages(data.totalPages || 1 );
-      
-      //setPageSize(data.pageSize);
     } catch (error) {
       console.error("Error al cargar los alojamientos:", error);
     } finally {
@@ -75,7 +66,6 @@ export const AlojamientosProvider = ({children}) => {
       alojamientosLoading,
       pageNumber,
       totalPages,
-      //pageSize,
       handlePageNumberChange,
       setPageNumber,
       cargarAlojamientos
