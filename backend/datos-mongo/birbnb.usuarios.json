@@ -1,0 +1,27 @@
+[{
+  "_id": {
+    "$oid": "0000000000000000000000f1"
+  },
+  "email": "lean@gmail.com",
+  "nombre": "lean",
+  "tipoUsuario": "ANFITRION",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "0000000000000000000000f2"
+  },
+  "email": "juan@gmail.com",
+  "nombre": "juan",
+  "tipoUsuario": "ANFITIRON",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "0000000000000000000000f3"
+  },
+  "email": "jess@gmail.com",
+  "nombre": "jess",
+  "tipoUsuario": "HUESPED",
+  "__v": 0
+}]

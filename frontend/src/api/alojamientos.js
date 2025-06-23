@@ -28,7 +28,7 @@ export const getAlojamientosFromApi = async (filtros, page, limit = 4) => {
 export const getAlojamientoById = async (id)=>{
   try {
     const response = await alojamientosApi.get(`/alojamientos/${id}`)
-    console.log(response.data);
+    //console.log(response.data);
     return response.data
   }catch(error){
     console.error("No se encontro el alojamiento",error);
@@ -36,4 +36,12 @@ export const getAlojamientoById = async (id)=>{
   }
 }
 
-
+export const getFiltrosDisponibles = async () => {
+  try {
+    const response = await alojamientosApi.get('/alojamientos-filtros');
+    return response.data;
+  } catch (error) {
+    console.error("Error obteniendo filtros disponibles:", error);
+    throw error;
+  }
+};

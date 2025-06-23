@@ -1,6 +1,10 @@
 import { Alojamiento } from '../models/entities/Alojamiento.js'
 import { NotFoundError } from '../errors/AppError.js'
 
+import { Ciudades } from '../models/entities/Ciudad.js';
+import { Caracteristicas } from '../models/entities/Caracteristica.js';
+import { Monedas } from '../models/entities/Moneda.js';
+
 export class AlojamientoService {
     constructor(alojamientoRepository, userRepository, reservaRepository) {
         this.reservaRepository = reservaRepository
@@ -43,16 +47,16 @@ export class AlojamientoService {
         const filtrosLimpios = {};
 
         for (const clave in filtros) {
-        const valor = filtros[clave];
-        if (
-          valor !== undefined &&
-          valor !== null &&
-          valor !== '' &&
-          !(Array.isArray(valor) && valor.length === 0)
-        ) {
-          filtrosLimpios[clave] = valor;
+            const valor = filtros[clave];
+            if (
+            valor !== undefined &&
+            valor !== null &&
+            valor !== '' &&
+            !(Array.isArray(valor) && valor.length === 0)
+            ) {
+            filtrosLimpios[clave] = valor;
+            }
         }
-}
 
         const skip = (page - 1) * limit;
         
@@ -72,26 +76,34 @@ export class AlojamientoService {
             totalResults: totalAlojamientos,
             data: alojamientos.map(alojamiento => this.toDTO(alojamiento))
         };
-      }
+    }
 
-      toDTO(alojamiento) {
+    toDTO(alojamiento) {
         return {
-          id: alojamiento.id,
-          anfitrion: {
-            id: alojamiento.anfitrion.id,
-            nombre: alojamiento.anfitrion.nombre,
-            email: alojamiento.anfitrion.email
-          },
-          nombre: alojamiento.nombre,
-          descripcion: alojamiento.descripcion,
-          precioPorNoche: alojamiento.precioPorNoche,
-          moneda: alojamiento.moneda,
-          horarioCheckIn: alojamiento.horarioCheckIn,
-          horarioCheckOut: alojamiento.horarioCheckOut,
-          direccion: alojamiento.direccion,
-          cantHuespedesMax: alojamiento.cantHuespedesMax,
-          fotos: alojamiento.fotos,
-          caracteristicas: alojamiento.caracteristicas
+            id: alojamiento.id,
+            anfitrion: {
+                id: alojamiento.anfitrion.id,
+                nombre: alojamiento.anfitrion.nombre,
+                email: alojamiento.anfitrion.email
+            },
+            nombre: alojamiento.nombre,
+            descripcion: alojamiento.descripcion,
+            precioPorNoche: alojamiento.precioPorNoche,
+            moneda: alojamiento.moneda,
+            horarioCheckIn: alojamiento.horarioCheckIn,
+            horarioCheckOut: alojamiento.horarioCheckOut,
+            direccion: alojamiento.direccion,
+            cantHuespedesMax: alojamiento.cantHuespedesMax,
+            fotos: alojamiento.fotos,
+            caracteristicas: alojamiento.caracteristicas
         };
-  }
+    }
+
+    getFiltrosDisponibles() {
+        return {
+            ciudades: Object.values(Ciudades),
+            caracteristicas: Object.values(Caracteristicas),
+            monedas: Object.values(Monedas)
+        };
+    }
 }
