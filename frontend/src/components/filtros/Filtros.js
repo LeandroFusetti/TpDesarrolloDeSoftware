@@ -87,7 +87,7 @@ export const Filtros = ({ handlerFiltrosChange, filtros }) => {
 
           {/* CAMPO DE HUESPEDES */}
           <TextField
-            label="Huespedes maximos"
+            label="Mínimo de huéspedes"
             type="number"
             value={filtros.huespedesMin || ""}
             onChange={(e) => handlerFiltrosChange({ ...filtros, huespedesMin: e.target.value })}
