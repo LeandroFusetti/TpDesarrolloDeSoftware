@@ -1,64 +1,38 @@
-import './navbar.css';
-import { AppBar, Toolbar, Typography, Container, CssBaseline, Box } from "@mui/material";
-import HotelIcon from "@mui/icons-material/Hotel";
-import NotificacionesButton from "../../components/notificaciones-button/NotificacionesButton";
+import "./navbar.css"
+import { User, Bell } from "lucide-react"
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
     <div className="layout">
-      <CssBaseline />
+      <nav className="navbar">
+        <div className="navbar-container">
+          <div className="navbar-content">
 
-      <AppBar
-        position="static"
-        elevation={0}
-        sx={{
-          backgroundColor: "primary.main",
-          borderBottom: "1px solid #e0e0e0", // estilo divider
-        }}
-      >
-        <Toolbar>
-          <Container maxWidth="lg">
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}>
+            {/* IZQUIERDA: logo + texto */}
+           <Link to="/" className="navbar-brand" style={{ textDecoration: "none", color: "inherit" }}>
+              <img src="/img/airbnb.png" alt="Logo" className="navbar-logo" />
+              <h1 className="navbar-title">Birbnb</h1>
+            </Link>
 
-              {/* IZQUIERDA: logo + texto */}
-              <Box sx={{ display: "flex", alignItems: "center"}}>
-                <Box
-                  sx={{
-                    backgroundImage: 'url(/img/airbnb.png)',
-                    backgroundSize: 'contain',
-                    backgroundRepeat: 'no-repeat',
-                    backgroundPosition: 'center',
-                    width: 30, // ajustá según el logo
-                    height: 30,
-                    mr: 1.5,
-                  }}
-                />
-                <Typography variant="h5" component="div" sx={{ fontSize: '1.8rem' }}>
-                  Birbnb
-                </Typography>
-              </Box>
-
-              {/* DERECHA: notis */}
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <HotelIcon sx={{ mx: 1.5 }} />
-                <NotificacionesButton
-                  notificaciones={[
-                    { mensaje: "Tienes una nueva reserva", leida: false },
-                    { mensaje: "Reserva confirmada", leida: true },
-                  ]}
-                />
-              </Box>
-            </Box>
-          </Container>
-        </Toolbar>
-      </AppBar>
+            {/* DERECHA: login + notificaciones */}
+            <div className="navbar-actions">
+              <Link to="/building" aria-label="Iniciar sesión">
+                <button className="navbar-icon-btn">
+                  <User className="navbar-icon" />
+                </button>
+              </Link>
+              <Link to="/building" aria-label="Notificaciones">
+                <button className="navbar-icon-btn">
+                  <Bell className="navbar-icon" />
+                </button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
     </div>
-  );
-};
+  )
+}
 
-export default Navbar;
+export default Navbar

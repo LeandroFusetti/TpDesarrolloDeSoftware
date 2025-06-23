@@ -1,3 +1,11 @@
+
+
+/** ESTO QUEDA EN DESUSO POR AHORA, LUEGO LO PODEMOS INTEGRAR C
+ * 
+ * CON EL NAVBAR
+ */
+
+
 import React, { useState } from "react";
 import IconButton from "@mui/material/IconButton";
 import Badge from "@mui/material/Badge";

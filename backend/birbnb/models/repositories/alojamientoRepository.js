@@ -67,13 +67,13 @@ function buildQuery(filtros = {}) {
         query["direccion.ciudad"] = filtros.ciudad;
     }
     if (filtros.precioMin) {
-        query.precioPorNoche = { ...query.precioPorNoche, $gt: Number(filtros.precioMin) };
+        query.precioPorNoche = { ...query.precioPorNoche, $gte: Number(filtros.precioMin) };
     }
     if (filtros.precioMax) {
-        query.precioPorNoche = { ...query.precioPorNoche, $lt: Number(filtros.precioMax) };
+        query.precioPorNoche = { ...query.precioPorNoche, $lte: Number(filtros.precioMax) };
     }
     if (filtros.huespedesMin) {
-        query.cantHuespedesMax = { $gt: Number(filtros.huespedesMin) };
+        query.cantHuespedesMax = { $gte: Number(filtros.huespedesMin) };
     }
     if (filtros.caractEspecial && filtros.caractEspecial.length > 0) {
         query.caracteristicas = { $all: filtros.caractEspecial };

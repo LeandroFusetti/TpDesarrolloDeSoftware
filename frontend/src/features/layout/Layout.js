@@ -5,6 +5,7 @@ import HotelIcon from "@mui/icons-material/Hotel";
 import "./Layout.css";
 import Header from "../../components/header/header";
 import Navbar from "../../components/navbar/navbar";
+import Footer from "../../components/footer/footer";
 import NotificacionesButton from "../../components/notificaciones-button/NotificacionesButton";
 
 const Layout = () => (
@@ -16,12 +17,8 @@ const Layout = () => (
       <Outlet /> 
     </Container>
 
-    <footer className="app-footer" >
-      © {new Date().getFullYear()} Birbnb
-    </footer>
-    
+    <Footer />
   </>
 );
-
 
 export default Layout;

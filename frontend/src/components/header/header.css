@@ -1,4 +1,28 @@
-@keyframes scroll {
+/* Contenedor principal */
+.header-container {
+  background: linear-gradient(to bottom right, #313233, #626364);
+}
+
+/* Banner del header */
+.header-banner {
+  box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  position: relative; /* Los hijos se posicionan relativos a este header */
+}
+
+/* Mensaje */
+.header-message {
+  white-space: nowrap;
+  padding: 0.55rem 0; /* Padding superior e inferior */
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #d9dfee;
+  display: inline-block;
+  animation: scroll-horizontal linear infinite;
+}
+
+/* Animación de scroll horizontal */
+@keyframes scroll-horizontal {
   0% {
     transform: translateX(100%);
   }
@@ -7,12 +31,15 @@
   }
 }
 
-.animate-scroll {
-  animation: scroll linear infinite;
+/* Responsive */
+@media (max-width: 768px) {
+  .header-message {
+    display: none;
+  }
 }
 
-/* Fondo negro para el header */
-header {
-  background-color: rgb(50, 47, 47); /* Esto reemplaza el fondo blanco original */
-  color: rgb(237, 235, 232);
+@media (max-width: 480px) {
+  .header-message {
+    display: none;
+  }
 }

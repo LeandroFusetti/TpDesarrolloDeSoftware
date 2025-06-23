@@ -1,51 +1,223 @@
-.carousel{
+.carousel {
   display: flex;
   flex-direction: column;
   overflow-x: auto;
   width: 100%;
-  padding: 10px 0 ;
-  gap: 16px;
+  padding: 10px 0;
+  gap: 24px;
 }
 
 .carousel-items {
   display: flex;
   flex-direction: row;
   gap: 16px;
-  /*justify-content: left;*/
+  padding: 0 8px;
 }
 
-/*
-.carousel-item {
-  max-width: 250px;
-  margin: 10px;
-}*/
-
+/* CONTROLES DEL CAROUSEL */
 .carousel-controls {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 0 16px;
 }
 
-/*
-.carousel::-webkit-scrollbar {
-  display: none;
-}*/
-
-/*
-.carousel-arrow {
-  background: none;
-  border: none;
-  font-size: 2rem;
+/* BOTONES DE NAVEGACIÓN */
+.carousel-btn {
+  display: flex; /* Alinear con icono */
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 50px;
   cursor: pointer;
-  color: #333;
-  padding: 0 1rem;
-  transition: color 0.2s;
-}*/
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  justify-content: center;
+}
 
-/*
-.carousel-arrow:disabled {
-  color: #ccc;
-  cursor: default;
-}*/
+.carousel-btn:hover:not(.disabled) {
+  background: #c5586c;
+  color: white;
+  border-color: #c0445b;
+  transform: translateY(-2px); /* Efecto de flotamiento */
+  box-shadow: 0 4px 12px rgba(255, 56, 92, 0.3);
+}
+
+.carousel-btn:active:not(.disabled) {
+  transform: translateY(0); /* Cuando hago click, lo vuelvo a su posicion original */
+}
+
+/* Le da un efecto como de inutilizable */
+.carousel-btn.disabled {
+  background: #f8f8f8;
+  color: #c0c0c0;
+  border-color: #f0f0f0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.carousel-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.carousel-btn:hover:not(.disabled) .carousel-icon {
+  transform: scale(1.1);
+}
+
+.carousel-btn-text {
+  font-family: "Inter", sans-serif;
+}
+
+/* PAGINACIÓN */
+.carousel-pagination {
+  display: flex;
+  flex-direction: column; /* Esto sirve para que se agrupe en columnas con los dots */
+  align-items: center;
+  gap: 12px;
+  min-width: 140px;
+}
+
+.page-info {
+  font-size: 14px;
+  color: #717171;
+  font-weight: 400;
+  text-align: center;
+}
+
+.current-page,
+.total-pages {
+  font-weight: 600;
+  color: #222222;
+}
+
+/* DOTS INDICADORES */
+.page-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.page-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.page-dot.active {
+  background-color: #ff385c;
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px rgba(255, 56, 92, 0.2);
+}
+
+.page-dot:hover:not(.active) {
+  background-color: #c0c0c0;
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .carousel-controls {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .carousel-btn {
+    min-width: 100px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .carousel-btn-text {
+    display: none;
+  }
+
+  .carousel-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .carousel-pagination {
+    min-width: 120px;
+  }
+
+  .page-info {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-items {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .carousel-controls {
+    gap: 12px;
+  }
+
+  .carousel-btn {
+    min-width: 44px;
+    padding: 10px;
+    border-radius: 50%;
+  }
+
+  .carousel-pagination {
+    order: -1;
+    margin-bottom: 8px;
+  }
+
+  .page-dots {
+    gap: 4px;
+  }
+
+  .page-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ANIMACIONES ADICIONALES*/
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.carousel-btn:hover:not(.disabled) {
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* MEJORAS PARA ACCESIBILIDAD */
+.carousel-btn:focus {
+  outline: 2px solid #fcbfca;
+  outline-offset: 2px;
+}
+
+.carousel-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.page-dot:focus {
+  outline: 2px solid #eca8b4;
+  outline-offset: 2px;
+}
