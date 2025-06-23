@@ -159,6 +159,12 @@
 }
 
 @media (max-width: 480px) {
+  .carousel-items {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
   .carousel-controls {
     gap: 12px;
   }
@@ -184,7 +190,7 @@
   }
 }
 
-/* ANIMACIONES ADICIONALES - Son detalles de CHAT*/
+/* ANIMACIONES ADICIONALES*/
 @keyframes pulse {
   0% {
     transform: scale(1);
