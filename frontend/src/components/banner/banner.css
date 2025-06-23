@@ -4,7 +4,14 @@
 
 .promotional-banner {
   width: 100%;
+
+  /* Si no les gusta saquen y reemplacen por eesta
   background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  */
+
+  background: linear-gradient(135deg, rgba(30,41,59,0.85) 0%, rgba(51,65,85,0.85) 70%, rgba(255,55,95,0.7) 100%);
+  backdrop-filter: blur(2px);
+
   border-radius: 12px;
   padding: 16px 24px;
   margin: 25px 0 12px 0; /* 25 arriba, 12 abajo */
@@ -28,40 +35,39 @@
 }
 
 .banner-right {
-  flex-shrink: 0;
+  flex-shrink: 0; /* No reduce tamanaio cuando se achica el banner */
 }
 
 /* Ícono circular */
 .banner-icon {
-  flex-shrink: 0;
+  flex-shrink: 0; /* idem */
 }
 
+/* Icono lucide */
 .icon-circle {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #e25d5d 0%, #ff375f 50%, #e42828 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-}
 
-.icon-shape {
-  width: 24px;
-  height: 24px;
-  background: white;
-  border-radius: 50% 0 50% 50%;
-  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
+
+  box-shadow: 0 8px 25px rgba(255, 55, 95, 0.12), 0 3px 10px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+
+  overflow: hidden;
 }
 
 /* Texto del banner */
 .banner-text {
   color: #fff;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.5;
-  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
   letter-spacing: 0.02em;
   text-shadow: 0 2px 8px rgba(0,0,0,0.18);
   padding: 8px 0;
@@ -154,28 +160,6 @@
     font-size: 13px;
     line-height: 1.3;
   }
-}
-
-/* Variación alternativa con ícono diferente */
-.banner-icon.hotel-icon .icon-shape {
-  background: white;
-  border-radius: 2px;
-  width: 20px;
-  height: 16px;
-  position: relative;
-}
-
-.banner-icon.hotel-icon .icon-shape::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-bottom: 6px solid white;
 }
 
 /* Animación sutil */

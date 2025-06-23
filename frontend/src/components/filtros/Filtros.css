@@ -111,6 +111,12 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+/* 
+  .homepage-box {
+    background-color: transparent;
+    box-shadow: none; 
+  }
+*/
   .hero-content {
     display: none;
   }

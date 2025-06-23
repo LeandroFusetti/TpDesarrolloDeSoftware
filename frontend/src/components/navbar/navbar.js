@@ -1,5 +1,6 @@
 import "./navbar.css"
 import { User, Bell } from "lucide-react"
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -9,19 +10,23 @@ const Navbar = () => {
           <div className="navbar-content">
 
             {/* IZQUIERDA: logo + texto */}
-            <div className="navbar-brand">
+           <Link to="/" className="navbar-brand" style={{ textDecoration: "none", color: "inherit" }}>
               <img src="/img/airbnb.png" alt="Logo" className="navbar-logo" />
               <h1 className="navbar-title">Birbnb</h1>
-            </div>
+            </Link>
 
             {/* DERECHA: login + notificaciones */}
             <div className="navbar-actions">
-              <button className="navbar-icon-btn" aria-label="Iniciar sesión">
-                <User className="navbar-icon" />
-              </button>
-              <button className="navbar-icon-btn" aria-label="Notificaciones">
-                <Bell className="navbar-icon" />
-              </button>
+              <Link to="/building" aria-label="Iniciar sesión">
+                <button className="navbar-icon-btn">
+                  <User className="navbar-icon" />
+                </button>
+              </Link>
+              <Link to="/building" aria-label="Notificaciones">
+                <button className="navbar-icon-btn">
+                  <Bell className="navbar-icon" />
+                </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -29,7 +29,7 @@ export const AlojamientosProvider = ({children}) => {
       console.log("Cargando alojamientos con filtros:", filtros, "página:", page);
       setAlojamientosLoading(true);
 
-      await sleep(10000); /* No le da bola al sleep */
+      await sleep(2000); /* No le da bola al sleep */
 
       const filtrosSerializados = {
         ...filtros,

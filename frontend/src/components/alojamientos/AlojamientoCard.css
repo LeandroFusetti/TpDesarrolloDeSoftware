@@ -4,7 +4,7 @@
   transition: all 0.2s ease;
   background: transparent;
   border: none;
-  padding: 0;
+  padding: 0; /* Dato curioso, parece que lo que dice el index.css es ley, porque ni con el importante le puedo cambiar el pading */
   margin-bottom: 20px;
 }
 
@@ -32,6 +32,7 @@
   transform: scale(1.05);
 }
 
+/* Aplica? */
 .alojamiento-content {
   padding: 0;
 }
@@ -43,6 +44,8 @@
   margin: 0 0 4px 0;
   line-height: 1.2;
   overflow: hidden;
+  /* Esto es super util para que cuando no haya espacio o es muy largo
+      me muestre los ... en el titulo, no borrar :) */
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
@@ -84,15 +87,4 @@
   .alojamiento-price {
     font-size: 13px;
   }
-}
-
-/* Focus states */
-.alojamiento-card:focus {
-  outline: 2px solid #ff385c;
-  outline-offset: 2px;
-  border-radius: 12px;
-}
-
-.alojamiento-card:focus:not(:focus-visible) {
-  outline: none;
 }

@@ -6,25 +6,16 @@ const Footer = () => {
     <footer className="app-footer">
       <div className="footer-container">
         <div className="footer-content">
+
           {/* Columna 1: Sobre Birbnb */}
           <div className="footer-section">
             <h3 className="footer-title">Birbnb</h3>
             <ul className="footer-links">
-              <li>
-                <a href="/about">Acerca de nosotros</a>
-              </li>
-              <li>
-                <a href="/careers">Trabaja con nosotros</a>
-              </li>
-              <li>
-                <a href="/press">Prensa</a>
-              </li>
-              <li>
-                <a href="/investors">Inversionistas</a>
-              </li>
-              <li>
-                <a href="/blog">Blog</a>
-              </li>
+              <li><a href="/building">Acerca de nosotros</a></li>
+              <li><a href="/building">Trabaja con nosotros</a></li>
+              <li><a href="/building">Prensa</a></li>
+              <li><a href="/building">Inversionistas</a></li>
+              <li><a href="/building">Blog</a></li>
             </ul>
           </div>
 
@@ -32,21 +23,11 @@ const Footer = () => {
           <div className="footer-section">
             <h3 className="footer-title">Comunidad</h3>
             <ul className="footer-links">
-              <li>
-                <a href="/host">Ser anfitrión</a>
-              </li>
-              <li>
-                <a href="/experiences">Experiencias</a>
-              </li>
-              <li>
-                <a href="/referrals">Programa de referidos</a>
-              </li>
-              <li>
-                <a href="/community">Centro comunitario</a>
-              </li>
-              <li>
-                <a href="/events">Eventos</a>
-              </li>
+              <li><a href="/building">Ser anfitrión</a></li>
+              <li><a href="/building">Experiencias</a></li>
+              <li><a href="/building">Programa de referidos</a></li>
+              <li><a href="/building">Centro comunitario</a></li>
+              <li><a href="/building">Eventos</a></li>
             </ul>
           </div>
 
@@ -54,21 +35,11 @@ const Footer = () => {
           <div className="footer-section">
             <h3 className="footer-title">Soporte</h3>
             <ul className="footer-links">
-              <li>
-                <a href="/help">Centro de ayuda</a>
-              </li>
-              <li>
-                <a href="/safety">Seguridad</a>
-              </li>
-              <li>
-                <a href="/cancellation">Cancelaciones</a>
-              </li>
-              <li>
-                <a href="/disability">Accesibilidad</a>
-              </li>
-              <li>
-                <a href="/contact">Contacto</a>
-              </li>
+              <li><a href="/building">Centro de ayuda</a></li>
+              <li><a href="/building">Seguridad</a></li>
+              <li><a href="/building">Cancelaciones</a></li>
+              <li><a href="/building">Accesibilidad</a></li>
+              <li><a href="/building">Contacto</a></li>
             </ul>
           </div>
 
@@ -82,23 +53,23 @@ const Footer = () => {
               </div>
               <div className="contact-item">
                 <Phone size={16} />
-                <span>+56 9 1234 5678</span>
+                <span>+54 9 11 59031328</span>
               </div>
               <div className="contact-item">
                 <MapPin size={16} />
-                <span>Santiago, Chile</span>
+                <span>Buenos Aires, Argentina</span>
               </div>
             </div>
 
             {/* Redes sociales */}
             <div className="social-links">
-              <a href="#" aria-label="Facebook">
+              <a href="/building" aria-label="Facebook">
                 <Facebook size={20} />
               </a>
-              <a href="#" aria-label="Twitter">
+              <a href="/building" aria-label="Twitter">
                 <Twitter size={20} />
               </a>
-              <a href="#" aria-label="Instagram">
+              <a href="/building" aria-label="Instagram">
                 <Instagram size={20} />
               </a>
             </div>
@@ -114,9 +85,9 @@ const Footer = () => {
             <p>&copy; {new Date().getFullYear()} Birbnb. Todos los derechos reservados.</p>
           </div>
           <div className="footer-bottom-right">
-            <a href="/privacy">Política de privacidad</a>
-            <a href="/terms">Términos de servicio</a>
-            <a href="/cookies">Cookies</a>
+            <a href="/building">Política de privacidad</a>
+            <a href="/building">Términos de servicio</a>
+            <a href="/building">Cookies</a>
           </div>
         </div>
       </div>
