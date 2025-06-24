@@ -17,7 +17,7 @@
 /* Galería de imágenes */
 .gallery {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 15px;
   max-width: 1200px;
   margin: 0 auto;
