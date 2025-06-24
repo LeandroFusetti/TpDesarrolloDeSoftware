@@ -1,0 +1,14 @@
+[
+    {
+    "fechaAlta": "2025-06-21",
+    "huespedReservador": "0000000000000000000000f3",
+    "cantHuespedes": 2,
+    "alojamiento": "0000000000000000000000a1",
+    "rangoFechas": {
+        "fechaInicio": "2028-12-06",
+        "fechaFin": "2028-12-15"
+    },
+    "precioPorNoche": 600,
+    "estado": "PENDIENTE"
+    }
+]

@@ -1,27 +1,18 @@
 [{
-  "_id": {
-    "$oid": "0000000000000000000000f1"
-  },
+  "_id": "0000000000000000000000f1",
   "email": "lean@gmail.com",
   "nombre": "lean",
-  "tipoUsuario": "ANFITRION",
-  "__v": 0
+  "tipoUsuario": "ANFITRION"
 },
 {
-  "_id": {
-    "$oid": "0000000000000000000000f2"
-  },
+  "_id": "0000000000000000000000f2",
   "email": "juan@gmail.com",
   "nombre": "juan",
-  "tipoUsuario": "ANFITRION",
-  "__v": 0
+  "tipoUsuario": "ANFITRION"
 },
 {
-  "_id": {
-    "$oid": "0000000000000000000000f3"
-  },
+  "_id": "0000000000000000000000f3",
   "email": "jess@gmail.com",
   "nombre": "jess",
-  "tipoUsuario": "HUESPED",
-  "__v": 0
+  "tipoUsuario": "HUESPED"
 }]

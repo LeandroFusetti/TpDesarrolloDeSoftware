@@ -1,7 +1,7 @@
 [
   {
-    "_id": { "$oid": "0000000000000000000000a1" },
-    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "_id": "0000000000000000000000a1",
+    "anfitrion": "0000000000000000000000f1",
     "nombre": "Departamento Palermo Soho",
     "descripcion": "Moderno departamento con balcón y excelente ubicación en Palermo Soho.",
     "precioPorNoche": 600,
@@ -20,12 +20,11 @@
       "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
       "https://images.unsplash.com/photo-1465101046530-73398c7f28ca"
     ],
-    "caracteristicas": ["WiFi", "Estacionamiento"],
-    "__v": 0
+    "caracteristicas": ["WiFi", "Estacionamiento"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000a2" },
-    "anfitrion": { "$oid": "0000000000000000000000f2" },
+    "_id": "0000000000000000000000a2",
+    "anfitrion": "0000000000000000000000f2",
     "nombre": "Casa con pileta en Punta del Este",
     "descripcion": "Hermosa casa familiar con piscina y jardín privado.",
     "precioPorNoche": 1200,
@@ -44,12 +43,11 @@
       "https://images.unsplash.com/photo-1507089947368-19c1da9775ae",
       "https://images.unsplash.com/photo-1519125323398-675f0ddb6308"
     ],
-    "caracteristicas": ["WiFi", "Piscina", "Estacionamiento"],
-    "__v": 0
+    "caracteristicas": ["WiFi", "Piscina", "Estacionamiento"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000a3" },
-    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "_id": "0000000000000000000000a3" ,
+    "anfitrion": "0000000000000000000000f1",
     "nombre": "Loft céntrico en Madrid",
     "descripcion": "Loft moderno en el centro de Madrid, ideal para parejas.",
     "precioPorNoche": 80,
@@ -68,12 +66,11 @@
       "https://images.unsplash.com/photo-1505691938895-1758d7feb511",
       "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd"
     ],
-    "caracteristicas": ["WiFi", "Aire acondicionado"],
-    "__v": 0
+    "caracteristicas": ["WiFi", "Aire acondicionado"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000a4" },
-    "anfitrion": { "$oid": "0000000000000000000000f2" },
+    "_id": "0000000000000000000000a4",
+    "anfitrion": "0000000000000000000000f2",
     "nombre": "Cabaña en Bariloche",
     "descripcion": "Cabaña rústica con vista al lago y acceso a la naturaleza.",
     "precioPorNoche": 900,
@@ -92,12 +89,11 @@
       "https://images.unsplash.com/photo-1464983953574-0892a716854b",
       "https://images.unsplash.com/photo-1445019980597-93fa8acb246c"
     ],
-    "caracteristicas": ["Pet Friendly", "Estacionamiento"],
-    "__v": 0
+    "caracteristicas": ["Pet Friendly", "Estacionamiento"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000a5" },
-    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "_id": "0000000000000000000000a5",
+    "anfitrion": "0000000000000000000000f1",
     "nombre": "Apartamento en Copacabana",
     "descripcion": "Apartamento frente al mar con acceso directo a la playa.",
     "precioPorNoche": 350,
@@ -116,12 +112,11 @@
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
       "https://images.unsplash.com/photo-1618773928121-c32242e63f39"
     ],
-    "caracteristicas": ["WiFi", "Piscina"],
-    "__v": 0
+    "caracteristicas": ["WiFi", "Piscina"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000a6" },
-    "anfitrion": { "$oid": "0000000000000000000000f2" },
+    "_id": "0000000000000000000000a6",
+    "anfitrion": "0000000000000000000000f2",
     "nombre": "Estudio en París",
     "descripcion": "Pequeño estudio con vista a la Torre Eiffel.",
     "precioPorNoche": 110,
@@ -140,12 +135,11 @@
       "https://images.unsplash.com/photo-1519125323398-675f0ddb6308",
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
     ],
-    "caracteristicas": ["WiFi"],
-    "__v": 0
+    "caracteristicas": ["WiFi"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000a7" },
-    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "_id": "0000000000000000000000a7",
+    "anfitrion": "0000000000000000000000f1",
     "nombre": "Casa rural en Colonia",
     "descripcion": "Casa rural con gran parque y espacio para mascotas.",
     "precioPorNoche": 700,
@@ -164,12 +158,11 @@
       "https://images.unsplash.com/photo-1464983953574-0892a716854b",
       "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd"
     ],
-    "caracteristicas": ["Pet Friendly", "Estacionamiento"],
-    "__v": 0
+    "caracteristicas": ["Pet Friendly", "Estacionamiento"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000a8" },
-    "anfitrion": { "$oid": "0000000000000000000000f2" },
+    "_id": "0000000000000000000000a8",
+    "anfitrion": "0000000000000000000000f2",
     "nombre": "Dúplex en Santiago",
     "descripcion": "Dúplex moderno con piscina y estacionamiento privado.",
     "precioPorNoche": 95,
@@ -188,7 +181,6 @@
       "https://images.unsplash.com/photo-1460474647541-4edd0cd0c746",
       "https://images.unsplash.com/photo-1505691938895-1758d7feb511"
     ],
-    "caracteristicas": ["WiFi", "Piscina", "Estacionamiento", "Aire acondicionado"],
-    "__v": 0
+    "caracteristicas": ["WiFi", "Piscina", "Estacionamiento", "Aire acondicionado"]
   }
 ]
