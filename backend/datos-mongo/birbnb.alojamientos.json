@@ -8,17 +8,14 @@
     "moneda": "ARS",
     "horarioCheckIn": "15:00",
     "horarioCheckOut": "11:00",
-    "direccion": {
-      "calle": "Gorriti",
-      "altura": "5500",
-      "ciudad": "Buenos Aires",
-      "pais": "Argentina"
-    },
+    "direccion": { "calle": "Gorriti", "altura": "5500", "ciudad": "Buenos Aires", "pais": "Argentina" },
     "cantHuespedesMax": 3,
     "fotos": [
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
       "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
-      "https://images.unsplash.com/photo-1465101046530-73398c7f28ca"
+      "https://images.unsplash.com/photo-1465101046530-73398c7f28ca",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "https://images.unsplash.com/photo-1523995482563-b8ab44dec001"
     ],
     "caracteristicas": ["WiFi", "Estacionamiento"]
   },
@@ -31,17 +28,14 @@
     "moneda": "USD",
     "horarioCheckIn": "14:00",
     "horarioCheckOut": "10:00",
-    "direccion": {
-      "calle": "Avenida Roosevelt",
-      "altura": "2300",
-      "ciudad": "Punta del Este",
-      "pais": "Uruguay"
-    },
+    "direccion": { "calle": "Avenida Roosevelt", "altura": "2300", "ciudad": "Punta del Este", "pais": "Uruguay" },
     "cantHuespedesMax": 6,
     "fotos": [
       "https://images.unsplash.com/photo-1464983953574-0892a716854b",
       "https://images.unsplash.com/photo-1507089947368-19c1da9775ae",
-      "https://images.unsplash.com/photo-1519125323398-675f0ddb6308"
+      "https://images.unsplash.com/photo-1519125323398-675f0ddb6308",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688"
     ],
     "caracteristicas": ["WiFi", "Piscina", "Estacionamiento"]
   },
@@ -54,17 +48,14 @@
     "moneda": "EUR",
     "horarioCheckIn": "16:00",
     "horarioCheckOut": "12:00",
-    "direccion": {
-      "calle": "Gran Vía",
-      "altura": "45",
-      "ciudad": "Madrid",
-      "pais": "España"
-    },
+    "direccion": { "calle": "Gran Vía", "altura": "45", "ciudad": "Madrid", "pais": "España" },
     "cantHuespedesMax": 2,
     "fotos": [
       "https://images.unsplash.com/photo-1465101046530-73398c7f28ca",
       "https://images.unsplash.com/photo-1505691938895-1758d7feb511",
-      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd"
+      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2"
     ],
     "caracteristicas": ["WiFi", "Aire acondicionado"]
   },
@@ -77,17 +68,14 @@
     "moneda": "ARS",
     "horarioCheckIn": "13:00",
     "horarioCheckOut": "10:00",
-    "direccion": {
-      "calle": "Ruta 40",
-      "altura": "km 2012",
-      "ciudad": "Bariloche",
-      "pais": "Argentina"
-    },
+    "direccion": { "calle": "Ruta 40", "altura": "km 2012", "ciudad": "Bariloche", "pais": "Argentina" },
     "cantHuespedesMax": 5,
     "fotos": [
       "https://images.unsplash.com/photo-1505691938895-1758d7feb511",
       "https://images.unsplash.com/photo-1464983953574-0892a716854b",
-      "https://images.unsplash.com/photo-1445019980597-93fa8acb246c"
+      "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+      "https://images.unsplash.com/photo-1549880338-65ddcdfd017b",
+      "https://images.unsplash.com/photo-1505678261036-a3fcc5e884ee"
     ],
     "caracteristicas": ["Pet Friendly", "Estacionamiento"]
   },
@@ -100,17 +88,14 @@
     "moneda": "USD",
     "horarioCheckIn": "14:00",
     "horarioCheckOut": "11:00",
-    "direccion": {
-      "calle": "Avenida Atlântica",
-      "altura": "3200",
-      "ciudad": "Río de Janeiro",
-      "pais": "Brasil"
-    },
+    "direccion": { "calle": "Avenida Atlântica", "altura": "3200", "ciudad": "Río de Janeiro", "pais": "Brasil" },
     "cantHuespedesMax": 4,
     "fotos": [
       "https://images.unsplash.com/photo-1519125323398-675f0ddb6308",
       "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa",
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39"
+      "https://images.unsplash.com/photo-1618773928121-c32242e63f39",
+      "https://images.unsplash.com/photo-1498804103079-a6351b050096",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf"
     ],
     "caracteristicas": ["WiFi", "Piscina"]
   },
@@ -123,17 +108,14 @@
     "moneda": "EUR",
     "horarioCheckIn": "15:00",
     "horarioCheckOut": "12:00",
-    "direccion": {
-      "calle": "Rue de Grenelle",
-      "altura": "85",
-      "ciudad": "París",
-      "pais": "Francia"
-    },
+    "direccion": { "calle": "Rue de Grenelle", "altura": "85", "ciudad": "París", "pais": "Francia" },
     "cantHuespedesMax": 2,
     "fotos": [
       "https://images.unsplash.com/photo-1460474647541-4edd0cd0c746",
       "https://images.unsplash.com/photo-1519125323398-675f0ddb6308",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc"
     ],
     "caracteristicas": ["WiFi"]
   },
@@ -146,17 +128,14 @@
     "moneda": "USD",
     "horarioCheckIn": "13:00",
     "horarioCheckOut": "10:00",
-    "direccion": {
-      "calle": "Camino Real",
-      "altura": "s/n",
-      "ciudad": "Colonia del Sacramento",
-      "pais": "Uruguay"
-    },
+    "direccion": { "calle": "Camino Real", "altura": "s/n", "ciudad": "Colonia del Sacramento", "pais": "Uruguay" },
     "cantHuespedesMax": 8,
     "fotos": [
       "https://images.unsplash.com/photo-1507089947368-19c1da9775ae",
       "https://images.unsplash.com/photo-1464983953574-0892a716854b",
-      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd"
+      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb"
     ],
     "caracteristicas": ["Pet Friendly", "Estacionamiento"]
   },
@@ -169,17 +148,14 @@
     "moneda": "USD",
     "horarioCheckIn": "14:00",
     "horarioCheckOut": "11:00",
-    "direccion": {
-      "calle": "Avenida Providencia",
-      "altura": "1200",
-      "ciudad": "Santiago",
-      "pais": "Chile"
-    },
+    "direccion": { "calle": "Avenida Providencia", "altura": "1200", "ciudad": "Santiago", "pais": "Chile" },
     "cantHuespedesMax": 4,
     "fotos": [
       "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
       "https://images.unsplash.com/photo-1460474647541-4edd0cd0c746",
-      "https://images.unsplash.com/photo-1505691938895-1758d7feb511"
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb",
+      "https://images.unsplash.com/photo-1521120098171-086decf14dfd"
     ],
     "caracteristicas": ["WiFi", "Piscina", "Estacionamiento", "Aire acondicionado"]
   }
