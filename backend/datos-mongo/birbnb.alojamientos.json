@@ -1,25 +1,5 @@
 [
   {
-    "_id": "0000000000000000000000a1",
-    "anfitrion": "0000000000000000000000f1",
-    "nombre": "Departamento Palermo Soho",
-    "descripcion": "Moderno departamento con balcón y excelente ubicación en Palermo Soho.",
-    "precioPorNoche": 600,
-    "moneda": "ARS",
-    "horarioCheckIn": "15:00",
-    "horarioCheckOut": "11:00",
-    "direccion": { "calle": "Gorriti", "altura": "5500", "ciudad": "Buenos Aires", "pais": "Argentina" },
-    "cantHuespedesMax": 3,
-    "fotos": [
-      "https://plus.unsplash.com/premium_photo-1747932196782-0b6dea5f831b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "https://images.unsplash.com/photo-1595161695996-f746349f4945?q=80&w=714&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "https://images.unsplash.com/photo-1560448205-97abe7378152?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "https://plus.unsplash.com/premium_photo-1748106667669-5f0c6a8b650c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "https://images.unsplash.com/photo-1694325231286-06fa841bce90?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-    ],
-    "caracteristicas": ["WiFi", "Estacionamiento"]
-  },
-  {
     "_id": "0000000000000000000000a2",
     "anfitrion": "0000000000000000000000f2",
     "nombre": "Casa con pileta en Punta del Este",
@@ -38,6 +18,26 @@
       "https://images.unsplash.com/photo-1623111771662-43bc41429d82?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     ],
     "caracteristicas": ["WiFi", "Piscina", "Estacionamiento"]
+  },
+  {
+    "_id": "0000000000000000000000a1",
+    "anfitrion": "0000000000000000000000f1",
+    "nombre": "Departamento Palermo Soho",
+    "descripcion": "Moderno departamento con balcón y excelente ubicación en Palermo Soho.",
+    "precioPorNoche": 600,
+    "moneda": "ARS",
+    "horarioCheckIn": "15:00",
+    "horarioCheckOut": "11:00",
+    "direccion": { "calle": "Gorriti", "altura": "5500", "ciudad": "Buenos Aires", "pais": "Argentina" },
+    "cantHuespedesMax": 3,
+    "fotos": [
+      "https://plus.unsplash.com/premium_photo-1747932196782-0b6dea5f831b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1595161695996-f746349f4945?q=80&w=714&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1560448205-97abe7378152?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1748106667669-5f0c6a8b650c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1694325231286-06fa841bce90?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ],
+    "caracteristicas": ["WiFi", "Estacionamiento"]
   },
   {
     "_id": "0000000000000000000000a3" ,
