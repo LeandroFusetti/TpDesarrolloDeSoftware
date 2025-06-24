@@ -213,7 +213,7 @@
     "fotos": [
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb",
-      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1517404656827-b10222b9ec59?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688",
       "https://images.unsplash.com/photo-1507089947368-19c1da9775ae"
     ],
@@ -231,9 +231,9 @@
     "direccion": { "calle": "Álvaro Obregón", "altura": "95", "ciudad": "Ciudad de México", "pais": "México" },
     "cantHuespedesMax": 3,
     "fotos": [
-      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc",
-      "https://images.unsplash.com/photo-1507679799987-c73779587ccf",
-      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1704428381412-f748f49eb9a6?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1605635544350-5796fb1622d1?q=80&w=876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1680702699412-7df12ead8846?q=80&w=876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb"  
     ],
@@ -251,11 +251,11 @@
     "direccion": { "calle": "Camino del Vino", "altura": "100", "ciudad": "Mendoza", "pais": "Argentina" },
     "cantHuespedesMax": 4,
     "fotos": [
-      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
-      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc",
-      "https://images.unsplash.com/photo-1507089947368-19c1da9775ae",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688"
+      "https://plus.unsplash.com/premium_photo-1664299048765-10e2d631dc6a?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1560184897-f1b9fd4e5d25?q=80&w=876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1676823552794-7ab4a778cfd3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1675774815470-45dbdd047c74?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1662733853648-329a0d258be4?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     ],
     "caracteristicas": ["Piscina", "Aire acondicionado"]
   }
