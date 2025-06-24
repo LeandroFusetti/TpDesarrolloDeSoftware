@@ -66,11 +66,17 @@ export const AlojamientoDetail = () => {
       {/* Galería */}
       <div className="gallery">
         <div className="main-photo">
-          <img src={alojamiento.fotos[0]} alt={alojamiento.nombre} />
+          <img 
+            src={alojamiento.fotos[0] || "https://unsplash.com/es/fotos/una-casa-de-piedra-con-una-escalera-de-caracol-que-conduce-a-ella-qGAbov7V4_A"} 
+            alt={alojamiento.nombre} />
         </div>
         <div className="side-photos">
-          {alojamiento.fotos.slice(1, 5).map((foto, i=1) => (
-            <img key={i} src={foto} alt={`${alojamiento.nombre} ${i}`} />
+          {Array.from({ length: 4 }).map((_, i) => (
+            <img
+              key={i}
+              src={alojamiento.fotos[i + 1] || "https://unsplash.com/es/fotos/una-casa-de-piedra-con-una-escalera-de-caracol-que-conduce-a-ella-qGAbov7V4_A"}
+              alt={`${alojamiento.nombre} ${i + 2}`}
+            />
           ))}
         </div>
       </div>
