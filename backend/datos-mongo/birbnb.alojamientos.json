@@ -131,11 +131,11 @@
     "direccion": { "calle": "Camino Real", "altura": "s/n", "ciudad": "Colonia del Sacramento", "pais": "Uruguay" },
     "cantHuespedesMax": 8,
     "fotos": [
-      "https://images.unsplash.com/photo-1507089947368-19c1da9775ae",
-      "https://images.unsplash.com/photo-1464983953574-0892a716854b",
-      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
-      "https://images.unsplash.com/photo-1493809842364-78817add7ffb"
+      "https://images.unsplash.com/photo-1724931420584-d360afc3e1f8?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1742729361990-0ebd1cd37020?q=80&w=891&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1675190711033-f7375c7df6b2?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1579517868315-7b5679634a71?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1724113655501-fc4e727c6b59?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     ],
     "caracteristicas": ["Pet Friendly", "Estacionamiento"]
   },
@@ -152,10 +152,10 @@
     "cantHuespedesMax": 4,
     "fotos": [
       "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
-      "https://images.unsplash.com/photo-1460474647541-4edd0cd0c746",
-      "https://images.unsplash.com/photo-1505691938895-1758d7feb511",
-      "https://images.unsplash.com/photo-1493809842364-78817add7ffb",
-      "https://images.unsplash.com/photo-1521120098171-086decf14dfd"
+      "https://images.unsplash.com/photo-1507089947368-19c1da9775ae",
+      "https://plus.unsplash.com/premium_photo-1733864821605-4cbcc2095dcb?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267"
     ],
     "caracteristicas": ["WiFi", "Piscina", "Estacionamiento", "Aire acondicionado"]
   },
