@@ -165,7 +165,7 @@
     margin-bottom: 5px;
   }
 
-  .search-button {
+  .search-button .reset-button{
     width: 100%;
     max-width: none;
     margin-top: 10px;
@@ -179,7 +179,7 @@
     min-width: auto;
   }
 
-  .search-button {
+  .search-button .reset-button {
     width: 100%;
     max-width: 200px;
   }
