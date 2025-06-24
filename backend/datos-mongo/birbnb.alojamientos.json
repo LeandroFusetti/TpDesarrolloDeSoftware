@@ -191,11 +191,11 @@
     "direccion": { "calle": "Carrera 3", "altura": "11", "ciudad": "Bogotá", "pais": "Colombia" },
     "cantHuespedesMax": 2,
     "fotos": [
-      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc",
-      "https://images.unsplash.com/photo-1507679799987-c73779587ccf",
-      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
-      "https://images.unsplash.com/photo-1493809842364-78817add7ffb"
+      "https://plus.unsplash.com/premium_photo-1682431989640-e541a7af70c8?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1677456381939-8cbdf4ed2073?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1631541911321-e41edca5fea3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1551260090-a9ff1c2abddf?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1677609986965-c356ca6d683c?q=80&w=923&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     ],
     "caracteristicas": ["WiFi", "Aire acondicionado"]
   },
