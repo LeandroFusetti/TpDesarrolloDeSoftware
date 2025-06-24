@@ -71,6 +71,7 @@
 }
 
 /* Estilos del botón de búsqueda */
+.reset-button,
 .search-button {
   display: flex;
   align-items: center;
@@ -89,6 +90,7 @@
   justify-content: center;
 }
 
+.reset-button:hover,
 .search-button:hover {
   background: #fff0f0;
   color: #ff1744;
@@ -97,6 +99,7 @@
   transform: translateY(-2px);
 }
 
+.reset-button:active
 .search-button:active {
   background: #ff1744;
   color: #fff;
@@ -105,9 +108,11 @@
   transform: translateY(0);
 }
 
+.reset-icon,
 .search-icon {
   font-size: 18px;
 }
+
 
 /* Responsive */
 @media (max-width: 768px) {

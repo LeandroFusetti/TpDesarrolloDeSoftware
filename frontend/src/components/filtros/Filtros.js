@@ -147,6 +147,17 @@ export const Filtros = ({ handlerFiltrosChange }) => {
           >
             <span className="search-icon">🔍</span> Buscar
           </button>
+          <button
+            className="reset-button"
+            type="button"
+            onClick={() => {
+              setFiltrosTemporales({});
+              handlerFiltrosChange({}); /* Si o si esto porque es asincrono */
+              cargarAlojamientos(1, {});
+            }}
+          >
+            <span className="reset-icon">❌</span> Limpiar
+          </button>
         </Box>
       </div>
     </>
