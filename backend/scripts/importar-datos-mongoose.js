@@ -6,7 +6,7 @@ import { UserModel } from "../birbnb/models/schemas/usuarioSchema.js";
 import { ReservationModel } from "../birbnb/models/schemas/reservationSchema.js";
 
 const uri = 
-  (process.env.MONGODB_URI + "/" + process.env.MONGODB_DB_NAME) || 'mongodb://localhost:27017/birbnb';
+  (process.env.MONGODB_URI + "/" + process.env.MONGODB_DB_NAME) || 'mongodb://localhost:27017/birbrb';
 
 async function importarDatos() {
   await mongoose.connect(uri);
