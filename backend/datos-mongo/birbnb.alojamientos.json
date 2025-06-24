@@ -111,11 +111,11 @@
     "direccion": { "calle": "Rue de Grenelle", "altura": "85", "ciudad": "París", "pais": "Francia" },
     "cantHuespedesMax": 2,
     "fotos": [
-      "https://images.unsplash.com/photo-1460474647541-4edd0cd0c746",
-      "https://images.unsplash.com/photo-1519125323398-675f0ddb6308",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
-      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
-      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc"
+      "https://plus.unsplash.com/premium_photo-1661880234863-bc0723394376?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1736592163990-4032726b5273?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1742740795076-50d17a5704a8?q=80&w=875&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1723823035067-adef00deb8ce?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1721742736307-1eed2fc2d56e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     ],
     "caracteristicas": ["WiFi"]
   },
