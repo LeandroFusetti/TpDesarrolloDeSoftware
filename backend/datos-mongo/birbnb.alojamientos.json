@@ -160,8 +160,8 @@
     "caracteristicas": ["WiFi", "Piscina", "Estacionamiento", "Aire acondicionado"]
   },
    {
-    "_id": { "$oid": "0000000000000000000000a9" },
-    "anfitrion": { "$oid": "0000000000000000000000f3" },
+    "_id": "0000000000000000000000a9",
+    "anfitrion": "0000000000000000000000f3",
     "nombre": "Penthouse en Montevideo",
     "descripcion": "Ático de lujo con terraza y vista al mar en Punta Carretas.",
     "precioPorNoche": 200,
@@ -177,12 +177,11 @@
       "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
       "https://images.unsplash.com/photo-1519222970733-f546218fa6d0"
     ],
-    "caracteristicas": ["WiFi", "Estacionamiento", "Aire acondicionado"],
-    "__v": 0
+    "caracteristicas": ["WiFi", "Estacionamiento", "Aire acondicionado"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000aa" },
-    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "_id": "0000000000000000000000aa",
+    "anfitrion": "0000000000000000000000f1",
     "nombre": "Estudio boutique en Bogotá",
     "descripcion": "Estudio chic en La Candelaria, cerca de cafés y museos.",
     "precioPorNoche": 80,
@@ -198,12 +197,11 @@
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb"
     ],
-    "caracteristicas": ["WiFi", "Aire acondicionado"],
-    "__v": 0
+    "caracteristicas": ["WiFi", "Aire acondicionado"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000ab" },
-    "anfitrion": { "$oid": "0000000000000000000000f2" },
+    "_id": "0000000000000000000000ab",
+    "anfitrion": "0000000000000000000000f2",
     "nombre": "Chalet en Salta",
     "descripcion": "Chalet con jardín y estacionamiento en los Valles Calchaquíes.",
     "precioPorNoche": 120,
@@ -219,12 +217,11 @@
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688",
       "https://images.unsplash.com/photo-1507089947368-19c1da9775ae"
     ],
-    "caracteristicas": ["Estacionamiento", "Pet Friendly"],
-    "__v": 0
+    "caracteristicas": ["Estacionamiento", "Pet Friendly"]
   },  
   {
-    "_id": { "$oid": "0000000000000000000000ac" },
-    "anfitrion": { "$oid": "0000000000000000000000f3" },
+    "_id": "0000000000000000000000ac",
+    "anfitrion": "0000000000000000000000f3",
     "nombre": "Loft artístico en Ciudad de México",
     "descripcion": "Loft amplio con estilo bohemio y WiFi en la Roma Norte.",
     "precioPorNoche": 90,
@@ -240,12 +237,11 @@
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb"  
     ],
-    "caracteristicas": ["WiFi"],
-    "__v": 0
+    "caracteristicas": ["WiFi"]
   },
   {
-    "_id": { "$oid": "0000000000000000000000ad" },
-    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "_id": "0000000000000000000000ad",
+    "anfitrion": "0000000000000000000000f1",
     "nombre": "Bungalow en Mendoza",
     "descripcion": "Bungalow con pileta y aire acondicionado, ideal para escapada.",
     "precioPorNoche": 150,
@@ -261,7 +257,6 @@
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688"
     ],
-    "caracteristicas": ["Piscina", "Aire acondicionado"],
-    "__v": 0
+    "caracteristicas": ["Piscina", "Aire acondicionado"]
   }
 ]
