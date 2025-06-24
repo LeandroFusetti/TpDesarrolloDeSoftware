@@ -158,5 +158,110 @@
       "https://images.unsplash.com/photo-1521120098171-086decf14dfd"
     ],
     "caracteristicas": ["WiFi", "Piscina", "Estacionamiento", "Aire acondicionado"]
+  },
+   {
+    "_id": { "$oid": "0000000000000000000000a9" },
+    "anfitrion": { "$oid": "0000000000000000000000f3" },
+    "nombre": "Penthouse en Montevideo",
+    "descripcion": "Ático de lujo con terraza y vista al mar en Punta Carretas.",
+    "precioPorNoche": 200,
+    "moneda": "USD",
+    "horarioCheckIn": "15:00",
+    "horarioCheckOut": "12:00",
+    "direccion": { "calle": "Rambla Armenia", "altura": "1500", "ciudad": "Montevideo", "pais": "Uruguay" },
+    "cantHuespedesMax": 4,
+    "fotos": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb",
+      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1519222970733-f546218fa6d0"
+    ],
+    "caracteristicas": ["WiFi", "Estacionamiento", "Aire acondicionado"],
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "0000000000000000000000aa" },
+    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "nombre": "Estudio boutique en Bogotá",
+    "descripcion": "Estudio chic en La Candelaria, cerca de cafés y museos.",
+    "precioPorNoche": 80,
+    "moneda": "USD",
+    "horarioCheckIn": "16:00",
+    "horarioCheckOut": "11:00",
+    "direccion": { "calle": "Carrera 3", "altura": "11", "ciudad": "Bogotá", "pais": "Colombia" },
+    "cantHuespedesMax": 2,
+    "fotos": [
+      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf",
+      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb"
+    ],
+    "caracteristicas": ["WiFi", "Aire acondicionado"],
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "0000000000000000000000ab" },
+    "anfitrion": { "$oid": "0000000000000000000000f2" },
+    "nombre": "Chalet en Salta",
+    "descripcion": "Chalet con jardín y estacionamiento en los Valles Calchaquíes.",
+    "precioPorNoche": 120,
+    "moneda": "ARS",
+    "horarioCheckIn": "14:00",
+    "horarioCheckOut": "10:00",
+    "direccion": { "calle": "Ruta 68", "altura": "km 65", "ciudad": "Salta", "pais": "Argentina" },
+    "cantHuespedesMax": 5,
+    "fotos": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb",
+      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688",
+      "https://images.unsplash.com/photo-1507089947368-19c1da9775ae"
+    ],
+    "caracteristicas": ["Estacionamiento", "Pet Friendly"],
+    "__v": 0
+  },  
+  {
+    "_id": { "$oid": "0000000000000000000000ac" },
+    "anfitrion": { "$oid": "0000000000000000000000f3" },
+    "nombre": "Loft artístico en Ciudad de México",
+    "descripcion": "Loft amplio con estilo bohemio y WiFi en la Roma Norte.",
+    "precioPorNoche": 90,
+    "moneda": "USD",
+    "horarioCheckIn": "15:00",
+    "horarioCheckOut": "12:00",
+    "direccion": { "calle": "Álvaro Obregón", "altura": "95", "ciudad": "Ciudad de México", "pais": "México" },
+    "cantHuespedesMax": 3,
+    "fotos": [
+      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf",
+      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb"  
+    ],
+    "caracteristicas": ["WiFi"],
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "0000000000000000000000ad" },
+    "anfitrion": { "$oid": "0000000000000000000000f1" },
+    "nombre": "Bungalow en Mendoza",
+    "descripcion": "Bungalow con pileta y aire acondicionado, ideal para escapada.",
+    "precioPorNoche": 150,
+    "moneda": "ARS",
+    "horarioCheckIn": "14:00",
+    "horarioCheckOut": "11:00",
+    "direccion": { "calle": "Camino del Vino", "altura": "100", "ciudad": "Mendoza", "pais": "Argentina" },
+    "cantHuespedesMax": 4,
+    "fotos": [
+      "https://images.unsplash.com/photo-1521120098171-086decf14dfd",
+      "https://images.unsplash.com/photo-1504893524553-b855d2b4c8bc",
+      "https://images.unsplash.com/photo-1507089947368-19c1da9775ae",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688"
+    ],
+    "caracteristicas": ["Piscina", "Aire acondicionado"],
+    "__v": 0
   }
 ]
